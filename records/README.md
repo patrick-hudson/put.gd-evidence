@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-11-28-hyprland-right-click-ocr-2144](2026-11-28-hyprland-right-click-ocr-2144/README.md) | #2144 | Hyprland right-click upload: submenu read with the pointer moved clear (#2144) |
 | [2026-11-28-encrypted-links-hidden-2145](2026-11-28-encrypted-links-hidden-2145/README.md) | #2145 | Encrypted links hidden where the destination can't encrypt (#2145) |
 | [2026-11-28-hide-encrypted-entry-2136](2026-11-28-hide-encrypted-entry-2136/README.md) | #2136, #2139 | Upload encrypted with put.gd hides where the destination can't encrypt (#2136, PR #2139) |
 | [2026-11-28-false-alarm-report-2134](2026-11-28-false-alarm-report-2134/README.md) | #2134, #2140 | Not sensitive saves a false-alarm report: live check on Plasma and GNOME (#2134, PR #2140) |
