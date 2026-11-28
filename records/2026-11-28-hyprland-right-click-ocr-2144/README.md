@@ -1,0 +1,5 @@
+# Hyprland right-click upload: submenu read with the pointer moved clear (#2144)
+
+The Tier 1 Hyprland (Omarchy) row on `v26.1128.7387-nightly` failed its right-click upload check. The plain entry was there all along. The encrypted entry now sorts above it, which left the pointer from the "Scripts" click sitting on the plain entry's first word. tesseract read that line as `verRes with put.gd`, so the check never matched (`before-failed-read.png`, taken from the nightly receipt frame on m74).
+
+PR #2146 moves the pointer back to the right-click point before the submenu is read. Proof run: m74, Omarchy guest (`omarchy-hyprland-20261108` golden), published `v26.1128.7387-nightly` AppImage (build `d37c312daf670a8f4c440c2426200c30fe5670b4`), driver `8430f0a4d3e9985aadc23250c1ed729f6b196efa`, `nightly_desktops.py --worker` with live cells off. Every one of the row's 15 cells passed. Right-click upload passed on the first attempt. In `after-submenu-read.png` the Scripts submenu lists both entries and the pointer sits at the popover's corner; `after-upload-banner.png` and `after-history-row.png` show the upload finishing.
