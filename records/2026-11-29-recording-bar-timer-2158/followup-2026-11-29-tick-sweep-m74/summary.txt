@@ -1,0 +1,74 @@
+runs 60 | slow-clock runs (mean MHz < 1500): 34 | recorder>=1.0 core agrees in 55 of 60
+
+## ALL runs
+B    n=10 dps 58.66 ± 1.16 (min 56.34)       late 0.021 ± 0.020 | cpu 0.97 | cinn 0.139 | xorg 0.279 | MHz 1622 | dropped 0 reduced 0
+T16  n=10 dps 55.61 ± 4.64 (min 44.26)       late 0.075 ± 0.074 | cpu 1.08 | cinn 0.156 | xorg 0.309 | MHz 1452 | dropped 0 reduced 0
+T33  n=10 dps 58.07 ± 2.08 (min 54.19)       late 0.028 ± 0.028 | cpu 0.97 | cinn 0.141 | xorg 0.279 | MHz 1693 | dropped 0 reduced 0
+T66  n=10 dps 57.43 ± 1.46 (min 54.83)       late 0.042 ± 0.026 | cpu 1.10 | cinn 0.157 | xorg 0.308 | MHz 1364 | dropped 0 reduced 0
+T100 n=10 dps 58.39 ± 1.24 (min 56.15)       late 0.028 ± 0.022 | cpu 1.05 | cinn 0.150 | xorg 0.296 | MHz 1424 | dropped 0 reduced 0
+AH   n=10 dps 58.73 ± 1.12 (min 56.08)       late 0.022 ± 0.019 | cpu 1.09 | cinn 0.149 | xorg 0.306 | MHz 1381 | dropped 0 reduced 0
+
+## SLOW-clock runs
+B    n= 5 dps 57.78 ± 0.87 (min 56.34)       late 0.038 ± 0.015 | cpu 1.22 | cinn 0.170 | xorg 0.331 | MHz 1297 | dropped 0 reduced 0
+T16  n= 6 dps 53.57 ± 4.83 (min 44.26)       late 0.106 ± 0.077 | cpu 1.29 | cinn 0.178 | xorg 0.345 | MHz 1186 | dropped 0 reduced 0
+T33  n= 4 dps 56.89 ± 1.37 (min 54.63)       late 0.050 ± 0.022 | cpu 1.33 | cinn 0.186 | xorg 0.355 | MHz 1218 | dropped 0 reduced 0
+T66  n= 8 dps 56.95 ± 1.23 (min 54.83)       late 0.051 ± 0.021 | cpu 1.20 | cinn 0.168 | xorg 0.329 | MHz 1212 | dropped 0 reduced 0
+T100 n= 5 dps 58.28 ± 0.41 (min 57.74)       late 0.030 ± 0.007 | cpu 1.26 | cinn 0.178 | xorg 0.344 | MHz 1097 | dropped 0 reduced 0
+AH   n= 6 dps 58.18 ± 1.11 (min 56.08)       late 0.032 ± 0.017 | cpu 1.28 | cinn 0.171 | xorg 0.346 | MHz 1121 | dropped 0 reduced 0
+
+## FAST-clock runs
+B    n= 5 dps 59.53 ± 0.62 (min 58.31)       late 0.003 ± 0.002 | cpu 0.71 | cinn 0.109 | xorg 0.227 | MHz 1946 | dropped 0 reduced 0
+T16  n= 4 dps 58.66 ± 1.84 (min 55.49)       late 0.028 ± 0.036 | cpu 0.78 | cinn 0.123 | xorg 0.254 | MHz 1851 | dropped 0 reduced 0
+T33  n= 6 dps 58.86 ± 2.09 (min 54.19)       late 0.013 ± 0.021 | cpu 0.72 | cinn 0.111 | xorg 0.228 | MHz 2010 | dropped 0 reduced 0
+T66  n= 2 dps 59.35 ± 0.20 (min 59.16)       late 0.006 ± 0.003 | cpu 0.72 | cinn 0.111 | xorg 0.226 | MHz 1971 | dropped 0 reduced 0
+T100 n= 5 dps 58.49 ± 1.70 (min 56.15)       late 0.026 ± 0.030 | cpu 0.85 | cinn 0.123 | xorg 0.249 | MHz 1751 | dropped 0 reduced 0
+AH   n= 4 dps 59.55 ± 0.39 (min 58.97)       late 0.006 ± 0.005 | cpu 0.80 | cinn 0.115 | xorg 0.245 | MHz 1771 | dropped 0 reduced 0
+
+## paired distinctPerSecond, arm minus B, all rounds / rounds where both runs were slow-clock
+T16  all: n=10 mean -3.05  SE 1.64  (arm lower in 7)   | slow: n= 3 mean -3.79  SE 2.49  (arm lower in 2)
+T33  all: n=10 mean -0.59  SE 0.70  (arm lower in 6)   | slow: n=1
+T66  all: n=10 mean -1.23  SE 0.55  (arm lower in 7)   | slow: n= 4 mean -1.22  SE 0.85  (arm lower in 3)
+T100 all: n=10 mean -0.27  SE 0.52  (arm lower in 3)   | slow: n= 4 mean +0.71  SE 0.33  (arm lower in 0)
+AH   all: n=10 mean +0.07  SE 0.27  (arm lower in 4)   | slow: n= 4 mean +0.26  SE 0.19  (arm lower in 1)
+## paired distinctPerSecond, arm minus AH
+B    all: n=10 mean -0.07  SE 0.27  (arm lower in 6)   | slow: n= 4 mean -0.26  SE 0.19  (arm lower in 3)
+T16  all: n=10 mean -3.12  SE 1.65  (arm lower in 6)   | slow: n= 3 mean -4.03  SE 2.73  (arm lower in 2)
+T33  all: n=10 mean -0.66  SE 0.74  (arm lower in 5)   | slow: n=1
+T66  all: n=10 mean -1.30  SE 0.51  (arm lower in 8)   | slow: n= 4 mean -1.31  SE 0.90  (arm lower in 3)
+T100 all: n=10 mean -0.34  SE 0.37  (arm lower in 6)   | slow: n= 4 mean +0.12  SE 0.67  (arm lower in 2)
+
+## paired fixture late fraction, arm minus B, all rounds / rounds where both runs were slow-clock
+T16  all: n=10 mean +0.05  SE 0.03  (arm lower in 2)   | slow: n= 3 mean +0.07  SE 0.05  (arm lower in 1)
+T33  all: n=10 mean +0.01  SE 0.01  (arm lower in 5)   | slow: n=1
+T66  all: n=10 mean +0.02  SE 0.01  (arm lower in 2)   | slow: n= 4 mean +0.02  SE 0.01  (arm lower in 1)
+T100 all: n=10 mean +0.01  SE 0.01  (arm lower in 6)   | slow: n= 4 mean -0.01  SE 0.01  (arm lower in 3)
+AH   all: n=10 mean +0.00  SE 0.00  (arm lower in 6)   | slow: n= 4 mean -0.00  SE 0.00  (arm lower in 4)
+## paired fixture late fraction, arm minus AH
+B    all: n=10 mean -0.00  SE 0.00  (arm lower in 3)   | slow: n= 4 mean +0.00  SE 0.00  (arm lower in 0)
+T16  all: n=10 mean +0.05  SE 0.03  (arm lower in 4)   | slow: n= 3 mean +0.07  SE 0.05  (arm lower in 1)
+T33  all: n=10 mean +0.01  SE 0.01  (arm lower in 6)   | slow: n=1
+T66  all: n=10 mean +0.02  SE 0.01  (arm lower in 3)   | slow: n= 4 mean +0.02  SE 0.02  (arm lower in 1)
+T100 all: n=10 mean +0.01  SE 0.01  (arm lower in 4)   | slow: n= 4 mean -0.00  SE 0.01  (arm lower in 2)
+
+## clock state sequence (S slow, f fast) by arm order in time
+SSSSSSSSSffffffSSSSfSffffffSSSSffffSSffSSfSSSffffSSSSfSSSSSf
+
+## unpaired (Welch) distinctPerSecond difference by clock state: arm minus B | arm minus AH
+ALL  T16  | vs B: n=10 vs 10  diff -3.05  SE 1.59        | vs AH: n=10 vs 10  diff -3.12  SE 1.59
+ALL  T33  | vs B: n=10 vs 10  diff -0.59  SE 0.79        | vs AH: n=10 vs 10  diff -0.66  SE 0.79
+ALL  T66  | vs B: n=10 vs 10  diff -1.23  SE 0.62        | vs AH: n=10 vs 10  diff -1.30  SE 0.61
+ALL  T100 | vs B: n=10 vs 10  diff -0.27  SE 0.56        | vs AH: n=10 vs 10  diff -0.34  SE 0.56
+ALL  AH   | vs B: n=10 vs 10  diff +0.07  SE 0.54        | vs AH: -
+ALL  B    | vs B: -                                      | vs AH: n=10 vs 10  diff -0.07  SE 0.54
+SLOW T16  | vs B: n=6 vs 5  diff -4.21  SE 2.20          | vs AH: n=6 vs 6  diff -4.61  SE 2.21
+SLOW T33  | vs B: n=4 vs 5  diff -0.90  SE 0.90          | vs AH: n=4 vs 6  diff -1.29  SE 0.93
+SLOW T66  | vs B: n=8 vs 5  diff -0.84  SE 0.64          | vs AH: n=8 vs 6  diff -1.23  SE 0.68
+SLOW T100 | vs B: n=5 vs 5  diff +0.50  SE 0.48          | vs AH: n=5 vs 6  diff +0.11  SE 0.54
+SLOW AH   | vs B: n=6 vs 5  diff +0.39  SE 0.66          | vs AH: -
+SLOW B    | vs B: -                                      | vs AH: n=5 vs 6  diff -0.39  SE 0.66
+FAST T16  | vs B: n=4 vs 5  diff -0.87  SE 1.10          | vs AH: n=4 vs 4  diff -0.89  SE 1.08
+FAST T33  | vs B: n=6 vs 5  diff -0.68  SE 0.99          | vs AH: n=6 vs 4  diff -0.69  SE 0.96
+FAST T66  | vs B: n=2 vs 5  diff -0.18  SE 0.37          | vs AH: n=2 vs 4  diff -0.20  SE 0.30
+FAST T100 | vs B: n=5 vs 5  diff -1.04  SE 0.90          | vs AH: n=5 vs 4  diff -1.06  SE 0.88
+FAST AH   | vs B: n=4 vs 5  diff +0.02  SE 0.38          | vs AH: -
+FAST B    | vs B: -                                      | vs AH: n=5 vs 4  diff -0.02  SE 0.38

@@ -1,0 +1,242 @@
+{
+  "tool": "fluidity_run.py",
+  "command": "record",
+  "host": "mint-builder",
+  "kernel": "6.14.0-37-generic",
+  "session": {
+    "type": "x11",
+    "desktop": "X-Cinnamon",
+    "process": "cinnamon"
+  },
+  "started": "2026-11-29T21:50:43Z",
+  "arguments": {
+    "command": "record",
+    "run": "/home/patrick/work/i2158-lab/runs/s-r1-T16",
+    "build": [
+      "sweep=/home/patrick/work/i2158-lab/sweep/usr/bin"
+    ],
+    "output": null,
+    "rounds": 1,
+    "runtime_dir": null,
+    "frames": true,
+    "vnc_port": 5900,
+    "no_notifications": true,
+    "fps": 60,
+    "seconds": 15.0,
+    "target": "region",
+    "rect": "0,0,1920,920",
+    "real_data_home": false,
+    "kwin_entry": null,
+    "static": false,
+    "env": [
+      "PUTGD_RECORD_BAR_TICK_MS=16"
+    ]
+  },
+  "builds": {
+    "sweep": {
+      "kind": "installed",
+      "dir": "/home/patrick/work/i2158-lab/sweep/usr/bin",
+      "version": "putgd-record 26.1129.7406-dev+g2244e513604c"
+    }
+  },
+  "rounds": [
+    {
+      "build": "sweep",
+      "round": 1,
+      "started": "2026-11-29T21:50:43Z",
+      "fixture": {
+        "ok": true,
+        "state": "covered",
+        "output": "HDMI-1",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "strip": [
+          24,
+          24,
+          24
+        ],
+        "scale": 1
+      },
+      "output": {
+        "model": "HDMI-1",
+        "name": "HDMI-1",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "scale": 1
+      },
+      "acquisition": "x11",
+      "liveEncoders": [
+        "vah264lpenc",
+        "vaapih264enc",
+        "x264enc",
+        "openh264enc"
+      ],
+      "canvas": [
+        1920,
+        920
+      ],
+      "frame": "/home/patrick/work/i2158-lab/runs/s-r1-T16/frames/record-sweep-1.png",
+      "machineBusy": 0.591,
+      "cpuMs": {
+        "compositor": 0,
+        "recorder": 20590,
+        "seconds": 15.0
+      },
+      "progress": {
+        "audioEncoder": "",
+        "audioSources": {
+          "microphone": false,
+          "system": false
+        },
+        "bytes": 268855,
+        "durationUs": 14883333,
+        "encoder": "vah264lpenc",
+        "frameRate": 60,
+        "framesCaptured": 895,
+        "framesDelivered": 895,
+        "framesDropped": 0,
+        "framesEncoded": 893,
+        "paused": false,
+        "recordingAudio": {
+          "effective": false,
+          "requested": false
+        },
+        "recordingMicrophone": {
+          "available": false,
+          "effective": false,
+          "requested": false,
+          "unavailable": "The system's default input is an output monitor, not a microphone. Plug in a microphone, or choose one in Settings \u2192 Capture."
+        }
+      },
+      "durationUs": 15533333,
+      "wallSecondsRecorded": 15.0,
+      "load": 3.12353515625,
+      "export": "saved",
+      "clips": {
+        "working": {
+          "ok": true,
+          "clip": "/home/patrick/work/i2158-lab/runs/s-r1-T16/working/83513c0b-4e85-427a-ade2-8dbba46234fe.mkv",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 932,
+          "durationS": 15.534,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 824,
+          "distinctPerSecond": 53.05,
+          "pairs": {
+            "repeat": 108,
+            "fluid": 822,
+            "skip1": 1,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.8829,
+          "longestStallFrames": 2,
+          "longestStallMs": 33.3,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.0,
+            "median": 17.0,
+            "max": 17.0,
+            "offGrid": 0
+          }
+        },
+        "copy": {
+          "ok": true,
+          "clip": "/home/patrick/work/i2158-lab/runs/s-r1-T16/out/sweep-1.mp4",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 932,
+          "durationS": 15.533,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 824,
+          "distinctPerSecond": 53.05,
+          "pairs": {
+            "repeat": 108,
+            "fluid": 822,
+            "skip1": 1,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.8829,
+          "longestStallFrames": 2,
+          "longestStallMs": 33.3,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.67,
+            "median": 16.67,
+            "max": 16.67,
+            "offGrid": 0
+          }
+        }
+      },
+      "ticks": {
+        "ok": true,
+        "file": "/home/patrick/work/i2158-lab/runs/s-r1-T16/logs/ticks-sweep-1.log",
+        "frames": 846,
+        "seconds": 15.88,
+        "nominalMs": 16.67,
+        "meanMs": 18.794,
+        "maxMs": 50.01,
+        "lateFrames": 107,
+        "lateFraction": 0.1266,
+        "missedFrames": 111
+      },
+      "recorder": {
+        "pipeline:": "ximagesrc name=src use-damage=false show-pointer=true startx=0 starty=0 endx=1919 endy=919 ! video/x-raw,framerate=60/1 ! queue name=cq leaky=downstream max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! videoconvert n-threads=2 ! videorate ! video/x-raw,format=NV12,framerate=60/1 ! queue name=eq max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! vah264lpenc bitrate=10598 key-int-max=120 b-frames=0 name=venc ! h264parse ! queue name=vq max-size-buffers=0 max-size-bytes=0 max-size-time=2000000000 ! matroskamux name=mux ! filesink name=sink location=\"/home/patrick/work/i2158-lab/runs/s-r1-T16/data/putgd/recording/83513c0b-4e85-427a-ade2-8dbba46234fe/working.mkv\"",
+        "started with": "vah264lpenc on GstSystemClock",
+        "timestamps:": "clock GstSystemClock, video lateness 13.3/36.6/48.9 ms (n=932), audio lateness none, frame age none, arrival-stamped frames 0, audio re-anchored 0 times",
+        "frames:": "932 reached the video encoder, 0 leaked at the capture queue; source arrivals 0 (interval none), 0 with a repeated compositor time, contents 0 new / 0 same dropped, cadence lock 0 early dropped (0 of them cursor-only frames) / 0 resyncs / 0 changes slotted after a repeat"
+      },
+      "recorderEnvironment": {},
+      "recorderCpu": {
+        "ms": 20590,
+        "wallSeconds": 15.533,
+        "shareOfOneCore": 1.326,
+        "pids": [
+          [
+            "532330"
+          ],
+          [
+            "532330"
+          ]
+        ]
+      },
+      "cinnamonCpuShare": 0.185,
+      "cinnamonPids": [
+        "428252"
+      ],
+      "xorgCpuShare": 0.357,
+      "hw": {
+        "freqMHzMean": 999.1,
+        "freqMHzMin": 800.0,
+        "tempCMax": 57.0,
+        "samples": 15,
+        "load1Start": 3.341796875,
+        "load1End": 3.12353515625
+      },
+      "governor": "powersave",
+      "arm": "T16"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Bar-window damage (X Damage on the bar window) and compositor-overlay damage (X Damage on the Composite overlay window, what Muffin presents), 5 s mid-recording
+
+## FIXTURE running (region 0,0,1920,920 over the animated fixture)
+m-r1-B    clock  907 MHz | recorder 1.32 cin 0.186 xorg 0.357 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 59.4 damage events/s, 100% of the screen per event, 297 of 297 events touch the bar rectangle
+m-r1-T16  clock 1200 MHz | recorder 1.33 cin 0.192 xorg 0.364 | bar window 62.6 updates/s, 3011.7 px/update (window 44096 px) | compositor overlay: 58.8 damage events/s, 100% of the screen per event, 294 of 294 events touch the bar rectangle
+m-r2-B    clock 1820 MHz | recorder 0.76 cin 0.117 xorg 0.252 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 59.8 damage events/s, 100% of the screen per event, 299 of 299 events touch the bar rectangle
+m-r2-T16  clock 1100 MHz | recorder 1.29 cin 0.186 xorg 0.355 | bar window 62.6 updates/s, 3011.7 px/update (window 44096 px) | compositor overlay: 58.2 damage events/s, 100% of the screen per event, 291 of 291 events touch the bar rectangle
+m-r3-B    clock 1264 MHz | recorder 1.28 cin 0.178 xorg 0.347 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 58.2 damage events/s, 100% of the screen per event, 291 of 291 events touch the bar rectangle
+m-r3-T16  clock 1713 MHz | recorder 0.86 cin 0.132 xorg 0.276 | bar window 62.6 updates/s, 3011.7 px/update (window 44096 px) | compositor overlay: 58.2 damage events/s, 100% of the screen per event, 291 of 291 events touch the bar rectangle
+m-r4-B    clock 1133 MHz | recorder 1.29 cin 0.172 xorg 0.345 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 54.8 damage events/s, 100% of the screen per event, 274 of 274 events touch the bar rectangle
+m-r4-T16  clock 1067 MHz | recorder 1.32 cin 0.184 xorg 0.354 | bar window 62.8 updates/s, 3011.3 px/update (window 44096 px) | compositor overlay: 57.6 damage events/s, 100% of the screen per event, 288 of 288 events touch the bar rectangle
+
+## STATIC desktop (no fixture)
+ms-r1-AH  clock 1485 MHz | recorder 0.81 cin 0.011 xorg 0.109 | bar hidden: no bar window | compositor overlay: 5.0 damage events/s, 100% of the screen per event, 25 of 25 events touch the bar rectangle
+ms-r1-B   clock 1451 MHz | recorder 0.82 cin 0.012 xorg 0.111 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 5.4 damage events/s, 100% of the screen per event, 27 of 27 events touch the bar rectangle
+ms-r1-T16 clock 1547 MHz | recorder 0.75 cin 0.100 xorg 0.201 | bar window 62.8 updates/s, 3011.3 px/update (window 44096 px) | compositor overlay: 60.2 damage events/s, 100% of the screen per event, 301 of 301 events touch the bar rectangle
+ms-r2-AH  clock 1528 MHz | recorder 0.79 cin 0.003 xorg 0.097 | bar hidden: no bar window | compositor overlay: 0.2 damage events/s, 100% of the screen per event, 1 of 1 events touch the bar rectangle
+ms-r2-B   clock 1508 MHz | recorder 0.76 cin 0.012 xorg 0.105 | bar window 5.2 updates/s, 3842.8 px/update (window 43212 px) | compositor overlay: 5.2 damage events/s, 100% of the screen per event, 26 of 26 events touch the bar rectangle
+ms-r2-T16 clock 1255 MHz | recorder 1.09 cin 0.135 xorg 0.271 | bar window 62.6 updates/s, 3011.7 px/update (window 44096 px) | compositor overlay: 59.4 damage events/s, 100% of the screen per event, 297 of 297 events touch the bar rectangle
