@@ -1,0 +1,411 @@
+{
+  "tool": "fluidity_run.py",
+  "command": "record",
+  "host": "aurora-amd",
+  "kernel": "7.2.11-300.fc45.x86_64",
+  "session": {
+    "type": "wayland",
+    "desktop": "KDE",
+    "process": "plasmashell"
+  },
+  "started": "2026-11-29T20:19:18Z",
+  "arguments": {
+    "command": "record",
+    "run": "/home/patrick/work/i2158-lab/runs/aur-monitor-p1",
+    "build": [
+      "before=/home/patrick/work/i2158-lab/pkg/putgd-26.1129.7404-nightly-x86_64.AppImage",
+      "after=/home/patrick/work/i2158-lab/pkg/putgd-26.1129.7403-dev+gfe89577ed189-x86_64.AppImage"
+    ],
+    "output": null,
+    "rounds": 1,
+    "runtime_dir": null,
+    "frames": true,
+    "vnc_port": 5900,
+    "no_notifications": true,
+    "fps": 60,
+    "seconds": 15.0,
+    "target": "monitor",
+    "rect": null,
+    "real_data_home": false,
+    "kwin_entry": [
+      "before",
+      "after"
+    ],
+    "static": false,
+    "env": null
+  },
+  "builds": {
+    "before": {
+      "kind": "appimage",
+      "file": "putgd-26.1129.7404-nightly-x86_64.AppImage",
+      "sha256": "91e5701b7c755cf4d59497011190fd566b8cdfbd7a31bb9446a152312a887c0f"
+    },
+    "after": {
+      "kind": "appimage",
+      "file": "putgd-26.1129.7403-dev+gfe89577ed189-x86_64.AppImage",
+      "sha256": "eda6606d79f8f463fac7464ba0eeb20c20c58a2034f3f6275ad7271c70a33fb4"
+    }
+  },
+  "rounds": [
+    {
+      "build": "before",
+      "round": 1,
+      "started": "2026-11-29T20:19:18Z",
+      "fixture": {
+        "ok": true,
+        "state": "covered",
+        "output": "DP-2-HS173PC",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "strip": [
+          24,
+          24,
+          24
+        ],
+        "scale": 1
+      },
+      "output": {
+        "model": "DP-2-HS173PC",
+        "name": "DP-2",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "scale": 1
+      },
+      "acquisition": "kde-screencast",
+      "liveEncoders": [
+        "vah264enc",
+        "vaapih264enc",
+        "x264enc"
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "frame": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/frames/record-before-1.png",
+      "machineBusy": 0.136,
+      "cpuMs": {
+        "compositor": 6490,
+        "recorder": 8410,
+        "seconds": 15.0
+      },
+      "progress": {
+        "audioEncoder": "",
+        "audioSources": {
+          "microphone": false,
+          "system": false
+        },
+        "bytes": 22713131,
+        "durationUs": 15599999,
+        "encoder": "vah264enc",
+        "frameRate": 60,
+        "framesCaptured": 937,
+        "framesDelivered": 1001,
+        "framesDropped": 0,
+        "framesEncoded": 936,
+        "paused": false,
+        "recordingAudio": {
+          "effective": false,
+          "requested": false
+        },
+        "recordingMicrophone": {
+          "available": true,
+          "device": "Ryzen HD Audio Controller Analog Stereo",
+          "effective": false,
+          "requested": false
+        }
+      },
+      "durationUs": 15716666,
+      "wallSecondsRecorded": 15.0,
+      "load": 1.88232421875,
+      "export": "saved",
+      "clips": {
+        "working": {
+          "ok": true,
+          "clip": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/working/37887787-8e95-448b-b949-3545d35c8e86.mkv",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 943,
+          "durationS": 15.717,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 941,
+          "distinctPerSecond": 59.87,
+          "pairs": {
+            "repeat": 2,
+            "fluid": 938,
+            "skip1": 2,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.9958,
+          "longestStallFrames": 1,
+          "longestStallMs": 16.7,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.0,
+            "median": 17.0,
+            "max": 17.0,
+            "offGrid": 0
+          }
+        },
+        "copy": {
+          "ok": true,
+          "clip": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/out/before-1.mp4",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 943,
+          "durationS": 15.717,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 941,
+          "distinctPerSecond": 59.87,
+          "pairs": {
+            "repeat": 2,
+            "fluid": 938,
+            "skip1": 2,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.9958,
+          "longestStallFrames": 1,
+          "longestStallMs": 16.7,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.67,
+            "median": 16.67,
+            "max": 16.67,
+            "offGrid": 0
+          }
+        }
+      },
+      "ticks": {
+        "ok": true,
+        "file": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/logs/ticks-before-1.log",
+        "frames": 955,
+        "seconds": 15.91,
+        "nominalMs": 16.67,
+        "meanMs": 16.68,
+        "maxMs": 19.54,
+        "lateFrames": 0,
+        "lateFraction": 0.0,
+        "missedFrames": 0
+      },
+      "recorder": {
+        "pipeline:": "putgdpipewiresrc name=src fd=88 path=136 min-buffers=1 keepalive-time=1000 resend-last=true ! video/x-raw,max-framerate=0/1 ! queue name=cq leaky=downstream max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! videoconvert n-threads=4 ! videorate ! video/x-raw,format=NV12,framerate=60/1 ! queue name=eq max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! vah264enc bitrate=12441 key-int-max=120 b-frames=0 name=venc ! h264parse ! queue name=vq max-size-buffers=0 max-size-bytes=0 max-size-time=2000000000 ! matroskamux name=mux ! filesink name=sink location=\"/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/data/putgd/recording/37887787-8e95-448b-b949-3545d35c8e86/working.mkv\"",
+        "started with": "vah264enc on GstSystemClock, max_framerate unthrottled",
+        "timestamps:": "clock GstSystemClock, video lateness 8.8/20.1/33.1 ms (n=943), audio lateness none, frame age 3.4/4.7/16.7 ms (n=945), arrival-stamped frames 0, audio re-anchored 0 times",
+        "frames:": "943 reached the video encoder, 0 leaked at the capture queue; source arrivals 1008 (interval 3.5/15.6/21.7 ms (n=1007)), 0 with a repeated compositor time, contents 945 new / 63 same dropped, cadence lock 2 early dropped (0 of them cursor-only frames) / 1 resyncs / 0 changes slotted after a repeat"
+      },
+      "recorderEnvironment": {},
+      "recorderCpu": {
+        "ms": 8410,
+        "wallSeconds": 15.735,
+        "shareOfOneCore": 0.534,
+        "pidsBefore": [
+          "952731"
+        ],
+        "pidsAfter": [
+          "952731"
+        ]
+      }
+    },
+    {
+      "build": "after",
+      "round": 1,
+      "started": "2026-11-29T20:19:53Z",
+      "fixture": {
+        "ok": true,
+        "state": "covered",
+        "output": "DP-2-HS173PC",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "strip": [
+          24,
+          24,
+          24
+        ],
+        "scale": 1
+      },
+      "output": {
+        "model": "DP-2-HS173PC",
+        "name": "DP-2",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "scale": 1
+      },
+      "acquisition": "kde-screencast",
+      "liveEncoders": [
+        "vah264enc",
+        "vaapih264enc",
+        "x264enc"
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "frame": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/frames/record-after-1.png",
+      "machineBusy": 0.166,
+      "cpuMs": {
+        "compositor": 7930,
+        "recorder": 10300,
+        "seconds": 15.0
+      },
+      "progress": {
+        "audioEncoder": "",
+        "audioSources": {
+          "microphone": false,
+          "system": false
+        },
+        "bytes": 22713131,
+        "durationUs": 15616666,
+        "encoder": "vah264enc",
+        "frameRate": 60,
+        "framesCaptured": 934,
+        "framesDelivered": 1697,
+        "framesDropped": 0,
+        "framesEncoded": 937,
+        "paused": false,
+        "recordingAudio": {
+          "effective": false,
+          "requested": false
+        },
+        "recordingMicrophone": {
+          "available": true,
+          "device": "Ryzen HD Audio Controller Analog Stereo",
+          "effective": false,
+          "requested": false
+        }
+      },
+      "durationUs": 15749999,
+      "wallSecondsRecorded": 15.0,
+      "load": 1.47607421875,
+      "export": "saved",
+      "clips": {
+        "working": {
+          "ok": true,
+          "clip": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/working/9dda6dec-08d4-4c29-8951-008943e2dd95.mkv",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 945,
+          "durationS": 15.75,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 932,
+          "distinctPerSecond": 59.18,
+          "pairs": {
+            "repeat": 13,
+            "fluid": 923,
+            "skip1": 8,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.9778,
+          "longestStallFrames": 1,
+          "longestStallMs": 16.7,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.0,
+            "median": 17.0,
+            "max": 17.0,
+            "offGrid": 0
+          }
+        },
+        "copy": {
+          "ok": true,
+          "clip": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/out/after-1.mp4",
+          "strip": [
+            24,
+            24,
+            24
+          ],
+          "frames": 945,
+          "durationS": 15.75,
+          "clipFps": 60.0,
+          "nominalFps": 60,
+          "unreadable": 0,
+          "distinctSourceFrames": 932,
+          "distinctPerSecond": 59.17,
+          "pairs": {
+            "repeat": 13,
+            "fluid": 923,
+            "skip1": 8,
+            "skip2plus": 0,
+            "backwards": 0
+          },
+          "fluidFraction": 0.9778,
+          "longestStallFrames": 1,
+          "longestStallMs": 16.7,
+          "longestSkipFrames": 1,
+          "longestSkipMs": 16.7,
+          "ptsGapMs": {
+            "min": 16.67,
+            "median": 16.67,
+            "max": 16.67,
+            "offGrid": 0
+          }
+        }
+      },
+      "ticks": {
+        "ok": true,
+        "file": "/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/logs/ticks-after-1.log",
+        "frames": 952,
+        "seconds": 15.92,
+        "nominalMs": 16.67,
+        "meanMs": 16.741,
+        "maxMs": 33.87,
+        "lateFrames": 4,
+        "lateFraction": 0.0042,
+        "missedFrames": 4
+      },
+      "recorder": {
+        "pipeline:": "putgdpipewiresrc name=src fd=88 path=136 min-buffers=1 keepalive-time=1000 resend-last=true ! video/x-raw,max-framerate=0/1 ! queue name=cq leaky=downstream max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! videoconvert n-threads=4 ! videorate ! video/x-raw,format=NV12,framerate=60/1 ! queue name=eq max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! vah264enc bitrate=12441 key-int-max=120 b-frames=0 name=venc ! h264parse ! queue name=vq max-size-buffers=0 max-size-bytes=0 max-size-time=2000000000 ! matroskamux name=mux ! filesink name=sink location=\"/var/home/patrick/work/i2158-lab/runs/aur-monitor-p1/data/putgd/recording/9dda6dec-08d4-4c29-8951-008943e2dd95/working.mkv\"",
+        "started with": "vah264enc on GstSystemClock, max_framerate unthrottled",
+        "timestamps:": "clock GstSystemClock, video lateness -3.0/15.3/44.0 ms (n=945), audio lateness none, frame age 2.5/4.8/18.2 ms (n=972), arrival-stamped frames 0, audio re-anchored 0 times",
+        "frames:": "945 reached the video encoder, 0 leaked at the capture queue; source arrivals 1712 (interval 3.0/9.2/22.5 ms (n=1711)), 0 with a repeated compositor time, contents 965 new / 740 same dropped, cadence lock 30 early dropped (0 of them cursor-only frames) / 4 resyncs / 2 changes slotted after a repeat"
+      },
+      "recorderEnvironment": {},
+      "recorderCpu": {
+        "ms": 10300,
+        "wallSeconds": 15.764,
+        "shareOfOneCore": 0.653,
+        "pidsBefore": [
+          "953698"
+        ],
+        "pidsAfter": [
+          "953698"
+        ]
+      }
+    }
+  ]
+}
