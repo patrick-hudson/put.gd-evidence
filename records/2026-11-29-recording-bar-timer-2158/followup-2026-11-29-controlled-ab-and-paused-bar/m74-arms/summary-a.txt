@@ -1,0 +1,52 @@
+runs 39 main 36
+B  n=12 dps 58.71 ± 1.24 (55.23–59.87) | cpu 1.11 ± 0.29 (0.66–1.38) | cinnamon 0.16 ± 0.03 (0.10–0.20) | xorg 0.31 ± 0.06 (0.22–0.37) | busy 0.51 ± 0.11 (0.34–0.62) | freq 1373.42 ± 400.76 (906.70–1992.70) | temp 61.25 ± 1.09 (58.00–62.00) | high-state 8/12 | dropped 0 | reduced 0
+AV n=12 dps 53.94 ± 4.81 (42.17–59.87) | cpu 1.21 ± 0.24 (0.64–1.43) | cinnamon 0.17 ± 0.03 (0.11–0.20) | xorg 0.33 ± 0.05 (0.23–0.38) | busy 0.54 ± 0.09 (0.33–0.62) | freq 1267.29 ± 396.99 (873.40–2106.50) | temp 61.25 ± 0.60 (60.00–62.00) | high-state 10/12 | dropped 0 | reduced 0
+AH n=12 dps 59.10 ± 0.47 (58.38–59.94) | cpu 1.14 ± 0.25 (0.66–1.38) | cinnamon 0.16 ± 0.03 (0.10–0.18) | xorg 0.32 ± 0.05 (0.22–0.37) | busy 0.53 ± 0.10 (0.33–0.61) | freq 1304.42 ± 364.29 (981.30–1964.00) | temp 61.58 ± 0.64 (61.00–63.00) | high-state 9/12 | dropped 0 | reduced 0
+paired AV-B dps: n=12 mean -4.77 sd 5.20 se 1.50 (after-lower in 10)
+paired AV-AH dps: n=12 mean -5.17 sd 5.01 se 1.45 (after-lower in 10)
+paired AH-B dps: n=12 mean 0.39 sd 1.31 se 0.38 (after-lower in 5)
+paired AV-B cpu: n=12 mean 0.09 sd 0.24 se 0.07 (after-lower in 5)
+paired AV-AH cpu: n=12 mean 0.06 sd 0.38 se 0.11 (after-lower in 5)
+paired AH-B cpu: n=12 mean 0.03 sd 0.35 se 0.10 (after-lower in 8)
+paired AV-B cin: n=12 mean 0.01 sd 0.03 se 0.01 (after-lower in 4)
+paired AV-AH cin: n=12 mean 0.01 sd 0.05 se 0.01 (after-lower in 5)
+paired AH-B cin: n=12 mean -0.00 sd 0.04 se 0.01 (after-lower in 9)
+-- state analysis (all runs)
+freq     high mean 1101.693 (n=27) | low mean 1955.089 (n=9)
+freqmin  high mean 799.993 (n=27) | low mean 1390.789 (n=9)
+temp     high mean 61.444 (n=27) | low mean 61.111 (n=9)
+cin      high mean 0.178 (n=27) | low mean 0.111 (n=9)
+xorg     high mean 0.349 (n=27) | low mean 0.234 (n=9)
+load0    high mean 2.432 (n=27) | low mean 2.539 (n=9)
+gap      high mean 46.741 (n=27) | low mean 46.25 (n=8)
+busy     high mean 0.584 (n=27) | low mean 0.355 (n=9)
+late     high mean 0.063 (n=27) | low mean 0.007 (n=9)
+dps      high mean 56.47 (n=27) | low mean 59.599 (n=9)
+state by position in round (first/second/third): [(0, 9, 12), (1, 9, 12), (2, 9, 12)]
+state sequence: llHHHHllHHHllHlHHHHHlHHHHHHHHHHHHHlH
+arm sequence  : BVhVhBhBVBVhVhBhBVBVhVhBhBVBVhVhBhBV
+idle B 59.29 1.354 high gap 380.0 freq 946.7
+idle AV 58.38 1.162 high gap 46.0 freq 1200.0
+idle AH 59.94 0.718 low gap 46.0 freq 1820.0
+
+-- by CPU state (default governor): arm, n, dps mean±sd (min–max), fixture late fraction, CPU MHz, recorder cores
+low B n=4 dps 59.58 ± 0.29 (59.10–59.87) late 0.008 freq 1919 MHz cpu 0.72 xorg 0.237 cinnamon 0.113
+low AV n=2 dps 59.84 ± 0.03 (59.81–59.87) late 0.003 freq 2090 MHz cpu 0.68 xorg 0.229 cinnamon 0.111
+low AH n=3 dps 59.46 ± 0.54 (58.71–59.94) late 0.009 freq 1913 MHz cpu 0.72 xorg 0.233 cinnamon 0.108
+high B n=8 dps 58.28 ± 1.31 (55.23–59.36) late 0.030 freq 1101 MHz cpu 1.31 xorg 0.352 cinnamon 0.183
+high AV n=10 dps 52.76 ± 4.41 (42.17–57.36) late 0.127 freq 1103 MHz cpu 1.31 xorg 0.347 cinnamon 0.179
+high AH n=9 dps 58.99 ± 0.38 (58.38–59.62) late 0.021 freq 1102 MHz cpu 1.28 xorg 0.349 cinnamon 0.174
+
+-- per round: arm dps/recorder cores/MHz
+r1 B 59.74 / 0.66 / 1886 | AV 59.87 / 0.64 / 2073 | AH 59.04 / 1.29 / 1073
+r2 B 58.78 / 1.31 / 906 | AV 42.17 / 1.30 / 1086 | AH 58.38 / 1.23 / 1217
+r3 B 59.61 / 0.73 / 1992 | AV 54.06 / 1.27 / 1020 | AH 59.94 / 0.66 / 1964
+r4 B 58.26 / 1.32 / 1018 | AV 52.60 / 1.38 / 873 | AH 59.74 / 0.73 / 1957
+r5 B 59.87 / 0.68 / 1983 | AV 59.81 / 0.71 / 2106 | AH 58.58 / 1.10 / 1340
+r6 B 59.04 / 1.33 / 1104 | AV 53.54 / 1.34 / 1220 | AH 59.62 / 1.22 / 1100
+r7 B 55.23 / 1.11 / 1300 | AV 57.36 / 1.26 / 1186 | AH 58.71 / 0.78 / 1818
+r8 B 59.36 / 1.38 / 1213 | AV 57.08 / 1.27 / 1046 | AH 59.36 / 1.38 / 1040
+r9 B 57.30 / 1.34 / 986 | AV 54.14 / 1.20 / 1460 | AH 59.17 / 1.32 / 1044
+r10 B 59.03 / 1.32 / 1193 | AV 55.50 / 1.40 / 956 | AH 58.71 / 1.35 / 1040
+r11 B 59.23 / 1.35 / 1080 | AV 47.32 / 1.28 / 1216 | AH 59.23 / 1.29 / 1076
+r12 B 59.10 / 0.83 / 1813 | AV 53.82 / 1.43 / 960 | AH 58.78 / 1.36 / 981
