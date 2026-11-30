@@ -1,0 +1,185 @@
+[
+  {
+    "name": "ecm",
+    "commit": "f694cada1ca4cba20bbf3848b2b142ec7f6a5de5",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/ecm"
+  },
+  {
+    "name": "qtkeychain",
+    "commit": "e86bc3cbb50b172be61ed857803a372412b6ad85",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qtkeychain"
+  },
+  {
+    "name": "layershell",
+    "commit": "aec8e40027e62823d8e1ac696f9f593715c74965",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/layershell"
+  },
+  {
+    "name": "ffmpeg",
+    "commit": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/ffmpeg",
+    "configure": [
+      "--enable-shared",
+      "--disable-static",
+      "--enable-pic",
+      "--disable-programs",
+      "--disable-avdevice",
+      "--disable-doc",
+      "--disable-debug",
+      "--disable-autodetect",
+      "--disable-everything",
+      "--disable-network",
+      "--disable-xlib",
+      "--enable-gpl",
+      "--enable-pthreads",
+      "--enable-avcodec",
+      "--enable-avformat",
+      "--enable-avfilter",
+      "--enable-swscale",
+      "--enable-swresample",
+      "--enable-vaapi",
+      "--enable-ffnvcodec",
+      "--enable-nvenc",
+      "--enable-libvpx",
+      "--enable-libwebp",
+      "--enable-libopus",
+      "--enable-libx264",
+      "--enable-libx265",
+      "--enable-protocol=file",
+      "--enable-demuxer=matroska,mov,gif",
+      "--enable-muxer=mp4,webm,gif,webp,matroska",
+      "--enable-decoder=h264,aac,libvpx_vp9,opus,gif,mjpeg,pcm_s16le",
+      "--enable-parser=h264,aac,vp9,opus,gif,mjpeg",
+      "--enable-bsfs",
+      "--enable-encoder=h264_vaapi,hevc_vaapi,h264_nvenc,hevc_nvenc,libx264,libx265,libvpx_vp9,gif,libwebp_anim,aac,libopus,mjpeg,pcm_s16le",
+      "--enable-filter=buffer,buffersink,abuffer,abuffersink,null,anull,trim,atrim,setpts,asetpts,format,aformat,aresample,scale,crop,avgblur,drawbox,split,overlay,fps,palettegen,paletteuse"
+    ]
+  },
+  {
+    "name": "leptonica",
+    "commit": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/leptonica",
+    "configure": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DCMAKE_INSTALL_PREFIX=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DCMAKE_PREFIX_PATH=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN",
+      "-DBUILD_PROG=OFF",
+      "-DSW_BUILD=OFF",
+      "-DENABLE_ZLIB=OFF",
+      "-DENABLE_PNG=OFF",
+      "-DENABLE_GIF=OFF",
+      "-DENABLE_JPEG=OFF",
+      "-DENABLE_TIFF=OFF",
+      "-DENABLE_WEBP=OFF",
+      "-DENABLE_OPENJPEG=OFF"
+    ]
+  },
+  {
+    "name": "tesseract",
+    "commit": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/tesseract",
+    "configure": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DCMAKE_INSTALL_PREFIX=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DCMAKE_PREFIX_PATH=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN",
+      "-DDISABLED_LEGACY_ENGINE=OFF",
+      "-DDISABLE_CURL=ON",
+      "-DDISABLE_ARCHIVE=ON",
+      "-DDISABLE_TIFF=ON",
+      "-DOPENMP_BUILD=OFF",
+      "-DBUILD_TRAINING_TOOLS=OFF",
+      "-DBUILD_TESTS=OFF",
+      "-DGRAPHICS_DISABLED=ON",
+      "-DINSTALL_CONFIGS=OFF",
+      "-DENABLE_NATIVE=OFF"
+    ]
+  },
+  {
+    "name": "zxing",
+    "commit": "287c85df6f961c8efbfb5ffd736cd9457b8b890e",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/zxing",
+    "configure": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DCMAKE_INSTALL_PREFIX=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DCMAKE_PREFIX_PATH=/__w/put.gd-desktop/put.gd-desktop/build/appimage-deps",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN",
+      "-DZXING_READERS=ON",
+      "-DZXING_WRITERS=OFF",
+      "-DZXING_EXAMPLES=OFF",
+      "-DZXING_C_API=OFF",
+      "-DZXING_UNIT_TESTS=OFF",
+      "-DZXING_BLACKBOX_TESTS=OFF",
+      "-DZXING_DEPENDENCIES=LOCAL"
+    ]
+  },
+  {
+    "name": "tessdata_fast",
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast.git",
+    "ref": "main",
+    "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "file": "eng.traineddata",
+    "scriptFiles": {
+      "osd.traineddata": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff",
+      "chi_sim.traineddata": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "jpn.traineddata": "1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d",
+      "kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+      "rus.traineddata": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+      "ara.traineddata": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+      "heb.traineddata": "11f9e43ab227f786352a50f75c94c2e9906f1baba86d93276da19da7ce0904db",
+      "hin.traineddata": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
+      "tha.traineddata": "294227cc2d1292b0acb28d61d4115c88252b96d466ca90b417cf4cf0c67bf07c",
+      "ell.traineddata": "4fba8a0b461038d51f1c20d043d4f2ac38c4e778f1b90830847f7bd8fa3ba726"
+    }
+  },
+  {
+    "name": "qtbase",
+    "commit": "5af1a37e31a869cd6eb8a73d82e2c71a450e6634",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qtbase",
+    "licenseOnly": true
+  },
+  {
+    "name": "qtwayland",
+    "commit": "966a42a19fcde2ff0cee3e0cd692237eef9bfb3d",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qtwayland",
+    "licenseOnly": true
+  },
+  {
+    "name": "qtsvg",
+    "commit": "ce2d9787bf7c6e4d9ab79b33b99ebbcfec7aef00",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qtsvg",
+    "licenseOnly": true
+  },
+  {
+    "name": "qtimageformats",
+    "commit": "032f617fbb10c3116e1cf23b630974f9f729efd1",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qtimageformats",
+    "licenseOnly": true
+  },
+  {
+    "name": "qttranslations",
+    "commit": "201bdab42f65751f1392b38a5f64ecccc9a0657d",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/qttranslations",
+    "licenseOnly": true
+  },
+  {
+    "name": "icu",
+    "commit": "680f521746a3bd6a86f25f25ee50a62d88b489cf",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/icu",
+    "licenseOnly": true
+  },
+  {
+    "name": "mimalloc",
+    "commit": "8c532c32c3c96e5ba1f2283e032f69ead8add00f",
+    "source": "/__w/put.gd-desktop/put.gd-desktop/build/dependencies/appimage/mimalloc",
+    "licenseOnly": true
+  }
+]

@@ -1,0 +1,237 @@
+{
+ "method": "same 600 seeded synthetic scenes (seed d1130), same driver and matcher built from the candidate tree, helper = putgd-ocr of each AppImage (nightly v26.1129.7396 Tesseract 5.5.4, candidate Tesseract 5.5.5), scored by tools/lab/redact_fuzz fuzz.py score",
+ "totals": {
+  "nightly": {
+   "scenes": 600,
+   "missing": 0,
+   "incomplete": 0,
+   "secrets": {
+    "name": 1104,
+    "ip": 613,
+    "phone": 951,
+    "key": 1152,
+    "email": 1289,
+    "gap": 215,
+    "card": 748
+   },
+   "marks": {
+    "all": 8258,
+    "check": 3315
+   }
+  },
+  "cand": {
+   "scenes": 600,
+   "missing": 0,
+   "incomplete": 0,
+   "secrets": {
+    "name": 1104,
+    "ip": 613,
+    "phone": 951,
+    "key": 1152,
+    "email": 1289,
+    "gap": 215,
+    "card": 748
+   },
+   "marks": {
+    "all": 8160,
+    "check": 3242
+   }
+  }
+ },
+ "profileAll_byTypeAndCause": {
+  "DESIGN/rule": {
+   "nightly_5.5.4": 127,
+   "candidate_5.5.5": 127,
+   "diff": 0
+  },
+  "FN/ocr": {
+   "nightly_5.5.4": 398,
+   "candidate_5.5.5": 401,
+   "diff": 3
+  },
+  "FN/rule": {
+   "nightly_5.5.4": 87,
+   "candidate_5.5.5": 86,
+   "diff": -1
+  },
+  "FP/ocr": {
+   "nightly_5.5.4": 523,
+   "candidate_5.5.5": 531,
+   "diff": 8
+  },
+  "FP/rule": {
+   "nightly_5.5.4": 948,
+   "candidate_5.5.5": 937,
+   "diff": -11
+  },
+  "OVER/ocr": {
+   "nightly_5.5.4": 21,
+   "candidate_5.5.5": 18,
+   "diff": -3
+  },
+  "OVER/rule": {
+   "nightly_5.5.4": 102,
+   "candidate_5.5.5": 98,
+   "diff": -4
+  },
+  "PARTIAL/ocr": {
+   "nightly_5.5.4": 130,
+   "candidate_5.5.5": 122,
+   "diff": -8
+  },
+  "PARTIAL/rule": {
+   "nightly_5.5.4": 16,
+   "candidate_5.5.5": 17,
+   "diff": 1
+  }
+ },
+ "profileCheck_byTypeAndCause": {
+  "FN/ocr": {
+   "nightly_5.5.4": 198,
+   "candidate_5.5.5": 201,
+   "diff": 3
+  },
+  "FN/rule": {
+   "nightly_5.5.4": 64,
+   "candidate_5.5.5": 63,
+   "diff": -1
+  },
+  "FP/ocr": {
+   "nightly_5.5.4": 150,
+   "candidate_5.5.5": 159,
+   "diff": 9
+  },
+  "FP/rule": {
+   "nightly_5.5.4": 274,
+   "candidate_5.5.5": 271,
+   "diff": -3
+  },
+  "OVER/ocr": {
+   "nightly_5.5.4": 19,
+   "candidate_5.5.5": 16,
+   "diff": -3
+  },
+  "OVER/rule": {
+   "nightly_5.5.4": 101,
+   "candidate_5.5.5": 97,
+   "diff": -4
+  },
+  "PARTIAL/ocr": {
+   "nightly_5.5.4": 9,
+   "candidate_5.5.5": 8,
+   "diff": -1
+  },
+  "PARTIAL/rule": {
+   "nightly_5.5.4": 7,
+   "candidate_5.5.5": 8,
+   "diff": 1
+  }
+ },
+ "profileAll_ocrCaused_byTypeAndKind": {
+  "FN/card": {
+   "nightly_5.5.4": 57,
+   "candidate_5.5.5": 61,
+   "diff": 4
+  },
+  "FN/email": {
+   "nightly_5.5.4": 103,
+   "candidate_5.5.5": 111,
+   "diff": 8
+  },
+  "FN/gap": {
+   "nightly_5.5.4": 28,
+   "candidate_5.5.5": 26,
+   "diff": -2
+  },
+  "FN/ip": {
+   "nightly_5.5.4": 45,
+   "candidate_5.5.5": 37,
+   "diff": -8
+  },
+  "FN/key": {
+   "nightly_5.5.4": 66,
+   "candidate_5.5.5": 65,
+   "diff": -1
+  },
+  "FN/name": {
+   "nightly_5.5.4": 36,
+   "candidate_5.5.5": 35,
+   "diff": -1
+  },
+  "FN/phone": {
+   "nightly_5.5.4": 63,
+   "candidate_5.5.5": 66,
+   "diff": 3
+  },
+  "FP/card": {
+   "nightly_5.5.4": 16,
+   "candidate_5.5.5": 17,
+   "diff": 1
+  },
+  "FP/email": {
+   "nightly_5.5.4": 5,
+   "candidate_5.5.5": 2,
+   "diff": -3
+  },
+  "FP/key": {
+   "nightly_5.5.4": 134,
+   "candidate_5.5.5": 142,
+   "diff": 8
+  },
+  "FP/phone": {
+   "nightly_5.5.4": 368,
+   "candidate_5.5.5": 370,
+   "diff": 2
+  },
+  "OVER/email": {
+   "nightly_5.5.4": 2,
+   "candidate_5.5.5": 2,
+   "diff": 0
+  },
+  "OVER/key": {
+   "nightly_5.5.4": 19,
+   "candidate_5.5.5": 16,
+   "diff": -3
+  },
+  "PARTIAL/card": {
+   "nightly_5.5.4": 22,
+   "candidate_5.5.5": 23,
+   "diff": 1
+  },
+  "PARTIAL/email": {
+   "nightly_5.5.4": 70,
+   "candidate_5.5.5": 72,
+   "diff": 2
+  },
+  "PARTIAL/gap": {
+   "nightly_5.5.4": 1,
+   "candidate_5.5.5": 1,
+   "diff": 0
+  },
+  "PARTIAL/ip": {
+   "nightly_5.5.4": 1,
+   "candidate_5.5.5": 1,
+   "diff": 0
+  },
+  "PARTIAL/key": {
+   "nightly_5.5.4": 9,
+   "candidate_5.5.5": 9,
+   "diff": 0
+  },
+  "PARTIAL/name": {
+   "nightly_5.5.4": 3,
+   "candidate_5.5.5": 3,
+   "diff": 0
+  },
+  "PARTIAL/phone": {
+   "nightly_5.5.4": 24,
+   "candidate_5.5.5": 13,
+   "diff": -11
+  }
+ },
+ "secretsMissed_FN_allCauses_profileAll": {
+  "nightly_5.5.4": 485,
+  "candidate_5.5.5": 487,
+  "of": 6072
+ }
+}
