@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-11-30-settings-split-2151](2026-11-30-settings-split-2151/README.md) | #2151, #2172 | Settings → Capture split into three pages (#2151, PR #2172) |
 | [2026-11-30-dependency-candidate-75905073](2026-11-30-dependency-candidate-75905073/README.md) | #75905073 | Dependency candidate `deps-20261130`: desktop acceptance (2026-11-30) |
 | [2026-11-29-recording-bar-timer-2158](2026-11-29-recording-bar-timer-2158/README.md) | #2158 | #2158 recording bar timer: recording cost and before/after clips (2026-11-29) |
 | [2026-11-29-proton-loading-strip](2026-11-29-proton-loading-strip/README.md) | #2149, #2153 | Proton Drive loading strip on a real build (#2149, PR #2153) |
