@@ -1,0 +1,49 @@
+runs 36 | slow-clock runs (mean MHz < 1500): 20 | recorder>=1.0 core agrees in 36 of 36
+
+## ALL runs
+B    n=12 dps 58.59 ± 1.36 (min 56.21)       late 0.025 ± 0.022 | cpu 1.01 | cinn 0.145 | xorg 0.290 | MHz 1514 | dropped 0 reduced 0
+A100 n=12 dps 57.95 ± 2.30 (min 52.99)       late 0.036 ± 0.039 | cpu 1.11 | cinn 0.158 | xorg 0.312 | MHz 1331 | dropped 0 reduced 0
+AH   n=12 dps 57.70 ± 2.88 (min 51.11)       late 0.035 ± 0.039 | cpu 1.03 | cinn 0.140 | xorg 0.293 | MHz 1483 | dropped 0 reduced 0
+
+## SLOW-clock runs
+B    n= 6 dps 57.59 ± 1.25 (min 56.21)       late 0.044 ± 0.017 | cpu 1.30 | cinn 0.180 | xorg 0.352 | MHz 1144 | dropped 0 reduced 0
+A100 n= 8 dps 57.12 ± 2.41 (min 52.99)       late 0.050 ± 0.041 | cpu 1.28 | cinn 0.177 | xorg 0.347 | MHz 1086 | dropped 0 reduced 0
+AH   n= 6 dps 57.29 ± 2.50 (min 53.69)       late 0.048 ± 0.043 | cpu 1.28 | cinn 0.168 | xorg 0.342 | MHz 1171 | dropped 0 reduced 0
+
+## FAST-clock runs
+B    n= 6 dps 59.58 ± 0.45 (min 58.77)       late 0.007 ± 0.006 | cpu 0.72 | cinn 0.110 | xorg 0.229 | MHz 1884 | dropped 0 reduced 0
+A100 n= 4 dps 59.61 ± 0.35 (min 59.03)       late 0.007 ± 0.007 | cpu 0.79 | cinn 0.119 | xorg 0.244 | MHz 1820 | dropped 0 reduced 0
+AH   n= 6 dps 58.11 ± 3.16 (min 51.11)       late 0.022 ± 0.029 | cpu 0.79 | cinn 0.113 | xorg 0.243 | MHz 1795 | dropped 0 reduced 0
+
+## paired distinctPerSecond, arm minus B, all rounds / rounds where both runs were slow-clock
+A100 all: n=12 mean -0.64  SE 0.88  (arm lower in 6)   | slow: n= 6 mean +0.09  SE 1.38  (arm lower in 2)
+AH   all: n=12 mean -0.89  SE 0.91  (arm lower in 5)   | slow: n= 5 mean -0.37  SE 1.40  (arm lower in 2)
+## paired distinctPerSecond, arm minus AH
+B    all: n=12 mean +0.89  SE 0.91  (arm lower in 6)   | slow: n= 5 mean +0.37  SE 1.40  (arm lower in 3)
+A100 all: n=12 mean +0.25  SE 1.13  (arm lower in 5)   | slow: n= 5 mean +0.76  SE 2.11  (arm lower in 1)
+
+## paired fixture late fraction, arm minus B, all rounds / rounds where both runs were slow-clock
+A100 all: n=12 mean +0.01  SE 0.01  (arm lower in 6)   | slow: n= 6 mean -0.00  SE 0.02  (arm lower in 4)
+AH   all: n=12 mean +0.01  SE 0.01  (arm lower in 7)   | slow: n= 5 mean +0.01  SE 0.02  (arm lower in 3)
+## paired fixture late fraction, arm minus AH
+B    all: n=12 mean -0.01  SE 0.01  (arm lower in 4)   | slow: n= 5 mean -0.01  SE 0.02  (arm lower in 2)
+A100 all: n=12 mean +0.00  SE 0.02  (arm lower in 4)   | slow: n= 5 mean -0.02  SE 0.04  (arm lower in 3)
+
+## clock state sequence (S slow, f fast) by arm order in time
+SSSSffffffffSSSSffSSfSSSffffSfSSSSSS
+
+## unpaired (Welch) distinctPerSecond difference by clock state: arm minus B | arm minus AH
+ALL  A100 | vs B: n=12 vs 12  diff -0.64  SE 0.81        | vs AH: n=12 vs 12  diff +0.25  SE 1.11
+ALL  AH   | vs B: n=12 vs 12  diff -0.89  SE 0.96        | vs AH: -
+ALL  B    | vs B: -                                      | vs AH: n=12 vs 12  diff +0.89  SE 0.96
+SLOW A100 | vs B: n=8 vs 6  diff -0.48  SE 1.07          | vs AH: n=8 vs 6  diff -0.18  SE 1.44
+SLOW AH   | vs B: n=6 vs 6  diff -0.30  SE 1.25          | vs AH: -
+SLOW B    | vs B: -                                      | vs AH: n=6 vs 6  diff +0.30  SE 1.25
+FAST A100 | vs B: n=4 vs 6  diff +0.03  SE 0.28          | vs AH: n=4 vs 6  diff +1.51  SE 1.43
+FAST AH   | vs B: n=6 vs 6  diff -1.47  SE 1.43          | vs AH: -
+FAST B    | vs B: -                                      | vs AH: n=6 vs 6  diff +1.47  SE 1.43
+
+## clock state per arm (slow-clock runs / runs, mean MHz)
+B     slow 6 of 12, mean 1514 MHz
+A100  slow 8 of 12, mean 1331 MHz
+AH    slow 6 of 12, mean 1483 MHz
