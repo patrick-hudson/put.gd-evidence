@@ -11,3 +11,9 @@ commit e9cb917a0 (no visible change since, through 6d3076c20), annotated with re
 - 07: Random names hides Custom file-name pattern.
 - 08: Text & redaction at 150% text and 1060x680.
 - 09: the sensitive-text card's states: off, on with kinds, and both states with text recognition unavailable.
+
+Real-desktop check (CI AppImages of the PR; frames show only put.gd's window or its notification):
+- 10: aurora-amd, Plasma Wayland, build 26.1130.7483-dev+g086a811c1c43: Tab reached Custom file-name pattern (full-row focus ring).
+- 11: m74, Cinnamon X11, same build: Space opened it.
+- 12: m74, build 26.1130.7482-dev+g6d3076c20ffc: Save & share with no output, after a restart.
+- 13, 14: aurora-amd and m74, same build: the output_required notification names Settings → Save & share, with a literal "&".
