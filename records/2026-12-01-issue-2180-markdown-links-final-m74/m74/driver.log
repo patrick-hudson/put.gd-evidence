@@ -1,0 +1,54 @@
+build 26.1201.7545-dev+g2b953893b2d6 2b953893b2d613cd57da660d5fee7d7240c070eb
+credentials completed
+resident pid 695353 prefix acceptance/f2180-20261201T054702Z-cinnamon/
+linkFormat now markdown
+upload 2-markdown-one-png operation e1090044 files 1 ['uploaded']
+CHECK 2-markdown-one-png PASS 
+   clipboard: ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+upload 3-markdown-png-and-txt operation cdbca2e5 files 2 ['uploaded', 'uploaded']
+CHECK 3-markdown-png-and-txt PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+              [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-note.txt?…)
+upload 4a-html-one-png operation 4b75889a files 1 ['uploaded']
+CHECK 4a-html-one-png PASS 
+   clipboard: <img src="https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-three.png?…" alt="f2180-three.png">
+upload 4b-link-one-png operation 20685162 files 1 ['uploaded']
+CHECK 4b-link-one-png PASS 
+   clipboard: https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-four.png?…
+uploads: 2-markdown-one-png PASS, 3-markdown-png-and-txt PASS, 4a-html-one-png PASS, 4b-link-one-png PASS
+selection actions [] eligibleLinkIds 2
+copySelectedMarkdown True 
+CHECK 5a PASS (two lines, one per file of the batch row) 
+   clipboard: [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-note.txt?…)
+              ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+two-row selection actions ['copyLinks', 'copyMarkdown', 'delete', 'clearSelection']
+CHECK 5e PASS 
+   clipboard: [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-note.txt?…)
+              ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+              ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+CHECK 5c markdown PASS ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+CHECK 5c html PASS <img src="https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…" alt="f2180-one.png">
+CHECK 5c link PASS https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…
+CHECK 5d PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+              [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-note.txt?…)
+sentinel set True
+CHECK 5b-real-rowmenu-copy-as-markdown PASS 
+   clipboard: ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+sentinel set True
+CHECK 5b-real-rowmenu-copy-link PASS 
+   clipboard: https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…
+sentinel set True
+CHECK 6c-copy-as-markdown-before-paste PASS 
+   clipboard: ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+sentinel set True
+CHECK 4-details-more-menu-copy-as-markdown-chosen-file PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+PASS 2 lines
+![f2180-four.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-four.png?…)
+![f2180-three.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-three.png?…)
+PASS 3 lines
+[f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-note.txt?…)
+![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-two.png?…)
+![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T054702Z-cinnamon/f2180-one.png?…)
+deleted through put.gd: 6 ['removed', 'removed', 'removed', 'removed', 'removed', 'removed']
