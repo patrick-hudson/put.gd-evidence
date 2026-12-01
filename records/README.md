@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-01-issue-2180-markdown-links](2026-12-01-issue-2180-markdown-links/README.md) | #2180, #2187 | Link format and Copy as Markdown on three real desktops (#2180, PR #2187) |
 | [2026-12-01-issue-2178-copy-image-desktops](2026-12-01-issue-2178-copy-image-desktops/README.md) | #2178 | Copy image from region: physical-desktop clipboard persistence (#2178) |
 | [2026-12-01-file-manager-coexistence-2138](2026-12-01-file-manager-coexistence-2138/README.md) | #2138, #2181 | File manager menus: AppImage and package side by side (#2138, PR #2181) |
 
