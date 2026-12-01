@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-01-site-docs-shots-26.1201](2026-12-01-site-docs-shots-26.1201/README.md) | — | Site shots and user guide for stable 26.1201.7501 |
 | [2026-12-01-aurora-scroll-input](2026-12-01-aurora-scroll-input/README.md) | — | Aurora scrolling capture — stuck Shift in wall input, not a Firefox capture regression |
 | [2026-12-01-issue-2180-markdown-links-final-f44](2026-12-01-issue-2180-markdown-links-final-f44/README.md) | #2180, #2187 | Link format and Copy as Markdown on f44, final head of PR #2187 (#2180) |
 | [2026-12-01-history-drag-out](2026-12-01-history-drag-out/README.md) | #2182, #2188 | History drag-out on real desktops (#2182, PR #2188) |
