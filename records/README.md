@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-01-issue-2180-markdown-links-final-f44](2026-12-01-issue-2180-markdown-links-final-f44/README.md) | #2180, #2187 | Link format and Copy as Markdown on f44, final head of PR #2187 (#2180) |
 | [2026-12-01-history-drag-out](2026-12-01-history-drag-out/README.md) | #2182, #2188 | History drag-out on real desktops (#2182, PR #2188) |
 | [2026-12-01-issue-2180-markdown-links-final-m74-r2](2026-12-01-issue-2180-markdown-links-final-m74-r2/README.md) | #2180, #2187 | Copy links as Markdown and Link format help wording at the final head, m74 (#2180, PR #2187) |
 | [2026-12-01-v26.1201.7501-acceptance](2026-12-01-v26.1201.7501-acceptance/README.md) | — | Stable v26.1201.7501 acceptance |
