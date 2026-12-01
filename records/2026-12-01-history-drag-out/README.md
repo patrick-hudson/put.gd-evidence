@@ -42,6 +42,7 @@ Builds:
 | aurora, PR head 9102217cf | Dolphin | image / link / text+image | Final drag pictures (09, 10, 11); the left-out notice for the link-only row (12) |
 | d69 Plasma Wayland, Nautilus 48 (GTK 4.18), PR head 9102217cf | Nautilus | image, text | Refused with the not-allowed cursor; Nautilus logged "Invalid transfer" (17). Nautilus reads the portal key twice (preview, then drop), and the autostop transfer had closed after the first read. |
 | d69, local build of 508ea727e, then 55631c30f | Nautilus | image, text | Both copied byte-identical under their own names (18). With 55631c30f a D-Bus monitor shows per drag: StartTransfer, AddFiles, RetrieveFiles ×2, StopTransfer, TransferClosed. |
+| f44 GNOME Wayland, Nautilus 50, PR head f48e1a7bb (merge `6fb2db80f776`, tree `adb399ec6f0e`) | Nautilus | image, text | Both copied byte-identical under their own names (19). D-Bus per drag: StartTransfer, AddFiles, RetrieveFiles, StopTransfer, TransferClosed. |
 
 Pictures 13–15 are the offscreen UI catalog's drag-picture specimens, in dark, light and 1.5× text.
 
