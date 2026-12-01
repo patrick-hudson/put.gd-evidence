@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-01-v26.1201.7501-acceptance](2026-12-01-v26.1201.7501-acceptance/README.md) | — | Stable v26.1201.7501 acceptance |
 | [2026-12-01-issue-2180-markdown-links-final](2026-12-01-issue-2180-markdown-links-final/README.md) | #2180, #2187 | Link format and Copy as Markdown on k72, final head of PR #2187 (#2180) |
 | [2026-12-01-issue-2180-markdown-links-final-m74](2026-12-01-issue-2180-markdown-links-final-m74/README.md) | #2180, #2187 | Link format and Copy as Markdown at the final head, m74 (#2180, PR #2187) |
 | [2026-12-01-edit-scrolling-region-2190](2026-12-01-edit-scrolling-region-2190/README.md) | #2190 | PR #2190 — Edit scrolling region, native desktop acceptance |
