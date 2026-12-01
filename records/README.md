@@ -5,6 +5,12 @@ inside them, not every later commit. See
 [retention and restoration](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/testing/evidence-retention.md)
 for local bulk artifacts and [verification](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/testing/verification.md) for limitations.
 
+## December 2026
+
+| Record | Issue / PR | Summary |
+| --- | --- | --- |
+| [2026-12-01-file-manager-coexistence-2138](2026-12-01-file-manager-coexistence-2138/README.md) | #2138, #2181 | File manager menus: AppImage and package side by side (#2138, PR #2181) |
+
 ## November 2026
 
 | Record | Issue / PR | Summary |
