@@ -1,0 +1,589 @@
+{
+  "error": {
+    "code": "",
+    "details": {},
+    "message": ""
+  },
+  "ok": true,
+  "requestId": "92d9dbd2-e116-4e79-a49d-c187c1021764",
+  "result": {
+    "editor": {
+      "admissionPixels": 24000000,
+      "available": true,
+      "blurStyles": [
+        "blur",
+        "pixelate"
+      ],
+      "commands": [
+        "inspect",
+        "apply",
+        "preview",
+        "saveCopy",
+        "copy",
+        "fileDialog",
+        "view",
+        "encrypt",
+        "submit",
+        "cancel",
+        "raise"
+      ],
+      "fileFormats": [
+        "png",
+        "jpeg"
+      ],
+      "open": false,
+      "output": "png",
+      "shapes": [
+        "redact",
+        "blur",
+        "arrow",
+        "rectangle",
+        "text",
+        "highlight",
+        "step",
+        "pen",
+        "ellipse",
+        "line"
+      ],
+      "sources": [
+        "region",
+        "window",
+        "desktop",
+        "clipboard",
+        "file",
+        "scroll"
+      ]
+    },
+    "providers": {
+      "backblaze-b2": {
+        "conditionalCreate": true,
+        "conditionalDelete": false,
+        "conditionalReplace": false,
+        "delete": true,
+        "deletionEffect": "Deletes exactly the uploaded B2 file version by its ID. put.gd never uploads over a visible file, so the name then shows nothing, or an older version that was hidden before the upload. Authorized links stop working when they expire.",
+        "encryptSplit": false,
+        "encryptedLinks": true,
+        "maximumNameBytes": 1023,
+        "maximumObjectBytes": 10000000000000,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": false,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": true
+      },
+      "cloudflare-r2": {
+        "conditionalCreate": true,
+        "conditionalDelete": true,
+        "conditionalReplace": true,
+        "delete": true,
+        "deletionEffect": "Deletes the object after verifying its identity. Cloudflare R2 ignores conditional delete headers, so an object replaced right after the check will still be deleted, and browser or CDN caches may keep serving it.",
+        "encryptSplit": true,
+        "encryptedLinks": true,
+        "maximumNameBytes": 1024,
+        "maximumObjectBytes": 5497558138880,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": false,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": true
+      },
+      "custom-http": {
+        "conditionalCreate": false,
+        "conditionalDelete": false,
+        "conditionalReplace": false,
+        "delete": false,
+        "deletionEffect": "Asks the server to delete this upload through the deletion URL it returned with the link. What the server removes, and how soon the link stops working, is up to the server.",
+        "encryptSplit": false,
+        "encryptedLinks": true,
+        "maximumNameBytes": 255,
+        "maximumObjectBytes": null,
+        "privateUploads": false,
+        "referenceDelete": true,
+        "serverNamesObjects": true,
+        "sharing": false,
+        "stat": false,
+        "urls": true,
+        "versionAddressing": false
+      },
+      "nextcloud": {
+        "conditionalCreate": true,
+        "conditionalDelete": true,
+        "conditionalReplace": false,
+        "delete": true,
+        "deletionEffect": "Deletes the uploaded file only if it is unchanged since upload. Its share link stops working, and Nextcloud moves the file to the trash bin until emptied.",
+        "encryptSplit": false,
+        "encryptUnavailable": "Nextcloud share links download HTML files instead of opening them, so an encrypted page can't open there.",
+        "encryptedLinks": false,
+        "maximumNameBytes": 255,
+        "maximumObjectBytes": null,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": true,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": false
+      },
+      "proton-drive": {
+        "conditionalCreate": true,
+        "conditionalDelete": false,
+        "conditionalReplace": false,
+        "delete": false,
+        "deletionEffect": "Remote file deletion isn't available for Proton Drive because Proton doesn't support atomic revision-guarded deletes. Revoke share links separately.",
+        "encryptSplit": false,
+        "encryptUnavailable": "Proton Drive already encrypts files end to end.",
+        "encryptedLinks": false,
+        "maximumNameBytes": 255,
+        "maximumObjectBytes": null,
+        "privateUploads": true,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": true,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": false
+      },
+      "s3": {
+        "conditionalCreate": true,
+        "conditionalDelete": true,
+        "conditionalReplace": true,
+        "delete": true,
+        "deletionEffect": "Deletes only the uploaded object or version if it hasn't changed. Browser or CDN caches may keep serving it.",
+        "encryptSplit": true,
+        "encryptedLinks": true,
+        "maximumNameBytes": 1024,
+        "maximumObjectBytes": 5497558138880,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": false,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": true
+      },
+      "sftp": {
+        "conditionalCreate": true,
+        "conditionalDelete": true,
+        "conditionalReplace": false,
+        "delete": true,
+        "deletionEffect": "Deletes the file after checking that its size, modification time and owner are unchanged, and its contents for files up to 32 MB. SFTP has no atomic conditional delete, so a file replaced right after the check will still be deleted, and web caches may keep serving it.",
+        "encryptSplit": false,
+        "encryptUnavailable": "Encrypted links need a Link address for this destination.",
+        "encryptedLinks": false,
+        "maximumNameBytes": 255,
+        "maximumObjectBytes": null,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": false,
+        "stat": true,
+        "urls": false,
+        "versionAddressing": false
+      },
+      "webdav": {
+        "conditionalCreate": true,
+        "conditionalDelete": true,
+        "conditionalReplace": false,
+        "delete": true,
+        "deletionEffect": "Deletes the uploaded file only while the server reports it unchanged since the upload (If-Match on its ETag). Links to it stop working.",
+        "encryptSplit": true,
+        "encryptedLinks": true,
+        "maximumNameBytes": 255,
+        "maximumObjectBytes": null,
+        "privateUploads": false,
+        "referenceDelete": false,
+        "serverNamesObjects": false,
+        "sharing": false,
+        "stat": true,
+        "urls": true,
+        "versionAddressing": false
+      }
+    },
+    "recording": {
+      "active": null,
+      "audio": {
+        "microphone": false,
+        "system": false
+      },
+      "available": false,
+      "clickHighlights": {
+        "available": false,
+        "drawnBy": "recorder",
+        "message": "This desktop doesn't report mouse clicks to put.gd, so click highlights aren't available.",
+        "reason": "click_route_missing",
+        "route": "none",
+        "targets": []
+      },
+      "codecs": {},
+      "commands": [
+        "windows",
+        "microphones",
+        "prepare",
+        "start",
+        "pause",
+        "resume",
+        "stop",
+        "cancel",
+        "inspect",
+        "select",
+        "raise",
+        "overlay",
+        "audio",
+        "edit",
+        "preview",
+        "review",
+        "saveCopy",
+        "upload"
+      ],
+      "editCommands": [
+        "setTrim",
+        "resetTrim",
+        "addMask",
+        "updateMask",
+        "removeMask",
+        "addCut",
+        "updateCut",
+        "removeCut",
+        "undo",
+        "redo"
+      ],
+      "formats": [],
+      "limits": {
+        "animationMaxEdge": 1280,
+        "animationMaxUs": 60000000,
+        "maxCuts": 64,
+        "maxFileBytes": 1099511627776,
+        "maxMasks": 64
+      },
+      "maskKinds": [
+        "blur",
+        "solid"
+      ],
+      "overlayExclusion": {},
+      "reason": "recording_not_probed",
+      "states": [
+        "preparing",
+        "ready",
+        "starting",
+        "recording",
+        "paused",
+        "stopping",
+        "reviewing",
+        "exporting",
+        "submitted",
+        "cancelled",
+        "failed"
+      ],
+      "targets": [],
+      "timeUnit": "microseconds",
+      "windowList": false
+    },
+    "scroll": {
+      "available": false,
+      "maxHeight": 30000,
+      "reason": "scroll_probe_pending"
+    },
+    "source": {
+      "adapter": "cinnamon-core-x11",
+      "capture": {
+        "copyimage": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        },
+        "desktop": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        },
+        "monitor": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        },
+        "region": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        },
+        "repeat": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels",
+          "remembered": false
+        },
+        "text": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        },
+        "window": {
+          "available": true,
+          "consent": "none",
+          "helper": {
+            "active": false,
+            "build": {
+              "baseVersion": "26.1201.7515",
+              "commitCount": 7515,
+              "dirty": false,
+              "gitCommit": "bcf9289c749291b19752dfddbf8374aea5ccbb96",
+              "gitTree": "a6d970af3cb71f801d896b965ddd1a7c4b4a1885",
+              "packageVersion": "26.1201.7515~dev+gbcf9289c7492",
+              "schemaVersion": 1,
+              "sourceProvenance": "git",
+              "version": "26.1201.7515-dev+gbcf9289c7492"
+            },
+            "lastExit": {},
+            "processId": 0
+          },
+          "mode": "visible-pixels"
+        }
+      },
+      "clipboard": {
+        "available": true,
+        "import": "asynchronous-x11-selection",
+        "result": "native-x11-ownership",
+        "types": [
+          "files",
+          "image",
+          "text"
+        ]
+      },
+      "delay": {
+        "available": true,
+        "indicator": "helper-window",
+        "seconds": [
+          3,
+          5,
+          10
+        ]
+      },
+      "scroll": {
+        "available": false,
+        "maxHeight": 30000,
+        "reason": "scroll_probe_pending"
+      },
+      "shortcuts": {
+        "available": true,
+        "bindings": {
+          "clipboard": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "copyimage": {
+            "actual": "Ctrl+Alt+Shift+I",
+            "bound": true,
+            "requested": "Ctrl+Alt+Shift+I"
+          },
+          "desktop": {
+            "actual": "Ctrl+Shift+3",
+            "bound": true,
+            "requested": "Ctrl+Shift+3"
+          },
+          "edit": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "monitor": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "record": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "region": {
+            "actual": "Ctrl+Shift+1",
+            "bound": true,
+            "requested": "Ctrl+Shift+1"
+          },
+          "repeat": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "scroll": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "text": {
+            "bound": false,
+            "error": "disabled",
+            "requested": ""
+          },
+          "window": {
+            "actual": "Ctrl+Shift+2",
+            "bound": true,
+            "requested": "Ctrl+Shift+2"
+          }
+        },
+        "keyPaths": {
+          "lastActivation": {},
+          "passive": true,
+          "raw": {
+            "available": true,
+            "xinput": "2.2"
+          }
+        }
+      }
+    },
+    "text": {
+      "available": true,
+      "engines": {},
+      "landlockAbi": 6,
+      "languages": [
+        {
+          "bytes": 1525436,
+          "id": "deu",
+          "kind": "system"
+        },
+        {
+          "bytes": 4113088,
+          "id": "eng",
+          "kind": "system"
+        },
+        {
+          "bytes": 1130365,
+          "id": "fra",
+          "kind": "system"
+        }
+      ],
+      "sources": {
+        "clipboard": {
+          "available": true
+        },
+        "desktop": {
+          "available": true
+        },
+        "file": {
+          "available": true
+        },
+        "history": {
+          "available": true
+        },
+        "monitor": {
+          "available": true
+        },
+        "region": {
+          "available": true
+        },
+        "window": {
+          "available": true
+        }
+      }
+    },
+    "uploadFiles": {
+      "encrypt": true,
+      "encryptedEntry": {
+        "reason": "no_destination",
+        "shown": false
+      }
+    }
+  },
+  "schemaVersion": 1
+}

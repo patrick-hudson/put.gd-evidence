@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Copy image proof — paste witness</title>
+<style>body{margin:0;background:#143d52;color:white;font:24px sans-serif;padding:48px} h1{font-size:42px;margin-top:15px} #paste{background:white;color:#111;border:5px solid #ffbd44;width:850px;min-height:480px;padding:24px;outline:0} img{max-width:100%;display:block} #status{font-size:20px}</style>
+<h1>Independent Firefox paste witness</h1><p>Ctrl+V into this editable area after 10 seconds.</p>
+<div id=paste contenteditable=true></div><p id=status>Waiting for paste</p>
+<script>
+const p=document.querySelector('#paste');p.focus();p.addEventListener('paste',e=>{
+  // Leave the browser's ordinary contenteditable paste behavior in charge.
+  const types=Array.from(e.clipboardData.types).join(', ');
+  setTimeout(()=>{let i=p.querySelector('img');document.querySelector('#status').textContent=i?'Image pasted: '+i.naturalWidth+' × '+i.naturalHeight+' px · '+types:'Paste delivered types: '+types+'; no image element';},1000);
+});
+</script>
