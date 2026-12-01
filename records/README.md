@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-01-themed-dialogs](2026-12-01-themed-dialogs/README.md) | #2221 | Themed dialogs: desktop proof for put.gd PR #2221 |
 | [2026-12-01-share-page-recheck](2026-12-01-share-page-recheck/README.md) | #2179 | Share as one page #2179: corrected composer and desktop acceptance |
 | [2026-12-01-share-page-initial-d69](2026-12-01-share-page-initial-d69/README.md) | #2179 | Share as one page #2179: initial live destination acceptance |
 | [2026-12-01-site-docs-shots-26.1201](2026-12-01-site-docs-shots-26.1201/README.md) | — | Site shots and user guide for stable 26.1201.7501 |
