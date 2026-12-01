@@ -1,0 +1,108 @@
+{
+  "prHead": "c0485a351de406519bd2beb64e77091f81ed42c5",
+  "build": {
+    "schemaVersion": 1,
+    "version": "26.1201.7660-dev+gc7ce495e00f6",
+    "baseVersion": "26.1201.7660",
+    "packageVersion": "26.1201.7660~dev+gc7ce495e00f6",
+    "gitCommit": "c7ce495e00f6244086d597a1f92881236c2b73b2",
+    "gitTree": "bc5d54e61e41a873a76cccd8bb538e761eda14cf",
+    "commitCount": 7660,
+    "dirty": false,
+    "sourceProvenance": "git"
+  },
+  "desktop": "kde",
+  "test": "over-limit-visible",
+  "passed": true,
+  "state": {
+    "bandWrapped": false,
+    "blocking": [
+      {
+        "text": "This page holds 65 MB, 1 MB over the 64 MB limit. Remove over-limit.bin, or share it on its own."
+      }
+    ],
+    "destination": {
+      "check": {
+        "state": "passed"
+      },
+      "choices": [
+        {
+          "check": {
+            "state": "passed"
+          },
+          "name": "Acceptance S3 (S3)",
+          "profileId": "s3-2179"
+        },
+        {
+          "check": {
+            "reason": "The link address isn't https. On plain http anyone on the network path could replace the page.",
+            "state": "failed"
+          },
+          "name": "Acceptance Zipline (Custom uploader)",
+          "profileId": "custom-2179"
+        },
+        {
+          "check": {
+            "reason": "Acceptance refused needs one passed Test upload and link before it can encrypt. It checks that encrypted pages open over https. Select it in Settings \u2192 Destinations.",
+            "state": "untested"
+          },
+          "name": "Acceptance refused (SFTP)",
+          "pageUnavailable": "Pages need a Link address for this destination.",
+          "profileId": "refused-2179"
+        },
+        {
+          "check": {
+            "state": "passed"
+          },
+          "name": "Acceptance webdav (WebDAV)",
+          "profileId": "webdav-2179"
+        }
+      ],
+      "chosenByUser": true,
+      "name": "Acceptance S3 (S3)",
+      "profileId": "s3-2179"
+    },
+    "discard": {
+      "asks": false,
+      "enabled": true,
+      "label": "Discard draft"
+    },
+    "editKind": "",
+    "encrypt": {
+      "available": true,
+      "checked": false,
+      "label": "Encrypt",
+      "shown": true,
+      "userChoice": true
+    },
+    "fromPage": "",
+    "loaded": true,
+    "notes": [],
+    "open": true,
+    "revision": 71,
+    "rows": [
+      {
+        "available": true,
+        "bytes": 68157440,
+        "caption": "",
+        "captionReadOnly": false,
+        "historyId": "27589ea1-8050-4133-96b0-9446b72efbd0",
+        "index": 0,
+        "marked": false,
+        "moveDownEnabled": false,
+        "moveUpEnabled": false,
+        "name": "over-limit.bin",
+        "number": 1
+      }
+    ],
+    "shareEnabled": false,
+    "shareReason": "This page holds 65 MB, 1 MB over the 64 MB limit. Remove over-limit.bin, or share it on its own.",
+    "title": "",
+    "total": {
+      "contentBytes": 68157561,
+      "items": 1,
+      "text": "1 item \u00b7 65 MB",
+      "uploadBytes": 90901438
+    }
+  }
+}
