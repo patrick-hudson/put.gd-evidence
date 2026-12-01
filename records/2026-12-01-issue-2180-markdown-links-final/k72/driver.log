@@ -1,0 +1,48 @@
+build 26.1201.7545-dev+g2b953893b2d6 2b953893b2d613cd57da660d5fee7d7240c070eb
+credentials completed
+resident pid 976772 prefix acceptance/f2180-20261201T055009Z-kde/
+linkFormat now markdown
+upload 2-markdown-one-png operation 784e65e4 files 1 ['uploaded']
+CHECK 2-markdown-one-png PASS 
+   clipboard: ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…)
+upload 3-markdown-png-and-txt operation df6b9df1 files 2 ['uploaded', 'uploaded']
+CHECK 3-markdown-png-and-txt PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-two.png?…)
+              [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-note.txt?…)
+upload 4a-html-one-png operation b7802ffe files 1 ['uploaded']
+CHECK 4a-html-one-png PASS 
+   clipboard: <img src="https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-three.png?…" alt="f2180-three.png">
+upload 4b-link-one-png operation e32230c6 files 1 ['uploaded']
+CHECK 4b-link-one-png PASS 
+   clipboard: https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-four.png?…
+uploads: 2-markdown-one-png PASS, 3-markdown-png-and-txt PASS, 4a-html-one-png PASS, 4b-link-one-png PASS
+notify strings (short) [':1.33353', ':1.33353', 'put.gd', 'putgd', 'Upload complete', 'Uploaded. Link copied as Markdown. Click to open in browser.', 'default', 'Open in browser', 'desktop-entry', 'putgd', 'urgency']
+CHECK 3-notification PASS clipboard ok notice ok
+selection actions [] eligibleLinkIds 2
+copySelectedMarkdown True 
+CHECK 5a PASS (two lines, one per file of the batch row) 
+   clipboard: [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-note.txt?…)
+              ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-two.png?…)
+two-row selection actions ['copyLinks', 'copyMarkdown', 'delete', 'clearSelection']
+CHECK 5e PASS 
+   clipboard: [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-note.txt?…)
+              ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-two.png?…)
+              ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…)
+CHECK 5c markdown PASS ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…)
+CHECK 5c html PASS <img src="https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…" alt="f2180-one.png">
+CHECK 5c link PASS https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…
+CHECK 5d PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-two.png?…)
+              [f2180-note.txt](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-note.txt?…)
+sentinel set True
+CHECK 5b-real-rowmenu-copy-as-markdown PASS 
+   clipboard: ![f2180-one.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…)
+sentinel set True
+CHECK 5b-real-rowmenu-copy-link PASS 
+   clipboard: https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-one.png?…
+sentinel set True
+CHECK 4-real-details-more-copy-as-markdown PASS 
+   clipboard: ![f2180-two.png](https://s3.us-east-2.amazonaws.com/put.gd/acceptance/f2180-20261201T055009Z-kde/f2180-two.png?…)
+sentinel set True
+sentinel set True
+deleted through put.gd: 6 ['removed', 'removed', 'removed', 'removed', 'removed', 'removed']
