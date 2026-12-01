@@ -1,0 +1,7 @@
+# KDE tray hotkey hints preserve the recorded chord
+
+Physical k72, Kubuntu 26.04.1 LTS, KDE Plasma Wayland (1920×1080), on December 1, 2026. Tested the published 26.1201.7650 nightly Ubuntu 26.04 DEB (ec0d36da6267925189dac6f2748123a01cff9e6f) and PR #2251's Ubuntu 26.04 DEB from CI run 46744351282 (213d8e34d02a293b275d83f247af180b6c4d0a6b, tree a3cac2c4790e697101327dfbec78356a0afa7b00).
+
+With an isolated resident and local-only output, opened Settings → Hotkeys, clicked the Capture region keycap, recorded Ctrl+Alt+Shift+9 and then Ctrl+Shift+1 using real input. The nightly stored and displayed Ctrl+Shift+1; the KDE binding reported requested Ctrl+Shift+1, effective/actual Ctrl+!, bound true. A real Ctrl+Shift+1 started region acquisition, and Escape cancelled it. With the same configuration, right-clicked the accessible put.gd panel icon and captured the Plasma tray menu for each package; the nightly hints were Ctrl+!, Ctrl+@ and Ctrl+#, while the PR hints were Ctrl+Shift+1, Ctrl+Shift+2 and Ctrl+Shift+3. The PR still acquired a region from the real Ctrl+Shift+1 and cancelled on Escape.
+
+The two unannotated images are exact crops of only put.gd's menu in the physical desktop frames; the annotated copies enlarge the crops 2×, add a white margin and circle/label the region hint using put.gd's image editor on k72. No underlying desktop pixels or other screenshots are published. JSON readings record the settings, binding, build identity, and acquiring/cancelled operations.
