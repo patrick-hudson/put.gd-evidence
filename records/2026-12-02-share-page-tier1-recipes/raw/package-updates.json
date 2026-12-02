@@ -1,0 +1,60 @@
+{
+  "overlayOnly": true,
+  "units": {
+    "apt-daily.timer": {
+      "before": "loaded",
+      "after": "masked",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "apt-daily-upgrade.timer": {
+      "before": "loaded",
+      "after": "masked",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "mintupdate-automation-upgrade.timer": {
+      "before": "not-found",
+      "after": "not-found",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "mintupdate-automation-autoremove.timer": {
+      "before": "not-found",
+      "after": "not-found",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "apt-daily.service": {
+      "before": "loaded",
+      "after": "masked",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "apt-daily-upgrade.service": {
+      "before": "loaded",
+      "after": "masked",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "mintupdate-automation-upgrade.service": {
+      "before": "not-found",
+      "after": "not-found",
+      "active": "inactive",
+      "drained": "drained"
+    },
+    "mintupdate-automation-autoremove.service": {
+      "before": "not-found",
+      "after": "not-found",
+      "active": "inactive",
+      "drained": "drained"
+    }
+  },
+  "held": [
+    "apt-daily-upgrade.service",
+    "apt-daily-upgrade.timer",
+    "apt-daily.service",
+    "apt-daily.timer"
+  ],
+  "notHeld": []
+}
