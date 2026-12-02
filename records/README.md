@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-02-responsive-main-window](2026-12-02-responsive-main-window/README.md) | #2256 | Responsive main window: desktop proof (PR #2256) |
 | [2026-12-01-tray-shift-digit-hotkey-text](2026-12-01-tray-shift-digit-hotkey-text/README.md) | — | KDE tray hotkey hints preserve the recorded chord |
 | [2026-12-01-share-page-final-recheck](2026-12-01-share-page-final-recheck/README.md) | #2217 | #2217 final-head recheck — Share as one page |
 | [2026-12-01-share-as-one-page-2217](2026-12-01-share-as-one-page-2217/README.md) | #2179, #2217 | Share as one page (#2179, PR #2217): PR pictures on m74 |
