@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-02-share-page-2276-recheck](2026-12-02-share-page-2276-recheck/README.md) | #2276 | Share as one page — #2276 desktop recheck |
 | [2026-12-02-share-page-tier1-recipes](2026-12-02-share-page-tier1-recipes/README.md) | #2217 | Share as one page (#2217): Tier 1 tray_menu and history_delete on Kubuntu KDE |
 | [2026-12-02-share-page-touched-recheck](2026-12-02-share-page-touched-recheck/README.md) | #2217 | Share as one page — touched-rows final-head recheck (#2217) |
 | [2026-12-02-destination-title-history-pane](2026-12-02-destination-title-history-pane/README.md) | #2258, #2259 | Destination name and History details fit (PR #2259, issue #2258) |
