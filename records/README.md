@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-02-share-page-touched-recheck](2026-12-02-share-page-touched-recheck/README.md) | #2217 | Share as one page — touched-rows final-head recheck (#2217) |
 | [2026-12-02-destination-title-history-pane](2026-12-02-destination-title-history-pane/README.md) | #2258, #2259 | Destination name and History details fit (PR #2259, issue #2258) |
 | [2026-12-02-responsive-main-window](2026-12-02-responsive-main-window/README.md) | #2256 | Responsive main window: desktop proof (PR #2256) |
 | [2026-12-01-tray-shift-digit-hotkey-text](2026-12-01-tray-shift-digit-hotkey-text/README.md) | — | KDE tray hotkey hints preserve the recorded chord |
