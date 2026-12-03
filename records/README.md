@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-album-page-2298](2026-12-03-album-page-2298/README.md) | #2298 | PR #2298 — live shared album acceptance |
 | [2026-12-02-composer-theme-size-2288](2026-12-02-composer-theme-size-2288/README.md) | #2288, #2294 | Share as one page: put.gd's frame, opening size and History's names (#2288, PR #2294) |
 | [2026-12-02-history-row-per-file](2026-12-02-history-row-per-file/README.md) | #2287 | History shows each file of a multi-file upload as its own row (#2287) |
 | [2026-12-02-each-link-batch-copy](2026-12-02-each-link-batch-copy/README.md) | #2289 | #2289: Copy link after each upload, 4 files from Dolphin on KDE |
