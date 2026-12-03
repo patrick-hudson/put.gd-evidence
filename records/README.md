@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-proton-helper-6ad0fbc0](2026-12-03-proton-helper-6ad0fbc0/README.md) | #2317 | Proton helper 6ad0fbc0: native relink and desktop/resource acceptance (P6, #2317) |
 | [2026-12-03-hyprland-enter-position-recheck](2026-12-03-hyprland-enter-position-recheck/README.md) | — | Hyprland pointer-enter position on the second monitor, rechecked (issue 1487) |
 | [2026-12-03-album-page-loading-status](2026-12-03-album-page-loading-status/README.md) | — | Album page: no failure text while a large album downloads |
 | [2026-12-03-gnome-extension-list-dconf-owner-check-2307](2026-12-03-gnome-extension-list-dconf-owner-check-2307/README.md) | #2307 | GNOME extension list with the dconf-service owner check (#2307, round 4) |
