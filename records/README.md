@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-album-page-loading-status](2026-12-03-album-page-loading-status/README.md) | — | Album page: no failure text while a large album downloads |
 | [2026-12-03-gnome-extension-list-dconf-owner-check-2307](2026-12-03-gnome-extension-list-dconf-owner-check-2307/README.md) | #2307 | GNOME extension list with the dconf-service owner check (#2307, round 4) |
 | [2026-12-03-gnome-extension-list-dconf-service-environment-2307](2026-12-03-gnome-extension-list-dconf-service-environment-2307/README.md) | #2307 | GNOME extension list read with dconf-service's environment (#2307, round 3) |
 | [2026-12-03-gnome-extension-list-session-environment-2307](2026-12-03-gnome-extension-list-session-environment-2307/README.md) | #2307 | GNOME extension list read with the session's environment (#2307, round 2) |
