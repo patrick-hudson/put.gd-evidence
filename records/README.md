@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-gnome-tray-about-to-show](2026-12-03-gnome-tray-about-to-show/README.md) | #2306 | GNOME tray menu keeps closed-time changes (PR #2306) |
 | [2026-12-03-action-bar-album-acceptance-t1](2026-12-03-action-bar-album-acceptance-t1/README.md) | #2300 | PR #2300 action bar, tray and album acceptance — T1 |
 | [2026-12-03-action-bar-album-acceptance-t2](2026-12-03-action-bar-album-acceptance-t2/README.md) | #2300 | PR #2300 action bar and album acceptance — T2 |
 | [2026-12-03-album-page-2298](2026-12-03-album-page-2298/README.md) | #2298 | PR #2298 — live shared album acceptance |
