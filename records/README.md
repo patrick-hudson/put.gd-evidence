@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-gnome-extension-list-dconf-service-environment-2307](2026-12-03-gnome-extension-list-dconf-service-environment-2307/README.md) | #2307 | GNOME extension list read with dconf-service's environment (#2307, round 3) |
 | [2026-12-03-gnome-extension-list-session-environment-2307](2026-12-03-gnome-extension-list-session-environment-2307/README.md) | #2307 | GNOME extension list read with the session's environment (#2307, round 2) |
 | [2026-12-03-gnome-extension-list-private-dconf-2307](2026-12-03-gnome-extension-list-private-dconf-2307/README.md) | #2307 | GNOME extension list with a private XDG_CONFIG_HOME (#2307) |
 | [2026-12-03-gnome-tray-about-to-show](2026-12-03-gnome-tray-about-to-show/README.md) | #2306 | GNOME tray menu keeps closed-time changes (PR #2306) |
