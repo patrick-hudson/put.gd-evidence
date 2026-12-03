@@ -1,0 +1,49 @@
+dconf-service: pid 409069, HOME=/home/patrick XDG_DATA_DIRS=/home/patrick/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/ XDG_RUNTIME_DIR=/run/user/1000 
+
+== A nightly, private XDG dirs and HOME
+14:59:15.459  binary: /usr/bin/putgd (putgd 26.1202.7925-nightly)
+14:59:15.460  env: XDG_CONFIG_HOME=/home/patrick/work/i2307/run-r3-nightly/config XDG_DATA_HOME=/home/patrick/work/i2307/run-r3-nightly/data XDG_RUNTIME_DIR=/home/patrick/work/i2307/run-r3-nightly/runtime HOME=/home/patrick/work/i2307/run-r3-nightly/home
+14:59:15.466  enabled-extensions before: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+14:59:15.468  resident started, pid 717577
+14:59:15.978  enabled-extensions CHANGED: ['background-logo@fedorahosted.org', 'putgd@put.gd']
+14:59:27.615  enabled-extensions after 12 s: ['background-logo@fedorahosted.org', 'putgd@put.gd']
+14:59:27.648  desktop.setup: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:27.718  desktop.setup.recheck: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:27.723  enabled-extensions after recheck: ['background-logo@fedorahosted.org', 'putgd@put.gd']
+14:59:27.978  resident 717577 stopped
+14:59:28.226  appindicatorsupport@rgcjonas.gmail.com:  Enabled: No State: INACTIVE 
+14:59:28.242  putgd@put.gd:  Enabled: Yes State: ACTIVE 
+14:59:30 restored: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+appindicatorsupport@rgcjonas.gmail.com:  Enabled: Yes State: ACTIVE 
+putgd@put.gd:  Enabled: Yes State: ACTIVE 
+
+== B fix, private XDG dirs and HOME
+14:59:30.333  binary: /home/patrick/work/i2307/src/build/dev/putgd (putgd 26.1203.10-dev+gbb49729db398)
+14:59:30.335  env: XDG_CONFIG_HOME=/home/patrick/work/i2307/run-r3-fix/config XDG_DATA_HOME=/home/patrick/work/i2307/run-r3-fix/data XDG_RUNTIME_DIR=/home/patrick/work/i2307/run-r3-fix/runtime HOME=/home/patrick/work/i2307/run-r3-fix/home
+14:59:30.340  enabled-extensions before: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+14:59:30.342  resident started, pid 717977
+14:59:42.484  enabled-extensions after 12 s: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+14:59:42.516  desktop.setup: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:42.567  desktop.setup.recheck: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:42.572  enabled-extensions after recheck: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+14:59:42.826  resident 717977 stopped
+14:59:43.064  appindicatorsupport@rgcjonas.gmail.com:  Enabled: Yes State: ACTIVE 
+14:59:43.081  putgd@put.gd:  Enabled: Yes State: ACTIVE 
+
+== C fix, private XDG dirs and HOME, put.gd entry removed by hand, an uninstalled UUID added
+putgd:   State: INACTIVE
+14:59:45.392  binary: /home/patrick/work/i2307/src/build/dev/putgd (putgd 26.1203.10-dev+gbb49729db398)
+14:59:45.394  env: XDG_CONFIG_HOME=/home/patrick/work/i2307/run-r3-fix-append/config XDG_DATA_HOME=/home/patrick/work/i2307/run-r3-fix-append/data XDG_RUNTIME_DIR=/home/patrick/work/i2307/run-r3-fix-append/runtime HOME=/home/patrick/work/i2307/run-r3-fix-append/home
+14:59:45.400  enabled-extensions before: ['background-logo@fedorahosted.org', 'not-installed@example.org', 'appindicatorsupport@rgcjonas.gmail.com']
+14:59:45.402  resident started, pid 718302
+14:59:45.911  enabled-extensions CHANGED: ['background-logo@fedorahosted.org', 'not-installed@example.org', 'appindicatorsupport@rgcjonas.gmail.com', 'putgd@put.gd']
+14:59:57.544  enabled-extensions after 12 s: ['background-logo@fedorahosted.org', 'not-installed@example.org', 'appindicatorsupport@rgcjonas.gmail.com', 'putgd@put.gd']
+14:59:57.577  desktop.setup: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:57.629  desktop.setup.recheck: {"code": "gnome_extension_updated", "details": {"loaded": 25, "packaged": 27}, "message": "The put.gd GNOME Shell extension was updated. Log out and back in once to load the new version.", "state": "login_required"}
+14:59:57.634  enabled-extensions after recheck: ['background-logo@fedorahosted.org', 'not-installed@example.org', 'appindicatorsupport@rgcjonas.gmail.com', 'putgd@put.gd']
+14:59:57.888  resident 718302 stopped
+14:59:58.127  appindicatorsupport@rgcjonas.gmail.com:  Enabled: Yes State: ACTIVE 
+14:59:58.144  putgd@put.gd:  Enabled: Yes State: ACTIVE 
+15:00:00 restored: ['background-logo@fedorahosted.org', 'putgd@put.gd', 'appindicatorsupport@rgcjonas.gmail.com']
+appindicatorsupport@rgcjonas.gmail.com:  Enabled: Yes State: ACTIVE 
+putgd@put.gd:  Enabled: Yes State: ACTIVE 
