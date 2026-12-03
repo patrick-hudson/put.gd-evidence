@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-03-action-bar-album-acceptance-t2](2026-12-03-action-bar-album-acceptance-t2/README.md) | #2300 | PR #2300 action bar and album acceptance — T2 |
 | [2026-12-03-album-page-2298](2026-12-03-album-page-2298/README.md) | #2298 | PR #2298 — live shared album acceptance |
 | [2026-12-02-composer-theme-size-2288](2026-12-02-composer-theme-size-2288/README.md) | #2288, #2294 | Share as one page: put.gd's frame, opening size and History's names (#2288, PR #2294) |
 | [2026-12-02-history-row-per-file](2026-12-02-history-row-per-file/README.md) | #2287 | History shows each file of a multi-file upload as its own row (#2287) |
