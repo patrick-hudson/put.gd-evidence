@@ -1,0 +1,40 @@
+Hyprland 0.56.2 built from branch v0.56.2 at commit efb50993780079460b0cbed1363e2166a2de1d9f clean ([gha] Nix: update inputs).
+Date: Wed Aug 5 14:13:21 2026
+Tag: v0.56.2, commits: 7661
+
+warning: database file for 'omarchy' does not exist (use '-Sy' to download)
+warning: database file for 'core' does not exist (use '-Sy' to download)
+warning: database file for 'extra' does not exist (use '-Sy' to download)
+warning: database file for 'multilib' does not exist (use '-Sy' to download)
+hyprland 0.56.2-4
+omarchy 4.5.0-3
+aquamarine 0.15.1-1
+hyprutils 0.14.2-1
+quickshell 0.3.2.r7.g2b4501a-1
+qt6-base 6.12.0-3
+layer-shell-qt 6.8.1-1
+4.5.0-3
+ls: cannot access '/home/lab/.local/share/omarchy': No such file or directory
+/usr/share/omarchy
+Virtual-1 0 0 1280 800 1
+Virtual-2 1280 0 1024 768 1
+[options]
+Color
+ILoveCandy
+VerbosePkgLists
+--
+[omarchy]
+Server = https://pkgs.omarchy.org/stable/$arch
+
+[core]
+Include = /etc/pacman.d/mirrorlist
+
+[extra]
+Include = /etc/pacman.d/mirrorlist
+
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+Server = https://stable-mirror.omarchy.org/$repo/os/$arch
+offline.db
+/usr/bin/omarchy-update
+
