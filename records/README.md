@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-06-tray-menu-consolidation-2342](2026-12-06-tray-menu-consolidation-2342/README.md) | #2342 | System tray menu consolidation (#2342) |
 | [2026-12-06-gcs-destination-2339](2026-12-06-gcs-destination-2339/README.md) | #2339 | Google Cloud Storage destination (#2339) |
 | [2026-12-04-hotkeys-2327-screenshots](2026-12-04-hotkeys-2327-screenshots/README.md) | #2327 | PR #2327: Settings -> Hotkeys Redesign (Before vs. After Screenshots) |
 | [2026-12-03-firefox-esr-album-images](2026-12-03-firefox-esr-album-images/README.md) | — | Firefox ESR: album pictures show; the failing image checks were a broken test PNG |
