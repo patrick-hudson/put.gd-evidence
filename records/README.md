@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-06-dropbox-destination-2359](2026-12-06-dropbox-destination-2359/README.md) | #2359 | Dropbox destination (#2359) — physical desktop verification |
 | [2026-12-06-gdrive-destination-2346](2026-12-06-gdrive-destination-2346/README.md) | #2346 | Google Drive destination (#2346) — physical desktop verification |
 | [2026-12-06-tray-menu-consolidation-2342](2026-12-06-tray-menu-consolidation-2342/README.md) | #2342 | System tray menu consolidation (#2342) |
 | [2026-12-06-gcs-destination-2339](2026-12-06-gcs-destination-2339/README.md) | #2339 | Google Cloud Storage destination (#2339) |
