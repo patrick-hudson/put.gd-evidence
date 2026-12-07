@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-07-paddleocr-v6-tiny-turbo](2026-12-07-paddleocr-v6-tiny-turbo/README.md) | — | PP-OCRv6 Tiny + Turbo `PaddleEngine` Evidence (2026-12-07) |
 | [2026-12-07-paddleocr-pr3-2364](2026-12-07-paddleocr-pr3-2364/README.md) | #2364 | PaddleOCR PR 3 (#2364) — Settings → Text & redaction Light & Dark Desktop Visuals |
 | [2026-12-06-dropbox-destination-2359](2026-12-06-dropbox-destination-2359/README.md) | #2359 | Dropbox destination (#2359) — physical desktop verification |
 | [2026-12-06-gdrive-destination-2346](2026-12-06-gdrive-destination-2346/README.md) | #2346 | Google Drive destination (#2346) — physical desktop verification |
