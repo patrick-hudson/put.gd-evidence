@@ -33,3 +33,18 @@ All pictures below show PR head 25ec9961 via the CI merge build identified above
 - [Hotkeys: enabled notes cleared](row6-hotkeys-enabled.png) — 25ec9961.
 - [Tray: disabled](row6-tray-disabled.png) and [annotated disabled](row6-tray-disabled-annotated.png) — 25ec9961.
 - [Tray: enabled](row6-tray-enabled.png) and [annotated enabled](row6-tray-enabled-annotated.png) — 25ec9961.
+
+## Follow-up: editor destination switcher regression fixed
+
+**PASS** on source head `da9f4bbc988f9cbee232b67d5fd8e47bb9e4de8d`. Same native m74 desktop. PR CI run 48032712280 succeeded, ubuntu24.04 DEB, runtime gitCommit `5993d43dd73da8a6fd8a48767ca445728f268bed` (merge parent da9f4bbc; only tree difference from head is the unrelated Dropbox integration test). This retest supersedes the ordinary editor destination-choice failure in row 3; >200 MB PNG admission remains N/A.
+
+Opened a synthetic 1000×800 PNG with Mock Catbox selected. `editor.destination` chose Mock Litterbox and returned success; subsequent inspect confirmed the same editor open with the switcher shown. For a genuine selection change via the physical combo box, a second eligible mock Litterbox (12h) was saved. Clicked that option, observed `mock-lit-alt`, then clicked Mock Litterbox (1h), observed `mock-lit`, and pressed the physical Upload button. The fixture recorded exactly one POST, to /resources/internals/api.php, file hb63p7.png, 21498 bytes, expiry 1h, SHA-256 `b5e0b0453e396c7688ad7aa789a6aa0f7bf5d047288f1b0fc45dffb3a24f456b`. History stored uploaded, profile mock-lit, link http://127.0.0.1:38553/hb63p7.png. Download SHA-256 matched the receipt and decoded RGB pixels matched source exactly. All destinations loopback; no public uploads. No new defect observed.
+
+Pictures (head da9f4bbc, CI merge build as above):
+- [Editor after CLI choice](editor-retest/editor-cli-selected.png) — da9f4bbc.
+- [Open dropdown](editor-retest/editor-combo-open.png) — da9f4bbc.
+- [Editor after actual combo selection](editor-retest/editor-click-selected.png) — da9f4bbc.
+- [Annotated editor switcher](editor-retest/editor-click-selected-annotated.png) — da9f4bbc; red #D7263D rectangle, arrow and caption applied through put.gd's headless editor.
+- [History with Mock Litterbox link](editor-retest/history.png) — da9f4bbc.
+
+Private native and offscreen residents quit, fixture stopped, private scratch removed, original DEB `26.1207.8148~nightly` restored. Desktop lock released and confirmed free at 10:03:30Z (receipt 2026-12-08T10-03-30Z-release.json).
