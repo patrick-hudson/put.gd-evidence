@@ -1,0 +1,15 @@
+# The History path as separate worker calls on d69 (Chromium 156.0.8078.114, Debian 13), putgd-imgur-worker built from
+# feat/imgur-provider. The receipt's delete keys are shown as [redacted]; they never left d69.
+2026-12-08T12:24:35Z upload (synthetic 48x48 PNG, 7028 bytes, sha256 9431d021cda2cd25f5f9b7755fbd991f6084bc366d69d38a010adae4f9b1041f)
+UPLOAD {"ok": true, "status": "uploaded", "link": "https://i.imgur.com/KBkl8Vj.png", "reference": {"account": "anonymous", "albumDeletehash": "[redacted]", "albumId": "KW4LeYS", "browser": "chromium", "bytes": 7033, "deletehash": "[redacted]", "imageId": "KBkl8Vj", "schemaVersion": 1, "sha256": "9431d021cda2cd25f5f9b7755fbd991f6084bc366d69d38a010adae4f9b1041f", "type": "image/png", "url": "https://i.imgur.com/KBkl8Vj.png"}, "error": null}
+2026-12-08T12:24:53Z fetched from the workstation: curl https://i.imgur.com/KBkl8Vj.png -> 200 image/png 7033 bytes, starts with \x89PNG
+2026-12-08T12:24:5xZ remove with the stored receipt
+CHECKPOINT delete_intent
+CHECKPOINT done
+REMOVE {"ok": true, "status": "removed", "albumDeleted": true, "phase": "done", "error": null}
+2026-12-08T12:24:57Z curl -I https://i.imgur.com/KBkl8Vj.png -> 302 location: https://i.imgur.com/removed.png
+# This run found a bug: no client ID was captured, so deletion used Imgur's delete page, which removes the image only,
+# and the worker counted the album as deleted. The album was then deleted from d69 with its stored key
+# (DELETE /3/album -> {"status":200,"success":true}); https://api.imgur.com/3/album/KW4LeYS answered 404 afterwards.
+# Fixed in d17ab2002: the client ID is read from the call's address too, and an album counts as deleted only when its
+# own delete call said so. The reruns below show clientIdSeen and the album deleted through Imgur's API in the page.
