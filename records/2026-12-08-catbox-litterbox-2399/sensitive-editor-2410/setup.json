@@ -1,0 +1,140 @@
+{
+  "profiles": [
+    {
+      "credentials": {
+        "mode": "session",
+        "reference": null
+      },
+      "id": "mock-cat",
+      "label": "Mock Catbox",
+      "provider": "catbox",
+      "settings": {
+        "apiUrl": "http://127.0.0.1:41271/user/api.php",
+        "connectTimeoutMs": 10000,
+        "requestTimeoutMs": 600000,
+        "useUserhash": false
+      }
+    },
+    {
+      "credentials": {
+        "mode": "session",
+        "reference": null
+      },
+      "id": "mock-lit",
+      "label": "Mock Litterbox",
+      "provider": "litterbox",
+      "settings": {
+        "apiUrl": "http://127.0.0.1:41271/resources/internals/api.php",
+        "connectTimeoutMs": 10000,
+        "expiry": "1h",
+        "requestTimeoutMs": 600000
+      }
+    },
+    {
+      "credentials": {
+        "mode": "session",
+        "reference": null
+      },
+      "id": "mock-lit-alt",
+      "label": "Mock Litterbox (12h)",
+      "provider": "litterbox",
+      "settings": {
+        "apiUrl": "http://127.0.0.1:41271/resources/internals/api.php",
+        "connectTimeoutMs": 10000,
+        "expiry": "12h",
+        "requestTimeoutMs": 600000
+      }
+    }
+  ],
+  "preferences": {
+    "launchAtLogin": false,
+    "notifications": true,
+    "scrollCaptureFromTop": false,
+    "scrollCaptureMaxHeight": 30000,
+    "sensitiveTextCheck": {
+      "enabled": true,
+      "kinds": {
+        "card": "warn",
+        "email": "off",
+        "ip": "off",
+        "key": "off",
+        "list": "off",
+        "name": "off",
+        "phone": "off"
+      }
+    },
+    "uploadClipboardBehavior": "each_link"
+  },
+  "captureDefaults": {
+    "destination": "upload",
+    "profileId": "mock-cat",
+    "publicationMode": "default"
+  },
+  "actions": {
+    "album": {
+      "shortcut": ""
+    },
+    "albumimages": {
+      "shortcut": ""
+    },
+    "clipboard": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "copyimage": {
+      "shortcut": ""
+    },
+    "desktop": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "edit": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "monitor": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "record": {
+      "shortcut": ""
+    },
+    "region": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "regionencrypted": {
+      "shortcut": ""
+    },
+    "repeat": {
+      "shortcut": ""
+    },
+    "scroll": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    },
+    "scrolledit": {
+      "shortcut": ""
+    },
+    "text": {
+      "shortcut": ""
+    },
+    "uploadencrypted": {
+      "shortcut": ""
+    },
+    "uploadfiles": {
+      "shortcut": ""
+    },
+    "window": {
+      "destination": "upload",
+      "profileId": "mock-cat",
+      "shortcut": ""
+    }
+  }
+}

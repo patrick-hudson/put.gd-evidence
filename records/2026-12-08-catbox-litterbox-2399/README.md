@@ -48,3 +48,29 @@ Pictures (head da9f4bbc, CI merge build as above):
 - [History with Mock Litterbox link](editor-retest/history.png) — da9f4bbc.
 
 Private native and offscreen residents quit, fixture stopped, private scratch removed, original DEB `26.1207.8148~nightly` restored. Desktop lock released and confirmed free at 10:03:30Z (receipt 2026-12-08T10-03-30Z-release.json).
+
+## Follow-up PR #2410 (issue #2407): sensitive-text editor destination choice
+
+All three requested rows **PASS** on exact head `5d8bc8bd5c682472b38db23a34f3c556610a59ae`, candidate CI run 48051805054, ubuntu24.04 DEB, runtime gitCommit confirmed equal to that head. Native Mint 22.3 Cinnamon X11 m74, 2026-12-08. Private resident, card sensitive-text kind set to Warn; every profile's API URL literal loopback, including a second mock Litterbox with 12h expiry to permit real combo selection changes. No real-host requests.
+
+| Row | Result | Witness |
+| --- | --- | --- |
+| 1. Region with synthetic card text | PASS | Actual region selection dragged around synthetic test image, OCR complete with card:1; selected Open in editor by real click. Suggested redaction present, eligible Mock Litterbox in inspect. `editor.destination` changed to Litterbox and exposed switcher. Real combo clicks went to 12h alternate, then back to primary 1h, followed by real Upload click. Exactly one loopback Litterbox POST, x7df5z.png (23041 bytes); History uploaded/mock-lit. |
+| 2. File manager / Upload files | PASS | `upload.files` with one synthetic card PNG and prompt policy, OCR complete card:1, real Open in editor click; `editor.destination` selected mock-lit and `editor.submit` succeeded. Exactly one additional Litterbox POST, roztjm.png (23198 bytes); History uploaded/mock-lit. |
+| 3. Plain Edit & upload | PASS | Disabled sensitive check and opened separate synthetic non-card PNG, selected mock-lit via editor.destination, submitted. Exactly one additional Litterbox POST, 07r9ih.png (12737 bytes), History uploaded/mock-lit. |
+
+Switcher is intentionally not shown initially when all choices fit and no alternate has been chosen; initial inspect lists eligible choices and switcherShown:false. After choice, switcherShown:true, and physical dropdown works. This is the existing #2399 design. No new defect observed. Both sensitive image downloads matched fixture SHA-256 and showed solid black at the sampled center of the covered card region. Three total POSTs to /resources/internals/api.php, zero Catbox POSTs, all saved with 1h expiry.
+
+Pictures — exact head 5d8bc8bd:
+- [Region sensitive-text prompt](sensitive-editor-2410/capture-prompt.png) — 5d8bc8bd; visible number in background is exclusively the synthetic test fixture.
+- [Region editor initially](sensitive-editor-2410/capture-editor-initial.png) — 5d8bc8bd.
+- [Region editor after method choice](sensitive-editor-2410/capture-editor-cli-choice.png) — 5d8bc8bd.
+- [Region editor open dropdown](sensitive-editor-2410/capture-editor-dropdown.png) — 5d8bc8bd.
+- [Region editor after real combo selection](sensitive-editor-2410/capture-editor-selected.png) — 5d8bc8bd.
+- [Annotated region editor switcher](sensitive-editor-2410/capture-editor-selected-annotated.png) — 5d8bc8bd, cropped and red #D7263D annotation applied with put.gd's own headless editor.
+- [File upload sensitive-text prompt](sensitive-editor-2410/file-prompt.png) — 5d8bc8bd.
+- [File upload editor switcher](sensitive-editor-2410/file-editor.png) — 5d8bc8bd.
+- [Plain editor regression](sensitive-editor-2410/plain-editor.png) — 5d8bc8bd.
+- [All three History rows](sensitive-editor-2410/history.png) — 5d8bc8bd.
+
+Quit both private residents, stopped fixture and synthetic display process, removed all private scratch, restored exact original package 26.1207.8148~nightly. Desktop lock released/confirmed free 11:57:40Z, receipt 2026-12-08T11-57-40Z-release.json.
