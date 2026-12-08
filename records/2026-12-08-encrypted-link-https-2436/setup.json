@@ -1,0 +1,120 @@
+{
+  "profiles": [
+    {
+      "credentials": {
+        "mode": "session",
+        "reference": null
+      },
+      "encrypt": {
+        "mode": "on"
+      },
+      "id": "mock-http",
+      "label": "Mock Custom HTTP",
+      "provider": "custom-http",
+      "settings": {
+        "accepts": [
+          "file"
+        ],
+        "allowInsecureHttp": false,
+        "arguments": [],
+        "body": "multipart",
+        "connectTimeoutMs": 10000,
+        "data": "",
+        "dataSecret": false,
+        "deletionUrl": "{json:files[0].delete}",
+        "errorMessage": "",
+        "fileFormName": "file",
+        "headers": [],
+        "parameters": [],
+        "requestMethod": "POST",
+        "requestTimeoutMs": 600000,
+        "requestUrl": "http://127.0.0.1:41749/upload/json",
+        "responseUrl": "{json:files[0].url}",
+        "secrets": [],
+        "thumbnailUrl": ""
+      }
+    }
+  ],
+  "captureDefaults": {
+    "destination": "upload",
+    "profileId": "mock-http",
+    "publicationMode": "default"
+  },
+  "archive": {
+    "folders": {
+      "images": null,
+      "other": null,
+      "text": null,
+      "videos": null
+    },
+    "keepUploads": true,
+    "root": "/home/patrick/work/tmp/c2438.Sdbzbd/archive"
+  },
+  "actions": {
+    "album": {
+      "shortcut": ""
+    },
+    "albumimages": {
+      "shortcut": ""
+    },
+    "clipboard": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "copyimage": {
+      "shortcut": ""
+    },
+    "desktop": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "edit": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "monitor": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "record": {
+      "shortcut": ""
+    },
+    "region": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "regionencrypted": {
+      "shortcut": ""
+    },
+    "repeat": {
+      "shortcut": ""
+    },
+    "scroll": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    },
+    "scrolledit": {
+      "shortcut": ""
+    },
+    "text": {
+      "shortcut": ""
+    },
+    "uploadencrypted": {
+      "shortcut": ""
+    },
+    "uploadfiles": {
+      "shortcut": ""
+    },
+    "window": {
+      "destination": "upload",
+      "profileId": "mock-http",
+      "shortcut": ""
+    }
+  }
+}
