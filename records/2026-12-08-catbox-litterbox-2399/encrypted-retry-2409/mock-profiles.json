@@ -1,0 +1,66 @@
+[
+  {
+    "credentials": {
+      "mode": "session",
+      "reference": null
+    },
+    "id": "mock-cat",
+    "label": "Mock Catbox",
+    "provider": "catbox",
+    "settings": {
+      "apiUrl": "http://127.0.0.1:46729/user/api.php",
+      "connectTimeoutMs": 10000,
+      "requestTimeoutMs": 600000,
+      "useUserhash": false
+    }
+  },
+  {
+    "credentials": {
+      "mode": "session",
+      "reference": null
+    },
+    "id": "mock-lit",
+    "label": "Mock Litterbox",
+    "provider": "litterbox",
+    "settings": {
+      "apiUrl": "http://127.0.0.1:46729/resources/internals/api.php",
+      "connectTimeoutMs": 10000,
+      "expiry": "1h",
+      "requestTimeoutMs": 600000
+    }
+  },
+  {
+    "credentials": {
+      "mode": "session",
+      "reference": null
+    },
+    "encrypt": {
+      "mode": "on"
+    },
+    "id": "mock-http",
+    "label": "Mock Custom HTTP",
+    "provider": "custom-http",
+    "settings": {
+      "accepts": [
+        "file"
+      ],
+      "allowInsecureHttp": false,
+      "arguments": [],
+      "body": "multipart",
+      "connectTimeoutMs": 10000,
+      "data": "",
+      "dataSecret": false,
+      "deletionUrl": "{json:files[0].delete}",
+      "errorMessage": "",
+      "fileFormName": "file",
+      "headers": [],
+      "parameters": [],
+      "requestMethod": "POST",
+      "requestTimeoutMs": 600000,
+      "requestUrl": "http://127.0.0.1:33883/upload/json",
+      "responseUrl": "{json:files[0].url}",
+      "secrets": [],
+      "thumbnailUrl": ""
+    }
+  }
+]

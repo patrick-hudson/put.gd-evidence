@@ -74,3 +74,28 @@ Pictures — exact head 5d8bc8bd:
 - [All three History rows](sensitive-editor-2410/history.png) — 5d8bc8bd.
 
 Quit both private residents, stopped fixture and synthetic display process, removed all private scratch, restored exact original package 26.1207.8148~nightly. Desktop lock released/confirmed free 11:57:40Z, receipt 2026-12-08T11-57-40Z-release.json.
+
+## Follow-up PR #2409 (issue #2405) and issue #2406: encrypted page and Retry rules
+
+Native Fedora 44 GNOME Wayland on f44 (m74 was held by automatic Tier 1), AppIndicator extension ACTIVE and StatusNotifierWatcher registered. Exact candidate head `1bc58883708d7a482dda125e2d753f7ce46bf761` confirmed by running resident, candidate CI run 48063741947, release-native-fedora44 RPM. The head contains both changes. All endpoints were loopback fixtures; all data synthetic. Encrypted URLs were passed into putgd-cli open through stdin on the builder; fragment keys and fixture deletion references are not in published receipts.
+
+| Row | Result | Witness |
+| --- | --- | --- |
+| 1. Encrypted upload | PASS | Custom HTTP uploader, Encrypt on, actual Test upload and link check passed. Uploaded 8192-byte synthetic file; fixture recorded a .html text/html page (80625 bytes). History uploaded/mock-http, fragment present. Using putgd-cli open via stdin downloaded/decrypted file, cmp identical and both SHA-256 `2264c94d05886e0fbda073205c12cd0b919c0db557e6a861fc62e8e06e7b3a7e`. |
+| 2. Encrypted editor handoff | PASS | Opened ordinary 1000x600 PNG on tested custom HTTP destination; editor inspect reported Encrypt shown/enabled/on. Submit succeeded; History uploaded/mock-http with encrypted .html link. putgd-cli open recovered PNG with exactly equal RGB pixels. |
+| 3. Catbox refusal regression | PASS | x.exe and 210000000-byte big.bin rejected before any POST. Exact error messages unchanged from #2399, including Mock Litterbox alternative for size; only Catbox and Litterbox profiles were saved during these requests. |
+| 4. Retry after HTTP 500 | PASS | 30-byte retry.bin failed at mock HTTP 500 (catbox_outcome_unknown, no stored object), then operation.retry accepted, second request stored e9bpxg.bin; History uploaded/mock-cat with matching loopback link. Both mock attempts same SHA. |
+| 5. Retry refused up front | N/A | Synthetic retry-rule.txt failed with HTTP 500, outcome unknown. Destination snapshot is frozen on the failed operation and Catbox's type/size policy is fixed; changing saved provider cannot change the stored operation's destination and operation.retry has no destination override. Furthermore an unknown outcome deliberately bypasses pre-reconciliation refusal. No valid user-facing way to change this failed item's file rules; the new rule-refusal paths are covered by candidate CI tests. No retry was sent for this item. |
+
+Exact row 3 text:
+
+- "Upload didn't start. x.exe: Mock Catbox doesn't accept .exe files."
+- "Upload didn't start. big.bin: This file is 200.27 MB. Mock Catbox accepts files up to 200 MB. You can upload it to Mock Litterbox instead."
+
+No new app defect observed. Custom uploader Test UI describes HTTPS even for permitted loopback HTTP; the check and decryption worked. One initial synthetic pattern generation attempt failed because font path was unavailable on Fedora, corrected with Pillow's default font before the successful row 2.
+
+Pictures — exact head 1bc58883:
+- [Encrypted editor](encrypted-retry-2409/editor-encrypt.png) — 1bc58883.
+- [Annotated Encrypt footer](encrypted-retry-2409/editor-encrypt-annotated.png) — 1bc58883, cropped and marked with put.gd's headless editor.
+
+Private residents quit; fixtures and scratch removed. Exact original Fedora RPM `putgd-26.1207.8148~nightly-1.fc44.x86_64` restored through scoped DNF downgrade. f44 lock released and confirmed free 13:43:03Z (receipt 2026-12-08T13-43-03Z-release.json).
