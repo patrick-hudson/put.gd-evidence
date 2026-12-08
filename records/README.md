@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-proton-upload-speed](2026-12-08-proton-upload-speed/README.md) | — | Proton Drive upload speed: kept helper, realistic sizes, slow transfer mode |
 | [2026-12-08-pr-2453-stable-keys](2026-12-08-pr-2453-stable-keys/README.md) | #2453 | PR #2453 real-desktop acceptance |
 | [2026-12-08-imgur-set-desktop-recheck](2026-12-08-imgur-set-desktop-recheck/README.md) | — | Imgur set desktop recheck — 2026-12-08 |
 | [2026-12-08-withheld-link-wording-2449](2026-12-08-withheld-link-wording-2449/README.md) | #2449, #2451 | PR #2451 / issue #2449: withheld-link and deletion wording |
