@@ -9,6 +9,8 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-proton-package-2457](2026-12-08-proton-package-2457/README.md) | #2457 | PR 2457 packaged Proton helper acceptance |
+| [2026-12-08-history-counts-no-file-rows](2026-12-08-history-counts-no-file-rows/README.md) | #2443 | History counts rows that stored no file (#2443) |
 | [2026-12-08-proton-upload-speed](2026-12-08-proton-upload-speed/README.md) | — | Proton Drive upload speed: kept helper, realistic sizes, slow transfer mode |
 | [2026-12-08-pr-2453-stable-keys](2026-12-08-pr-2453-stable-keys/README.md) | #2453 | PR #2453 real-desktop acceptance |
 | [2026-12-08-imgur-set-desktop-recheck](2026-12-08-imgur-set-desktop-recheck/README.md) | — | Imgur set desktop recheck — 2026-12-08 |
