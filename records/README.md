@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-other-uploads-only-where-card-shows-2465](2026-12-08-other-uploads-only-where-card-shows-2465/README.md) | #2465 | Other uploads followed only where the card shows (#2465) |
 | [2026-12-08-scroll-first-join-2460](2026-12-08-scroll-first-join-2460/README.md) | #2460 | Scrolling capture: the first screen's input bar at the first join, before and after PR 2460 |
 | [2026-12-08-encrypted-capture-hotkey-refused-2464](2026-12-08-encrypted-capture-hotkey-refused-2464/README.md) | #2464 | Encrypted capture hotkey refused before capturing on Catbox (#2464) |
 | [2026-12-08-scroll-colour-votes](2026-12-08-scroll-colour-votes/README.md) | — | Scrolling capture colour votes: physical before and after PR 2440 |
