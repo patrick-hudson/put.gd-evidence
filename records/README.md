@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-encrypted-link-https-2436](2026-12-08-encrypted-link-https-2436/README.md) | #2436, #2438 | PR #2438 / issue #2436: withheld links over plain HTTP |
 | [2026-12-08-refusals-not-failures](2026-12-08-refusals-not-failures/README.md) | #2427, #2430 | Refusals before sending are not failures (#2427-#2430) |
 | [2026-12-08-imgur-flatpak-firefox-aurora](2026-12-08-imgur-flatpak-firefox-aurora/README.md) | #2419 | Imgur uploads through Flatpak Firefox on Aurora (#2419) |
 | [2026-12-08-hyprland-confirm-over-fullscreen](2026-12-08-hyprland-confirm-over-fullscreen/README.md) | #2433 | Hyprland: History's delete confirmation over a full-screen History window (#2433) |
