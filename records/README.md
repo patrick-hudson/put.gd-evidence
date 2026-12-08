@@ -9,6 +9,8 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-scroll-static-panes](2026-12-08-scroll-static-panes/README.md) | — | Scrolling capture: static side panes before and after PR 2393 |
+| [2026-12-08-catbox-litterbox-2399](2026-12-08-catbox-litterbox-2399/README.md) | #2399 | PR #2399 Catbox and Litterbox desktop acceptance |
 | [2026-12-08-catbox-litterbox-ui](2026-12-08-catbox-litterbox-ui/README.md) | #2399 | Catbox and Litterbox destinations and upload limits before Upload (put.gd-desktop #2399) |
 | [2026-12-08-uguu-destination](2026-12-08-uguu-destination/README.md) | — | Uguu destination: Settings pictures and a live run against a real Uguu server |
 | [2026-12-07-paddle-missing-model-ux](2026-12-07-paddle-missing-model-ux/README.md) | — | PaddleOCR missing-model warning and download on switch |
