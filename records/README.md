@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-imgur-signed-in-k72](2026-12-08-imgur-signed-in-k72/README.md) | #2417 | Imgur signed-in upload, fetch and delete on k72 (#2417) |
 | [2026-12-08-imgur-routing-desktop-2413](2026-12-08-imgur-routing-desktop-2413/README.md) | #2413 | Imgur-like test: image-only destination routing (#2413) |
 | [2026-12-08-imgur-handoff-and-sign-in](2026-12-08-imgur-handoff-and-sign-in/README.md) | — | Imgur browser handoff and sign-in on native Kubuntu |
 | [2026-12-08-catalog-choice-rows-2403](2026-12-08-catalog-choice-rows-2403/README.md) | #2403 | Catalog choice rows at their own height (#2403) |
