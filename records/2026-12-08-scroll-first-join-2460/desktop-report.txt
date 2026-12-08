@@ -1,0 +1,56 @@
+put.gd #2458 physical desktop campaign — 2026-12-08
+
+Outcome: the final AFTER build still fails to eliminate the first-screen fragment. Combined signature BEFORE 5/8 (62.5%), AFTER 2/8 (25%). AFTER crawl 2 and 7 visibly contain input-field/bar/edge/wallpaper fragments over message 12. BEFORE crawl 6 also visibly has a partial field/bar strip over message 12 although the combined detector says no (no edge/wallpaper); visible first-join field/bar contamination is therefore BEFORE 6/8 versus AFTER 2/8.
+
+All 16 accepted captures: height 16297, zero skipped, done (driver-finished), endedLost false, no truncation; reach message 220. All 16 PNG hashes match the production inspect receipts. All times below are UTC / US Central CST (UTC-6), on 2026-12-08.
+
+| Capture | UTC / CST | Height | Placed | Skipped | End | Field / bar / edge / wallpaper | Combined | Footer diff | Topic strip #2461 |
+|---|---|---:|---:|---:|---|---|---|---:|---:|
+| before-crawl-1 | 21:05:16 / 15:05:16 | 16297 | 1564 | 0 | done | 0 / 0 / 0 / 0 | no | 3576 | 0 |
+| after-crawl-1 | 21:19:39 / 15:19:39 | 16297 | 1565 | 0 | done | 0 / 39 / 0 / 0 | no | 1280 | 1360 |
+| before-crawl-2 | 21:37:30 / 15:37:30 | 16297 | 1565 | 0 | done | 0 / 39 / 0 / 0 | no | 10792 | 1360 |
+| after-crawl-2 | 21:40:59 / 15:40:59 | 16297 | 1549 | 0 | done | 2873 / 3092 / 197 / 985 | yes | 16832 | 1344 |
+| before-crawl-3 | 21:30:07 / 15:30:07 | 16297 | 1548 | 0 | done | 5333 / 3668 / 181 / 905 | yes | 15592 | 1360 |
+| after-crawl-3 | 21:33:37 / 15:33:37 | 16297 | 1563 | 0 | done | 0 / 39 / 0 / 0 | no | 8160 | 1360 |
+| before-crawl-4 | 21:44:28 / 15:44:28 | 16297 | 1539 | 0 | done | 5333 / 3668 / 181 / 905 | yes | 20208 | 1360 |
+| after-crawl-4 | 21:48:13 / 15:48:13 | 16297 | 1529 | 0 | done | 0 / 39 / 0 / 0 | no | 12864 | 1360 |
+| before-crawl-5 | 21:51:54 / 15:51:54 | 16297 | 1541 | 0 | done | 5333 / 3668 / 181 / 905 | yes | 15592 | 1360 |
+| after-crawl-5 | 21:55:27 / 15:55:27 | 16297 | 1569 | 0 | done | 0 / 39 / 0 / 0 | no | 8936 | 1360 |
+| before-crawl-6 | 21:58:59 / 15:58:59 | 16297 | 1554 | 0 | done | 2108 / 9788 / 0 / 0 | no | 12864 | 0 |
+| after-crawl-6 | 22:02:29 / 16:02:29 | 16297 | 1567 | 0 | done | 0 / 39 / 0 / 0 | no | 6712 | 0 |
+| before-crawl-7 | 22:06:02 / 16:06:02 | 16297 | 1564 | 0 | done | 13516 / 7486 / 328 / 1640 | yes | 10720 | 1344 |
+| after-crawl-7 | 22:09:33 / 16:09:33 | 16297 | 1570 | 0 | done | 2873 / 2734 / 173 / 865 | yes | 15152 | 1360 |
+| before-crawl-8 | 22:13:06 / 16:13:06 | 16297 | 1550 | 0 | done | 5333 / 3668 / 181 / 905 | yes | 18856 | 1360 |
+| after-crawl-8 | 22:16:37 / 16:16:37 | 16297 | 1567 | 0 | done | 0 / 39 / 0 / 0 | no | 8160 | 1360 |
+
+AFTER-worse observations, without inferring causation from this small variable sample:
+- Pair 2: BEFORE first join clean, AFTER has the combined fragment. Footer differing pixels increase 10792 -> 16832. Crops: pair-2-join-before-vs-after-2x.png and pair-2-end-before-vs-after-2x.png.
+- Pair 7: both have a first-join fragment; AFTER's is smaller but its footer is worse: 10720 -> 15152 differing pixels. Crop: pair-7-end-before-vs-after-2x.png.
+- Pair 1: topic strip #2461 is absent BEFORE, present AFTER (0 -> 1360 pixels). Crop: pair-1-topic-strip-before-vs-after-2x.png.
+- The moving-page body x219..1396,y960..height-161 is exactly equal between builds in six pairs. Pair 4 differs by 64 pixels and pair 7 by 32: BEFORE's bar-colour dotted lines are restored to page/text pixels AFTER (body-difference-pixels.json and four body-difference crops). No additional AFTER-worse body defect was found. Full images were examined using the full sheets; every first join and end was examined at 2x nearest-neighbour.
+
+#2461 verdict: YES, reproduced in captures from the real desktop on both builds (BEFORE 6/8, AFTER 7/8). At capture-local y44..45 the output contains one topic-colour row RGB38,42,48 and one lower-edge-colour row RGB52,56,62, where its own start witness has page fill RGB31,34,40. Usually x712..1391 (1360 pixels), sometimes x720..1391 (1344). The true topic lower edge is witness y34; the measured first 16 page rows are y35..50, x219..1396, counting only witness page-fill pixels. Worst tied example: before-crawl-2, topic-strip-worst-2x.png. No extra captures were taken for this measurement.
+
+Primary first-join comparison: first-join-before-vs-after-2x.png; individual boxed PNGs before-crawl-7-boxed-first-join-2x.png and after-crawl-7-boxed-first-join-2x.png. The worst BEFORE (13516 field pixels) is paired with AFTER 7; AFTER's residual fragment is explicitly visible. Full PNGs and inspect JSONs retained.
+
+AppImage identities (official CI artifacts; no dev build or system installation):
+BEFORE run 48154402107, putgd-26.1208.8361-nightly-x86_64.AppImage
+SHA256 9449f9b1134989545df7c0c01a3dd7337d64a1f3d52c30dee9d3aa0e155c6bcd
+Live gitCommit c4652cbbac382b402d5bd11ae58a810acfcad5d8
+Live gitTree 2aa94087846ed119c6f8154b71d1cf8e0218bfeb
+AFTER run 48161493005 (success), putgd-26.1208.8364-dev+g606ca6df4f3e-x86_64.AppImage
+SHA256 c0c534eb1142a60bd5c8cd9ac5f2469eb91576d3a12caf504e287e9fd6b60ae4
+Live gitCommit 606ca6df4f3ec8b34ca803cf8262e3dbeb028565
+Live gitTree a65e484db284a1446595afff5decca188041e7b4
+Live commit was asserted on every resident resume before capture. No capture used an older AFTER build. The downloaded bfdba650 AppImage is retained locally under packages-after-stale-fix3, clearly excluded.
+
+Desktop: Aurora testing-45.20261101.2, Plasma/KWin 6.8.2 Wayland, physical 1920x1080, Firefox 161.0.1 Flatpak isolated profile. Same fixture, crawl wheel list, x160,y26,w1600,h982 browser geometry, capture rectangle 160,111,1604,903 and pointer 960,550 as previous record. Wall remained enabled. Private socket paths resolved /run/user/1000/fj-before/putgd/session.sock (43 UTF-8 bytes) and fj-after (42 bytes), checked before launch; fresh private resident folders.
+
+Lease 1 acquired 21:01:20 UTC / 15:01:20 CST, released 21:09:26 UTC / 15:09:26 CST after BEFORE 1 fetched and hashes checked; released while the lead changed the build and ran fix4. First release attempt at 21:09:06 UTC / 15:09:06 CST refused because a test Firefox Flatpak instance lingered; stopped that exact instance and successful cleanup receipt is desktop-release-build-switch-success.json.
+Lease 2 acquired 21:19:23 UTC / 15:19:23 CST, released 22:20:13 UTC / 16:20:13 CST, two seconds after final fetch/hash check (22:20:11 UTC / 16:20:11 CST). Final receipt desktop-release.json: cleanup left [], no package installed. Residents and owned test browser stopped; extracted AppImages and remote temporary packages removed by name. No quiet lease used; regular per-capture heartbeat/extension.
+
+Corpus preconditions: base ended 20:52:48 UTC / 14:52:48 CST; fix3 ended 21:00:35 UTC / 15:00:35 CST before first lease. On final build change, desktop was released; fix4 ended 21:18:43 UTC / 15:18:43 CST before second lease.
+
+Retained setup exclusions: initial Firefox welcome modal capture; interrupted wheel run; original pair 2 (AFTER had Firefox Open previous tabs infobar, shifting content 46px). Both members of original pair 2 are retained as *-geometry-pair-original*; pair 2 repeated after pair 3. All accepted runs still alternate BEFORE/AFTER; labels are not chronological (1,3,2,4,5,6,7,8). An assertion now verifies witness page-fill row at the fixed physical coordinates before capture. No bad product image was excluded for a product fault. Raw logs retain failed starts and exact IDs.
+
+All local files are listed with absolute paths, sizes, and SHA256 in files.json in the campaign root. Raw captures, witnesses, inspect/session JSONs, reused/adapted scripts, detector JSON, footer JSON, full sheets, crops, receipts, and logs are under run/. Original previous-campaign scripts under evidence/. Official artifact files under packages-before/ and packages-after/. No tracked files modified, no push, no GitHub comment, no merge.
