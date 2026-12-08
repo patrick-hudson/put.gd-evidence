@@ -1,0 +1,56 @@
+{
+  "id": "6ff8f27f-46f5-40e9-9d8d-dc145ac4e431",
+  "before": {
+    "error": {
+      "code": "page_link_insecure",
+      "details": {},
+      "message": "The destination answered with a plain http link, so put.gd didn't give out this encrypted link: on plain http anyone on the network path could replace the page. Its key was forgotten, so what was uploaded can't be opened; Delete removes it. Check the destination's link address, then select Test upload and link in Destinations \u2192 Wording test loopback."
+    },
+    "linkAvailable": false,
+    "encrypted": true,
+    "remoteStatus": "not_requested",
+    "shareStatus": "not_requested"
+  },
+  "after": {
+    "error": {
+      "code": "page_link_insecure",
+      "details": {},
+      "message": "The destination answered with a plain http link, so put.gd didn't give out this encrypted link: on plain http anyone on the network path could replace the page. Its key was forgotten, so what was uploaded can't be opened; Delete removes it. Check the destination's link address, then select Test upload and link in Destinations \u2192 Wording test loopback."
+    },
+    "remoteError": {
+      "code": "http_outcome_unknown",
+      "details": {
+        "checkBeforeStatus": 0,
+        "checkBlocked": "it uses plain HTTP, which this destination does not allow",
+        "checkStatus": 0,
+        "checkTransport": "",
+        "httpStatus": 200,
+        "requestStage": "delete"
+      },
+      "message": "The server answered the deletion request (HTTP 200), and put.gd didn't check the link (it uses plain HTTP, which this destination does not allow), so put.gd can't confirm whether the file was deleted. Select Retry deletion, or check the file on the server."
+    },
+    "remoteStatus": "unknown"
+  },
+  "deletion": {
+    "id": "35e576bf-3178-4c6f-bfa0-fd03326c9742",
+    "state": "completed",
+    "items": [
+      {
+        "historyId": "6ff8f27f-46f5-40e9-9d8d-dc145ac4e431",
+        "status": "unknown",
+        "error": {
+          "code": "http_outcome_unknown",
+          "details": {
+            "checkBeforeStatus": 0,
+            "checkBlocked": "it uses plain HTTP, which this destination does not allow",
+            "checkStatus": 0,
+            "checkTransport": "",
+            "httpStatus": 200,
+            "requestStage": "delete"
+          },
+          "message": "The server answered the deletion request (HTTP 200), and put.gd didn't check the link (it uses plain HTTP, which this destination does not allow), so put.gd can't confirm whether the file was deleted. Select Retry deletion, or check the file on the server."
+        }
+      }
+    ]
+  }
+}
