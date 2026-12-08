@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-imgur-browser-worker-live](2026-12-08-imgur-browser-worker-live/README.md) | — | Imgur browser worker: live upload, fetch back and delete on imgur.com |
 | [2026-12-08-scroll-pane-wheel-2408](2026-12-08-scroll-pane-wheel-2408/README.md) | #2408, #2411 | Scrolling capture: auto-scroll moves a chat pane whose first wheel point is over a fixed pane (#2408, PR #2411) |
 | [2026-12-08-scroll-static-panes](2026-12-08-scroll-static-panes/README.md) | — | Scrolling capture: static side panes before and after PR 2393 |
 | [2026-12-08-catbox-litterbox-2399](2026-12-08-catbox-litterbox-2399/README.md) | #2399 | PR #2399 Catbox and Litterbox desktop acceptance |
