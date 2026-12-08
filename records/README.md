@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-imgur-handoff-and-sign-in](2026-12-08-imgur-handoff-and-sign-in/README.md) | — | Imgur browser handoff and sign-in on native Kubuntu |
 | [2026-12-08-catalog-choice-rows-2403](2026-12-08-catalog-choice-rows-2403/README.md) | #2403 | Catalog choice rows at their own height (#2403) |
 | [2026-12-08-imgur-browser-worker-live](2026-12-08-imgur-browser-worker-live/README.md) | — | Imgur browser worker: live upload, fetch back and delete on imgur.com |
 | [2026-12-08-scroll-pane-wheel-2408](2026-12-08-scroll-pane-wheel-2408/README.md) | #2408, #2411 | Scrolling capture: auto-scroll moves a chat pane whose first wheel point is over a fixed pane (#2408, PR #2411) |
