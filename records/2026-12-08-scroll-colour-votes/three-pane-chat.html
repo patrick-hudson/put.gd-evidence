@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Synthetic three-pane dark chat page for scrolling-capture lab checks.
+  Everything here is made up: network, channels, names and messages come from
+  a seeded generator below. No real service, account or conversation.
+  Layout: fixed left pane (network, channels, an account widget pinned at its
+  foot), a middle pane with a topic bar, messages that scroll in their own
+  element and an input bar, and a fixed right pane (a coloured box of
+  operators, a list of members). The page itself never scrolls.
+  ?n=NUMBER sets how many messages (default 220); ?seed=NUMBER the generator.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Chat: #tidepool (synthetic)</title>
+<style>
+  :root {
+    --page: #1f2228; --left: #3a3f46; --left-sel: #20242a; --foot: #484d55;
+    --right: #1a2230; --box: #402020; --bar: #262a30; --field: #2c3038;
+    --line: #30343a; --line-right: #2a3550; --text: #c8ccd2; --dim: #70757d;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--page); color: var(--text);
+    font: 14px/1.45 system-ui, "Noto Sans", "DejaVu Sans", sans-serif; }
+  .app { display: grid; grid-template-columns: 219px 1fr 203px; height: 100%; }
+  .left { background: var(--left); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .left h1 { font-size: 14px; margin: 0; padding: 12px 14px 8px; color: #e4e6e8; }
+  .left ul { list-style: none; margin: 0; padding: 0; }
+  .left li { padding: 5px 14px 5px 26px; color: #a4a8ac; white-space: nowrap; overflow: hidden; }
+  .left li.sel { background: var(--left-sel); color: #fff; }
+  .left li .badge { float: right; background: #b5483c; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px; }
+  .left .add { padding: 14px 14px; color: #a4a8ac; }
+  .left .spacer { flex: 1; }
+  .left .account { background: var(--foot); padding: 9px 14px; color: #e4e6e8; }
+  .mid { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .topic { background: var(--bar); border-bottom: 1px solid #34383e; padding: 7px 16px; color: #b0b4b8;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topic b { color: #e4e6e8; }
+  #log { flex: 1; overflow-y: auto; min-height: 0; padding: 6px 0 14px; }
+  .day { margin: 14px 0 6px; border-top: 1px solid #3a3f46; text-align: center; color: var(--dim); font-size: 12px; }
+  .day span { position: relative; top: -10px; background: var(--page); padding: 0 10px; }
+  .msg { display: grid; grid-template-columns: 44px 1fr 64px; padding: 6px 12px 6px 14px; }
+  .msg.hl { background: #282c33; }
+  .av { width: 30px; height: 30px; border-radius: 4px; margin-top: 2px; }
+  .nick { font-weight: 600; }
+  .time { color: var(--dim); font-size: 12px; text-align: right; }
+  .body { grid-column: 2 / 3; }
+  .input { background: var(--bar); padding: 9px 12px; }
+  .input div { background: var(--field); border-radius: 4px; padding: 7px 12px; color: #d0d4d8; }
+  .right { background: var(--right); border-left: 1px solid var(--line-right); min-height: 0; overflow: hidden; }
+  .right h2 { font-size: 12px; margin: 0; padding: 6px 10px; background: #343840; color: #bcbab2;
+    text-transform: uppercase; letter-spacing: .04em; }
+  .right h2 span { float: right; }
+  .ops { background: var(--box); margin: 8px 0; padding: 6px 12px; }
+  .ops div { color: #e8c8c8; padding: 2px 0; }
+  .right h3 { font-size: 12px; margin: 12px 10px 4px; color: #9aa0a8; font-weight: 600; }
+  .members div { padding: 2px 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="left">
+    <h1>Lantern.Net</h1>
+    <ul>
+      <li class="sel">#tidepool</li>
+      <li>#harbor-watch <span class="badge">3</span></li>
+      <li>#kelp-forest</li>
+      <li>Archives</li>
+    </ul>
+    <div class="add">+ Add a network</div>
+    <div class="spacer"></div>
+    <div class="account">Account settings &amp; info</div>
+  </aside>
+  <main class="mid">
+    <div class="topic"><b>#tidepool</b> &nbsp; Field notes, tide tables and whatever washed up this week</div>
+    <div id="log"></div>
+    <div class="input"><div>driftwood&nbsp;|</div></div>
+  </main>
+  <aside class="right">
+    <h2>Ops <span>2</span></h2>
+    <div class="ops"><div>Keeper_Marlow</div><div>WSpindrift</div></div>
+    <h3>Members &nbsp; 7</h3>
+    <div class="members" id="members"></div>
+  </aside>
+</div>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  let s = (parseInt(q.get('seed') || '20261208', 10) >>> 0) || 1;
+  const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const people = [
+    ['driftwood', '#5fb4e8'], ['anemone', '#6cc070'], ['Barnacle7', '#e0a040'], ['PearlDiver', '#c878d8'],
+    ['saltmarsh', '#58c8b8'], ['Keeper_Marlow', '#e87878'], ['tidebot', '#a0a8f0']];
+  const words = ('tide shell gull harbor lantern kelp current drift buoy anchor reef sand foam pier net rope ' +
+    'morning fog measured counted spotted near under along before after low high spring neap chart ' +
+    'the a of and with from this that was were is has still maybe only never again today').split(' ');
+  const sentence = () => {
+    const n = 5 + Math.floor(rnd() * 16);
+    let t = [];
+    for (let i = 0; i < n; ++i) t.push(pick(words));
+    t[0] = t[0][0].toUpperCase() + t[0].slice(1);
+    return t.join(' ') + pick(['.', '.', '?', '!', '']);
+  };
+  const members = document.getElementById('members');
+  for (const [name, colour] of people) {
+    const d = document.createElement('div');
+    d.textContent = name;
+    d.style.color = colour;
+    members.appendChild(d);
+  }
+  const log = document.getElementById('log');
+  const count = Math.max(1, parseInt(q.get('n') || '220', 10));
+  let minutes = 16 * 60 + 44;
+  for (let i = 0; i < count; ++i) {
+    if (i % 37 === 20) {
+      const day = document.createElement('div');
+      day.className = 'day';
+      day.innerHTML = '<span>Day ' + (1 + Math.floor(i / 37)) + ' of the survey</span>';
+      log.appendChild(day);
+    }
+    const [name, colour] = pick(people);
+    minutes += Math.floor(rnd() * 4);
+    const m = document.createElement('div');
+    m.className = 'msg' + (i % 9 === 4 ? ' hl' : '');
+    const av = document.createElement('div');
+    av.className = 'av';
+    av.style.background = colour;
+    av.style.opacity = '0.55';
+    const head = document.createElement('div');
+    head.className = 'nick';
+    head.style.color = colour;
+    head.textContent = name;
+    const time = document.createElement('div');
+    time.className = 'time';
+    const h = Math.floor(minutes / 60) % 24, mm = minutes % 60;
+    time.textContent = (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+    const body = document.createElement('div');
+    body.className = 'body';
+    const lines = 1 + Math.floor(rnd() * 3);
+    let text = [];
+    for (let k = 0; k < lines; ++k) text.push(sentence());
+    body.textContent = '#' + (i + 1) + ' ' + text.join(' ');
+    m.append(av, head, time, body);
+    log.appendChild(m);
+  }
+  log.scrollTop = 0;
+  // Crawl variant: real wheel input, only the final 600px reduced to 1..3px.
+  let step=0;
+  if (q.has('crawl')) log.addEventListener('wheel', e => {
+    if (e.deltaY > 0 && log.scrollHeight-log.clientHeight-log.scrollTop <= 600) {
+      e.preventDefault(); log.scrollTop += 1+(step++%3);
+    }
+  }, {passive:false});
+})();
+</script>
+</body>
+</html>
