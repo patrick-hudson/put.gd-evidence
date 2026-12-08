@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-proton-helper-148d4c62](2026-12-08-proton-helper-148d4c62/README.md) | #592, #2378 | Proton helper 148d4c62: native relink and desktop/resource acceptance (P6, #592 / #2378) |
 | [2026-12-07-paddleocr-v6-tiny-turbo](2026-12-07-paddleocr-v6-tiny-turbo/README.md) | — | PP-OCRv6 Tiny + Turbo `PaddleEngine` Evidence (2026-12-07) |
 | [2026-12-07-paddleocr-pr3-2364](2026-12-07-paddleocr-pr3-2364/README.md) | #2364 | PaddleOCR PR 3 (#2364) — Settings → Text & redaction Light & Dark Desktop Visuals |
 | [2026-12-06-dropbox-destination-2359](2026-12-06-dropbox-destination-2359/README.md) | #2359 | Dropbox destination (#2359) — physical desktop verification |
