@@ -37,6 +37,7 @@ def pair(a,b,path,ann=None):
                 d.text((x+6,header+max(a.height,b.height)+8+16*row),line,font=font,fill=red)
     outim.save(path)
 for page,p in manifest['pages'].items():
+    if page in ('zulip-d','zulip-e'): continue
     if len(sys.argv)>1 and page not in sys.argv[1:]: continue
     def image(label):
         name=label+'-'+page+'.png'
