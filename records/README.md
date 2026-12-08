@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-proton-helper-51b50c9c](2026-12-08-proton-helper-51b50c9c/README.md) | — | Proton helper 51b50c9c P6: desktop acceptance passed |
 | [2026-12-08-imgur-flatpak-chromium-aurora](2026-12-08-imgur-flatpak-chromium-aurora/README.md) | #2419 | Imgur uploads through Chromium-family Flatpaks on Aurora (#2419) |
 | [2026-12-08-other-uploads-only-where-card-shows-2465](2026-12-08-other-uploads-only-where-card-shows-2465/README.md) | #2465 | Other uploads followed only where the card shows (#2465) |
 | [2026-12-08-scroll-first-join-2460](2026-12-08-scroll-first-join-2460/README.md) | #2460 | Scrolling capture: the first screen's input bar at the first join, before and after PR 2460 |
