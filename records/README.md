@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-encrypted-capture-hotkey-refused-2464](2026-12-08-encrypted-capture-hotkey-refused-2464/README.md) | #2464 | Encrypted capture hotkey refused before capturing on Catbox (#2464) |
 | [2026-12-08-scroll-colour-votes](2026-12-08-scroll-colour-votes/README.md) | — | Scrolling capture colour votes: physical before and after PR 2440 |
 | [2026-12-08-proton-package-2457](2026-12-08-proton-package-2457/README.md) | #2457 | PR 2457 packaged Proton helper acceptance |
 | [2026-12-08-history-counts-no-file-rows](2026-12-08-history-counts-no-file-rows/README.md) | #2443 | History counts rows that stored no file (#2443) |
