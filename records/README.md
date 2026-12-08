@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-scroll-first-join-2460](2026-12-08-scroll-first-join-2460/README.md) | #2460 | Scrolling capture: the first screen's input bar at the first join, before and after PR 2460 |
 | [2026-12-08-encrypted-capture-hotkey-refused-2464](2026-12-08-encrypted-capture-hotkey-refused-2464/README.md) | #2464 | Encrypted capture hotkey refused before capturing on Catbox (#2464) |
 | [2026-12-08-scroll-colour-votes](2026-12-08-scroll-colour-votes/README.md) | — | Scrolling capture colour votes: physical before and after PR 2440 |
 | [2026-12-08-proton-package-2457](2026-12-08-proton-package-2457/README.md) | #2457 | PR 2457 packaged Proton helper acceptance |
