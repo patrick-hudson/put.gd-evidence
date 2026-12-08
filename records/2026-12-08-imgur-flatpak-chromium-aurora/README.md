@@ -57,3 +57,38 @@ deleted the folder.
 
 Afterwards every `~/.var/app/<id>/putgd/` was empty except Chromium's empty `imgur/` folder, which sign-out leaves.
 No worker, browser or portal zygote process was left, and the experiment profiles were deleted.
+
+## 5. After Sol review: head `017a59ed2` (23:05–23:20 UTC)
+
+Sol's review moved the guardian ahead of the browser. The guardian is now forked first, as the leader of its own
+process group, and the browser joins that group, so the group's number can't be reused while a dead worker's guardian
+still signals it. Built from `017a59ed2` (all six changed files checked by SHA-256 against the tree that was built):
+
+- `imgur_rules` and `imgur_integration` pass, including the new `aDeadWorkersBrowserIsEnded`: a hung browser started
+  through a fake `flatpak run` is ended by the guardian's SIGTERM after its worker is SIGKILLed.
+- Killed worker, live (killworker.py): Flatpak Chromium and Chrome left 0 browser processes and 0 portal zygotes, both
+  at this head and at `1321851e6`.
+- A real anonymous upload through Flatpak Chromium: `6GiWo6s.png`, fetched (200 `image/png`), deleted, then
+  302 → removed.png ([trace](live-head-017a59ed2-org.chromium.Chromium.jsonl)).
+
+## 6. Pictures: Destinations → Imgur → Upload with (head `017a59ed2`)
+
+A private resident of this build ran on aurora's Plasma 6.8 Wayland desktop under the desktop lock, with its own XDG
+folders and runtime directory ([shot_setup.py](pictures/shot_setup.py)). `FLATPAK_USER_DIR` pointed at the real user
+installation, which a private `XDG_DATA_HOME` would otherwise hide. The window reads `0.0.0-dev.unknown` because the
+tree was synced without `.git`; it is commit `017a59ed2`. The resident added an Imgur destination and ran Check browser,
+which found all six Flatpaks. Wayland opens a dropdown only for real input, so a temporary uinput absolute pointer
+clicked it ([shot_click.py](pictures/shot_click.py)); an accessibility ShowMenu action reports success but opens nothing
+([shot_open.py](pictures/shot_open.py)). Spectacle captured the screen, and the pictures were cropped to the window and
+annotated with put.gd's own editor (`editor.open`/`apply`/`saveCopy`, [annotate.py](pictures/annotate.py)).
+
+![Upload with lists the browsers installed from Flathub](pictures/upload-with-flatpak-browsers.png)
+
+Choosing Chromium saved `browser: chromium`, `browserPath: /home/patrick/.local/share/flatpak/exports/bin/org.chromium.Chromium`
+(`ui.imgurDestination inspect`), the Flatpak's exported launcher, which `choose()` turns back into `flatpak run` (#2471):
+
+![Chromium from Flathub saved as its exported launcher](pictures/flatpak-chromium-saved-as-launcher.png)
+
+Unannotated crops: [plain dropdown](pictures/upload-with-flatpak-browsers-plain.png),
+[plain chosen](pictures/flatpak-chromium-saved-as-launcher-plain.png). Afterwards the private resident quit, its run
+and runtime folders were deleted, no put.gd, worker or Flatpak process was left, and the lock was released clean.
