@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-08-refusals-not-failures](2026-12-08-refusals-not-failures/README.md) | #2427, #2430 | Refusals before sending are not failures (#2427-#2430) |
 | [2026-12-08-imgur-flatpak-firefox-aurora](2026-12-08-imgur-flatpak-firefox-aurora/README.md) | #2419 | Imgur uploads through Flatpak Firefox on Aurora (#2419) |
 | [2026-12-08-hyprland-confirm-over-fullscreen](2026-12-08-hyprland-confirm-over-fullscreen/README.md) | #2433 | Hyprland: History's delete confirmation over a full-screen History window (#2433) |
 | [2026-12-08-destinations-tab-wording-2420](2026-12-08-destinations-tab-wording-2420/README.md) | #2420 | Remove destination dialog names Destinations, not Settings (#2420) |
