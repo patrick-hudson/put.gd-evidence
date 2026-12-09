@@ -24,3 +24,27 @@ Results at strings/final:
 | Text dumps, 670 | 342 changed, all justified: 336 x "1 selected file", 4 x "an arrow", 2 x "an ellipse" |
 | ctest on aurora-amd | 196/196 |
 | Contract groups | all six pass, and test_strings runs with ENFORCE on |
+
+## Council round 1 fixes (PR #2482)
+
+The diff council's round-1 findings were fixed on `feat/english-string-catalog`, from c4ca705aa through
+55073c1f0. The last commit, 2b11fe746, changes only the CI script `tests/desktop/pipewire/ci_check.sh`.
+
+- **Ids that drop "not".** The migration's slugs dropped every C++ reserved word, `not` among them. As a
+  result, 284 ids read the other way round from their text, such as
+  `core.editor_job.the_clipboard_is_available` for "The clipboard is not available". Each was renamed to a
+  slug that keeps `not`. `council-r1/id-renames-council-r1.json` holds the old→new map, and
+  `council-r1/find_negations.py` and `council-r1/apply_renames.py` are the scripts that found and applied the
+  renames. `text-dump/` and `justified/` are amended with the same map, so `check_identical.py` reads the
+  renamed ids. `plans/` keeps the ids as they were planned.
+- **New whole entries.** 30 entries replace glued fragments: the editor's tool name, the portal call
+  failure, History's link states, the copy failure, Settings' units and others. Each is justified in
+  `justified/<area>.tsv` as "Council round 1". `record.review_window.include_to_lower` was replaced by
+  three whole entries, and its source row was taken out of `text-dump/record.json`.
+
+| Check at 55073c1f0 | Result |
+| --- | --- |
+| check_identical vs 31e5acb59 | 8,055 identical, 0 differ, 0 missing, 0 unsourced, 1,848 justified (`council-r1/check_identical-r1-55073c1f0.json`) |
+| UI catalog render vs render-31e5acb59, 760 images | 0 images differ; 342 strings changed, all the justified set: 336 × "1 selected file", 4 × "an arrow", 2 × "an ellipse" (`council-r1/compare.txt`) |
+| ctest on aurora-amd (Toolbx putgd-build, `-DPUTGD_UI_CATALOG_RENDER=ON`) | 196/196 (`council-r1/ctest-tail.txt`) |
+| Contract groups release, proton, lab, observer, evidence; surface pytest; MCP integration | all pass; test_strings runs with ENFORCE on (`council-r1/verify.result`) |

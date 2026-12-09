@@ -23,7 +23,7 @@
   "record.av_sync.the_audio_delay_is_0": "The audio delay is 0 to 999 ms",
   "record.av_sync.the_audio_gap_is_0": "The audio gap is 0 to 999 ms",
   "record.av_sync.the_audio_is_silent_the": "The audio is silent: the marker's sound did not reach the recording",
-  "record.av_sync.the_clip_does_decode": "The clip does not decode",
+  "record.av_sync.the_clip_does_not_decode": "The clip does not decode",
   "record.av_sync.the_clip_has_no_audio": "The clip has no audio stream; record with system audio",
   "record.av_sync.the_clip_has_no_video": "The clip has no video stream",
   "record.av_sync.the_clip_is_too_to": "The clip is too short to measure",
@@ -88,14 +88,14 @@
   "record.clip_exporter.unexpected_audio_sample_format": "Unexpected audio sample format",
   "record.clip_exporter.unexpected_gif_palette_frame_format": "Unexpected GIF palette frame format",
   "record.clip_exporter.writing_the_output_failed": "Writing the output failed",
-  "record.encoder_check.built_into_ffmpeg": "not built into this FFmpeg",
+  "record.encoder_check.not_built_into_ffmpeg": "not built into this FFmpeg",
   "record.encoder_check.ffmpeg_has_no_h_264": "this FFmpeg has no H.264 decoder",
   "record.encoder_check.install_a_gstreamer_h_264": "Install a GStreamer H.264 encoder: x264enc, openh264enc or your GPU's VA-API encoder.",
   "record.encoder_check.install_an_ffmpeg_build_with": "Install an FFmpeg build with an H.264 decoder.",
   "record.encoder_check.install_an_h_264_encoder": "Install an H.264 encoder: sudo apt install gstreamer1.0-plugins-ugly (x264), or gstreamer1.0-plugins-bad with your GPU's VA-API driver.",
   "record.encoder_check.install_ciscos_openh264_in_place": "Install Cisco's OpenH264 in place of Fedora's placeholder: sudo dnf install openh264 gstreamer1-plugin-openh264 (if the fedora-cisco-openh264 repository is off, first run sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1).",
   "record.encoder_check.install_ffmpegs_codec_library_sudo": "Install FFmpeg's codec library: sudo apt install libavcodec-extra.",
-  "record.encoder_check.library_is_installed": "%{library} is not installed",
+  "record.encoder_check.library_is_not_installed": "%{library} is not installed",
   "record.encoder_check.no_output_within_4_s": "no output within 4 s",
   "record.encoder_check.no_va_api_device_accepts": "no VA-API device accepts it",
   "record.encoder_check.parse_failed": "parse failed",
@@ -139,29 +139,29 @@
   "record.format_box.smaller_files_limited_browser_compatibility": "Smaller files · Limited browser compatibility",
   "record.frame_tap.parse_failed": "parse failed",
   "record.frame_tap.the_frame_tap_is_already": "The frame tap is already running",
-  "record.frame_tap.the_source_could_be_started": "the source could not be started again at a lower rate",
-  "record.frame_tap.the_stream_could_be_linked": "the stream could not be linked again",
+  "record.frame_tap.the_source_could_not_be": "the source could not be started again at a lower rate",
+  "record.frame_tap.the_stream_could_not_be": "the stream could not be linked again",
   "record.frame_tap.the_stream_ended": "the stream ended",
   "record.image_copy_source.cannot_allocate_capture_buffers": "Cannot allocate capture buffers",
   "record.image_copy_source.cannot_connect_to_the_wayland": "Cannot connect to the Wayland compositor",
   "record.image_copy_source.no_monitor_has_name": "No monitor has this name.",
   "record.image_copy_source.no_window_matches_identity_list": "No window matches this identity. List windows with recording.windows.",
   "record.image_copy_source.output_capture_needs_wl_output": "Output capture needs wl_output version 4 for output names",
-  "record.image_copy_source.put_gd_does_record_its": "put.gd does not record its own windows",
+  "record.image_copy_source.put_gd_does_not_record": "put.gd does not record its own windows",
   "record.image_copy_source.recording_the_active_window_needs": "Recording the active window needs zwlr-foreign-toplevel-management-v1",
-  "record.image_copy_source.the_compositor_did_describe_the": "The compositor did not describe the capture buffers",
-  "record.image_copy_source.the_compositor_does_offer_ext": "The compositor does not offer ext-image-copy-capture-v1",
-  "record.image_copy_source.the_compositor_does_offer_ext_2": "The compositor does not offer ext-output-image-capture-source-manager-v1",
-  "record.image_copy_source.the_compositor_does_offer_wl": "The compositor does not offer wl_shm",
+  "record.image_copy_source.the_compositor_did_not_describe": "The compositor did not describe the capture buffers",
+  "record.image_copy_source.the_compositor_does_not_offer": "The compositor does not offer ext-image-copy-capture-v1",
+  "record.image_copy_source.the_compositor_does_not_offer_2": "The compositor does not offer ext-output-image-capture-source-manager-v1",
+  "record.image_copy_source.the_compositor_does_not_offer_3": "The compositor does not offer wl_shm",
   "record.image_copy_source.the_compositor_offers_no_32": "The compositor offers no 32-bit shared-memory capture format",
   "record.image_copy_source.the_recorded_window_output_closed": "The recorded window or output closed. The recording up to that point was kept.",
-  "record.image_copy_source.the_recording_source_could_be": "The recording source could not be created",
+  "record.image_copy_source.the_recording_source_could_not": "The recording source could not be created",
   "record.image_copy_source.the_wayland_connection_failed": "The Wayland connection failed",
   "record.image_copy_source.the_wayland_connection_recording_was": "The Wayland connection for recording was lost",
   "record.image_copy_source.window_recording_needs_ext_foreign": "Window recording needs ext-foreign-toplevel-image-capture-source-manager-v1, which this compositor does not offer (labwc 0.20 or later and Mir 2.29 or later have it)",
   "record.image_copy_source.window_recording_needs_ext_foreign_2": "Window recording needs ext-foreign-toplevel-list-v1",
   "record.kde_fake_input.cannot_connect_to_the_wayland": "Cannot connect to the Wayland display",
-  "record.kde_fake_input.kwin_does_offer_org_kde": "KWin does not offer org_kde_kwin_fake_input to this program (through Plasma 6.7 it needs the putgd-record desktop entry)",
+  "record.kde_fake_input.kwin_does_not_offer_org": "KWin does not offer org_kde_kwin_fake_input to this program (through Plasma 6.7 it needs the putgd-record desktop entry)",
   "record.kde_fake_input.kwins_org_kde_kwin_fake": "KWin's org_kde_kwin_fake_input is too old for absolute pointer motion",
   "record.kde_fake_input.scrolling_capture": "Scrolling capture",
   "record.kde_fake_input.the_wayland_connection_failed": "The Wayland connection failed",
@@ -175,15 +175,15 @@
   "record.media_probe.recording_the_whole_desktop_only": "Recording the whole desktop only covers one monitor here. Record a monitor instead.",
   "record.media_probe.screen_recording_needs_an_h": "Screen recording needs an H.264 decoder, and FFmpeg cannot open one here.",
   "record.media_probe.screen_recording_needs_an_h_3": "Screen recording needs an H.264 encoder, and none is available here.",
-  "record.media_probe.the_compositor_does_offer_ext": "The compositor does not offer ext-image-copy-capture-v1",
+  "record.media_probe.the_compositor_does_not_offer": "The compositor does not offer ext-image-copy-capture-v1",
   "record.microphones.installations_gstreamer_has_no_missing": "This installation's GStreamer has no %{missing} element, which microphone recording needs.",
   "record.microphones.no_microphone": "no microphone",
   "record.microphones.no_microphone_is_connected": "No microphone is connected.",
   "record.microphones.parse_failed": "parse failed",
   "record.microphones.the_chosen_device_is_an": "The chosen device is an output's monitor, not a microphone.",
   "record.microphones.the_microphone_chosen_in_settings": "The microphone chosen in Settings → Capture isn't connected.",
-  "record.microphones.the_microphone_could_be_opened": "the microphone could not be opened",
-  "record.microphones.the_sound_server_did_answer": "The sound server did not answer, so no microphone can be opened.",
+  "record.microphones.the_microphone_could_not_be": "the microphone could not be opened",
+  "record.microphones.the_sound_server_did_not": "The sound server did not answer, so no microphone can be opened.",
   "record.microphones.the_system_has_no_input": "The system has no default input. Choose a microphone in Settings → Capture.",
   "record.microphones.the_systems_input_is_an": "The system's default input is an output monitor, not a microphone. Plug in a microphone, or choose one in Settings → Capture.",
   "record.mutter_screen_cast.a_mutter_screen_cast_is": "A Mutter screen cast is already open",
@@ -245,13 +245,13 @@
   "record.overlays.with_system_audio": "With system audio",
   "record.portal_screen_cast.a_portal_session_is_already": "A portal session is already open",
   "record.portal_screen_cast.method_failed_message": "%{method} failed: %{message}",
-  "record.portal_screen_cast.screen_sharing_did_start": "Screen sharing did not start",
+  "record.portal_screen_cast.screen_sharing_did_not_start": "Screen sharing did not start",
   "record.portal_screen_cast.screen_sharing_was_cancelled_before": "Screen sharing was cancelled before recording started.",
   "record.portal_screen_cast.the_portal_refused_the_requested": "The portal refused the requested sources",
   "record.portal_screen_cast.the_portal_refused_to_create": "The portal refused to create a screen cast session",
   "record.portal_screen_cast.the_portal_returned_no_session": "The portal returned no session handle",
   "record.portal_screen_cast.the_portal_shared_no_stream": "The portal shared no stream",
-  "record.poster.a_supported_video_file": "Not a supported video file",
+  "record.poster.not_a_supported_video_file": "Not a supported video file",
   "record.poster.cannot_decode_the_video": "Cannot decode the video",
   "record.poster.cannot_read_the_video": "Cannot read the video",
   "record.poster.no_decoder_video": "No decoder for this video",
@@ -274,7 +274,7 @@
   "record.record_session.invalid_preview_request": "Invalid preview request",
   "record.record_session.invalid_request": "Invalid export request",
   "record.record_session.invalid_saved_copy_result": "Invalid saved-copy result",
-  "record.record_session.microphone_recording_is_available_on": "Microphone recording is not available on this installation.",
+  "record.record_session.microphone_recording_is_not_available": "Microphone recording is not available on this installation.",
   "record.record_session.monitor_identity": "Monitor %{identity}",
   "record.record_session.no_h_264_encoder_is": "No H.264 encoder is installed",
   "record.record_session.no_microphone_can_be_opened": "No microphone can be opened",
@@ -293,9 +293,9 @@
   "record.record_session.select_takes_a_rectangle_of": "select takes a rectangle of at least 4 x 4 pixels",
   "record.record_session.system_audio_cannot_be_recorded": "System audio cannot be recorded here",
   "record.record_session.the_compositor_has_reported_no": "The compositor has reported no pointer position for this recording (labwc reports it only for an output with a hardware cursor), so clicks cannot be highlighted",
-  "record.record_session.the_portal_does_offer_kind": "The portal does not offer this kind of screen cast",
-  "record.record_session.the_region_is_on_the": "The region is not on the shared monitor",
-  "record.record_session.the_review_window_is_open": "The review window is not open",
+  "record.record_session.the_portal_does_not_offer": "The portal does not offer this kind of screen cast",
+  "record.record_session.the_region_is_not_on": "The region is not on the shared monitor",
+  "record.record_session.the_review_window_is_not": "The review window is not open",
   "record.record_session.the_session_already_recorded": "The session already recorded",
   "record.record_session.the_staging_directory_is_missing": "The staging directory is missing",
   "record.record_session.the_window_closed_before_recording": "The window closed before recording started",
@@ -316,7 +316,7 @@
   "record.recording_pipeline.recording_failed_the_video_stream": "Recording failed. The video stream ended before its first frame and couldn't be started again.",
   "record.recording_pipeline.stopping_the_recording_timed_out": "Stopping the recording timed out before the video finished saving.",
   "record.recording_pipeline.the_disk_filled_up_before": "The disk filled up before the recording could finish saving. No reviewable recording was saved. Free up space and try again.",
-  "record.recording_pipeline.the_microphone_could_be_opened": "The microphone could not be opened",
+  "record.recording_pipeline.the_microphone_could_not_be": "The microphone could not be opened",
   "record.recording_pipeline.the_microphone_disconnected_the_rest": "The microphone disconnected. The rest of the recording has no microphone audio.",
   "record.recording_pipeline.the_microphone_must_name_an": "The microphone must name an input device",
   "record.recording_pipeline.the_pipeline_is_already_running": "The pipeline is already running",
@@ -426,7 +426,7 @@
   "record.review_window.no_sound": "no sound",
   "record.review_window.nothing_is_kept_to_play": "Nothing is kept to play",
   "record.review_window.output_format": "Output format",
-  "record.review_window.output_format_is_offered": "This output format is not offered",
+  "record.review_window.output_format_is_not_offered": "This output format is not offered",
   "record.review_window.panel_takes_open": "panel takes open true|false",
   "record.review_window.pause": "Pause",
   "record.review_window.pause_preview_space": "Pause preview (Space)",
@@ -498,7 +498,7 @@
   "record.review_window.the_cover_must_end_after": "The cover must end after it starts",
   "record.review_window.the_cover_must_start_before": "The cover must start before it ends",
   "record.review_window.the_cover_rect_must_lie": "The cover rect must lie inside the canvas",
-  "record.review_window.the_covers_time_fields_are": "The cover's time fields are not shown",
+  "record.review_window.the_covers_time_fields_are_not": "The cover's time fields are not shown",
   "record.review_window.the_discard_confirmation_is_open": "The discard confirmation is open; answer it first (keepReviewing or confirmDiscard)",
   "record.review_window.the_edits_panel_is_shown": "The Edits panel is shown beside the viewer at this window size; make the window smaller to fold it",
   "record.review_window.the_frame_at_the_playhead": "The frame at the playhead isn't shown yet. Try again once it is.",
@@ -527,7 +527,7 @@
   "record.review_window.upload_only": "Upload only",
   "record.review_window.upload_to": "Upload to",
   "record.review_window.upload_to_label_instead": "Upload to %{label} instead",
-  "record.review_window.uploaded": "Not uploaded",
+  "record.review_window.not_uploaded": "Not uploaded",
   "record.review_window.use_mp4_h_264": "Use MP4 (H.264)",
   "record.review_window.use_mp4_h_264_broader": "Use MP4 (H.264) for broader playback compatibility.",
   "record.review_window.viewerpan_takes_dx_dy_in": "viewerPan takes dx and dy in source pixels",
@@ -585,11 +585,11 @@
   "record.scroll_capture.scrolling_capture_cancelled": "Scrolling capture cancelled.",
   "record.scroll_capture.scrolling_capture_cancelled_before_it": "Scrolling capture cancelled before it started.",
   "record.scroll_capture.select_takes_rect_x_y": "select takes rect: [x, y, width, height]",
-  "record.scroll_capture.the_capture_could_be_written": "The capture could not be written to its staging file",
+  "record.scroll_capture.the_capture_could_not_be": "The capture could not be written to its staging file",
   "record.scroll_capture.the_capture_is_already_stopping": "The capture is already stopping",
   "record.scroll_capture.the_capture_was_finished_put": "the capture was finished while put.gd could not find its place on the page; the image ends where it last could",
   "record.scroll_capture.the_capture_was_stopped_before": "The capture was stopped before anything was captured",
-  "record.scroll_capture.the_captures_staging_file_could": "The capture's staging file could not be read",
+  "record.scroll_capture.the_captures_staging_file_could_not": "The capture's staging file could not be read",
   "record.scroll_capture.the_desktop_refused_the_scroll": "The desktop refused the scroll input",
   "record.scroll_capture.the_display_changed_during_the": "The display changed during the capture",
   "record.scroll_capture.the_encoded_png_exceeded_its": "The encoded PNG exceeded its size limit.",
@@ -607,7 +607,7 @@
   "record.scroll_injectors.gstreamers_appsrc_videocrop_videoconvert_appsink": "GStreamer's appsrc, videocrop, videoconvert and appsink are needed",
   "record.scroll_injectors.gstreamers_ximagesrc_videoconvert_appsink_are": "GStreamer's ximagesrc, videoconvert and appsink are needed",
   "record.scroll_injectors.kwin_screen_casting_is_unavailable": "KWin screen casting is unavailable: %{why}",
-  "record.scroll_injectors.mutters_remotedesktop_service_is_on": "Mutter's RemoteDesktop service is not on the session bus (%{why})",
+  "record.scroll_injectors.mutters_remotedesktop_service_is_not": "Mutter's RemoteDesktop service is not on the session bus (%{why})",
   "record.scroll_injectors.mutters_remotedesktop_service_is_unavailable": "Mutter's RemoteDesktop service is unavailable: %{why}",
   "record.scroll_injectors.mutters_screen_cast_service_is": "Mutter's screen cast service is unavailable: %{why}",
   "record.scroll_injectors.no_display_session": "No display session",
@@ -631,7 +631,7 @@
   "record.x11_escape_watch.the_x_server_refused_raw": "the X server refused raw key events",
   "record.x11_scroll_injector.cannot_connect_to_the_x11": "Cannot connect to the X11 display",
   "record.x11_scroll_injector.the_x11_display_has_no": "The X11 display has no screen",
-  "record.x11_scroll_injector.the_x_server_did_answer": "The X server did not answer for XTEST",
+  "record.x11_scroll_injector.the_x_server_did_not": "The X server did not answer for XTEST",
   "record.x11_scroll_injector.the_x_server_has_no": "The X server has no XTEST extension",
   "record.x11_targets.a_native_x11_session_is": "A native X11 session is unavailable",
   "record.x11_targets.cannot_connect_to_the_x11": "Cannot connect to the X11 display",
@@ -829,7 +829,7 @@
    "text": "The clip does not decode",
    "occurrence": 1,
    "count": 1,
-   "id": "record.av_sync.the_clip_does_decode",
+   "id": "record.av_sync.the_clip_does_not_decode",
    "qt": {}
   },
   {
@@ -1595,7 +1595,7 @@
    "text": "%1 is not installed",
    "occurrence": 1,
    "count": 1,
-   "id": "record.encoder_check.library_is_installed",
+   "id": "record.encoder_check.library_is_not_installed",
    "qt": {
     "library": "%1"
    }
@@ -1669,7 +1669,7 @@
    "text": "not built into this FFmpeg",
    "occurrence": 1,
    "count": 1,
-   "id": "record.encoder_check.built_into_ffmpeg",
+   "id": "record.encoder_check.not_built_into_ffmpeg",
    "qt": {}
   },
   {
@@ -2049,7 +2049,7 @@
    "text": "the source could not be started again at a lower rate",
    "occurrence": 1,
    "count": 1,
-   "id": "record.frame_tap.the_source_could_be_started",
+   "id": "record.frame_tap.the_source_could_not_be",
    "qt": {}
   },
   {
@@ -2057,7 +2057,7 @@
    "text": "the stream could not be linked again",
    "occurrence": 1,
    "count": 1,
-   "id": "record.frame_tap.the_stream_could_be_linked",
+   "id": "record.frame_tap.the_stream_could_not_be",
    "qt": {}
   },
   {
@@ -2169,7 +2169,7 @@
    "text": "The compositor did not describe the capture buffers",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.the_compositor_did_describe_the",
+   "id": "record.image_copy_source.the_compositor_did_not_describe",
    "qt": {}
   },
   {
@@ -2177,7 +2177,7 @@
    "text": "The compositor does not offer ext-image-copy-capture-v1",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.the_compositor_does_offer_ext",
+   "id": "record.image_copy_source.the_compositor_does_not_offer",
    "qt": {}
   },
   {
@@ -2185,7 +2185,7 @@
    "text": "The compositor does not offer ext-output-image-capture-source-manager-v1",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.the_compositor_does_offer_ext_2",
+   "id": "record.image_copy_source.the_compositor_does_not_offer_2",
    "qt": {}
   },
   {
@@ -2193,7 +2193,7 @@
    "text": "The compositor does not offer wl_shm",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.the_compositor_does_offer_wl",
+   "id": "record.image_copy_source.the_compositor_does_not_offer_3",
    "qt": {}
   },
   {
@@ -2225,7 +2225,7 @@
    "text": "The recording source could not be created",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.the_recording_source_could_be",
+   "id": "record.image_copy_source.the_recording_source_could_not",
    "qt": {}
   },
   {
@@ -2249,7 +2249,7 @@
    "text": "put.gd does not record its own windows",
    "occurrence": 1,
    "count": 1,
-   "id": "record.image_copy_source.put_gd_does_record_its",
+   "id": "record.image_copy_source.put_gd_does_not_record",
    "qt": {}
   },
   {
@@ -2265,7 +2265,7 @@
    "text": "KWin does not offer org_kde_kwin_fake_input to this program (through Plasma 6.7 it needs the putgd-record desktop entry)",
    "occurrence": 1,
    "count": 1,
-   "id": "record.kde_fake_input.kwin_does_offer_org_kde",
+   "id": "record.kde_fake_input.kwin_does_not_offer_org",
    "qt": {}
   },
   {
@@ -2389,7 +2389,7 @@
    "text": "The compositor does not offer ext-image-copy-capture-v1",
    "occurrence": 1,
    "count": 1,
-   "id": "record.media_probe.the_compositor_does_offer_ext",
+   "id": "record.media_probe.the_compositor_does_not_offer",
    "qt": {}
   },
   {
@@ -2421,7 +2421,7 @@
    "text": "The sound server did not answer, so no microphone can be opened.",
    "occurrence": 1,
    "count": 1,
-   "id": "record.microphones.the_sound_server_did_answer",
+   "id": "record.microphones.the_sound_server_did_not",
    "qt": {}
   },
   {
@@ -2471,7 +2471,7 @@
    "text": "the microphone could not be opened",
    "occurrence": 1,
    "count": 1,
-   "id": "record.microphones.the_microphone_could_be_opened",
+   "id": "record.microphones.the_microphone_could_not_be",
    "qt": {}
   },
   {
@@ -3068,7 +3068,7 @@
    "text": "Screen sharing did not start",
    "occurrence": 1,
    "count": 1,
-   "id": "record.portal_screen_cast.screen_sharing_did_start",
+   "id": "record.portal_screen_cast.screen_sharing_did_not_start",
    "qt": {}
   },
   {
@@ -3172,7 +3172,7 @@
    "text": "Not a supported video file",
    "occurrence": 1,
    "count": 1,
-   "id": "record.poster.a_supported_video_file",
+   "id": "record.poster.not_a_supported_video_file",
    "qt": {}
   },
   {
@@ -3328,7 +3328,7 @@
    "text": "Microphone recording is not available on this installation.",
    "occurrence": 1,
    "count": 1,
-   "id": "record.record_session.microphone_recording_is_available_on",
+   "id": "record.record_session.microphone_recording_is_not_available",
    "qt": {}
   },
   {
@@ -3493,7 +3493,7 @@
    "text": "The portal does not offer this kind of screen cast",
    "occurrence": 1,
    "count": 1,
-   "id": "record.record_session.the_portal_does_offer_kind",
+   "id": "record.record_session.the_portal_does_not_offer",
    "qt": {}
   },
   {
@@ -3501,7 +3501,7 @@
    "text": "The region is not on the shared monitor",
    "occurrence": 1,
    "count": 1,
-   "id": "record.record_session.the_region_is_on_the",
+   "id": "record.record_session.the_region_is_not_on",
    "qt": {}
   },
   {
@@ -3509,7 +3509,7 @@
    "text": "The review window is not open",
    "occurrence": 1,
    "count": 1,
-   "id": "record.record_session.the_review_window_is_open",
+   "id": "record.record_session.the_review_window_is_not",
    "qt": {}
   },
   {
@@ -3700,7 +3700,7 @@
    "text": "The microphone could not be opened",
    "occurrence": 1,
    "count": 1,
-   "id": "record.recording_pipeline.the_microphone_could_be_opened",
+   "id": "record.recording_pipeline.the_microphone_could_not_be",
    "qt": {}
   },
   {
@@ -4646,16 +4646,6 @@
   },
   {
    "file": "src/record/ReviewWindow.cpp",
-   "text": "Include %1",
-   "occurrence": 1,
-   "count": 1,
-   "id": "record.review_window.include_to_lower",
-   "qt": {
-    "to_lower": "%1"
-   }
-  },
-  {
-   "file": "src/record/ReviewWindow.cpp",
    "text": "Keep reviewing",
    "occurrence": 1,
    "count": 1,
@@ -4791,7 +4781,7 @@
    "text": "Not uploaded",
    "occurrence": 1,
    "count": 1,
-   "id": "record.review_window.uploaded",
+   "id": "record.review_window.not_uploaded",
    "qt": {}
   },
   {
@@ -5393,7 +5383,7 @@
    "text": "The cover's time fields are not shown",
    "occurrence": 1,
    "count": 1,
-   "id": "record.review_window.the_covers_time_fields_are",
+   "id": "record.review_window.the_covers_time_fields_are_not",
    "qt": {}
   },
   {
@@ -5537,7 +5527,7 @@
    "text": "This output format is not offered",
    "occurrence": 1,
    "count": 1,
-   "id": "record.review_window.output_format_is_offered",
+   "id": "record.review_window.output_format_is_not_offered",
    "qt": {}
   },
   {
@@ -6447,7 +6437,7 @@
    "text": "The capture could not be written to its staging file",
    "occurrence": 1,
    "count": 1,
-   "id": "record.scroll_capture.the_capture_could_be_written",
+   "id": "record.scroll_capture.the_capture_could_not_be",
    "qt": {}
   },
   {
@@ -6471,7 +6461,7 @@
    "text": "The capture's staging file could not be read",
    "occurrence": 1,
    "count": 1,
-   "id": "record.scroll_capture.the_captures_staging_file_could",
+   "id": "record.scroll_capture.the_captures_staging_file_could_not",
    "qt": {}
   },
   {
@@ -6661,7 +6651,7 @@
    "text": "Mutter's RemoteDesktop service is not on the session bus (%1)",
    "occurrence": 1,
    "count": 1,
-   "id": "record.scroll_injectors.mutters_remotedesktop_service_is_on",
+   "id": "record.scroll_injectors.mutters_remotedesktop_service_is_not",
    "qt": {
     "why": "%1"
    }
@@ -6883,7 +6873,7 @@
    "text": "The X server did not answer for XTEST",
    "occurrence": 1,
    "count": 1,
-   "id": "record.x11_scroll_injector.the_x_server_did_answer",
+   "id": "record.x11_scroll_injector.the_x_server_did_not",
    "qt": {}
   },
   {

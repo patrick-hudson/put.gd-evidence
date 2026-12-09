@@ -25,7 +25,7 @@
   "storage.b2_worker_main.cancelled_requests_already_sent_to": "Cancelled. Requests already sent to Backblaze B2 may still have taken effect.",
   "storage.b2_worker_main.couldnt_start_uploading_parts_large": "Couldn't start uploading parts for this large file. Select Retry upload to try again.",
   "storage.b2_worker_main.file_name_has_more_than": "This file name has more than 100 versions in Backblaze B2. Use a different Folder in bucket or file name.",
-  "storage.b2_worker_main.request_is_a_backblaze_b2": "Request is not for a Backblaze B2 destination",
+  "storage.b2_worker_main.request_is_not_a_backblaze": "Request is not for a Backblaze B2 destination",
   "storage.b2_worker_main.the_file_name_is_too": "The file name is too long for Backblaze B2. Use a shorter name or Folder in bucket.",
   "storage.b2_worker_main.the_large_file_upload_plan": "The large-file upload plan doesn't meet Backblaze B2's part size or count limits. No new upload started.",
   "storage.b2_worker_main.the_name_check_upload_is": "The name check for this upload is missing",
@@ -34,8 +34,8 @@
   "storage.b2_worker_main.uploads_work_but_the_expiring": "Uploads work, but the expiring link didn't open. Check that the key has shareFiles and check Link domain.",
   "storage.b2_worker_main.uploads_work_but_the_link": "Uploads work, but the public link didn't open. Make the bucket public in Backblaze B2, or check Link domain.",
   "storage.catbox.the_reply_was_too_to": "the reply was too long to be a link",
-  "storage.catbox_common.a_catbox_destination": "Not a Catbox destination.",
-  "storage.catbox_common.a_catbox_litterbox_destination": "Not a Catbox or Litterbox destination.",
+  "storage.catbox_common.not_a_catbox_destination": "Not a Catbox destination.",
+  "storage.catbox_common.not_a_catbox_litterbox_destination": "Not a Catbox or Litterbox destination.",
   "storage.catbox_common.choose_anonymous_uploads_uploads_with": "Choose anonymous uploads or uploads with your userhash.",
   "storage.catbox_common.choose_how_litterbox_keeps_files": "Choose how long Litterbox keeps files: 1, 12, 24 or 72 hours.",
   "storage.catbox_common.litterbox_uploads_are_anonymous_keep": "Litterbox uploads are anonymous and keep no credentials.",
@@ -44,10 +44,10 @@
   "storage.catbox_common.n24_hours": "24 hours",
   "storage.catbox_common.n72_hours": "72 hours",
   "storage.catbox_common.that_doesnt_look_like_a": "That doesn't look like a Catbox userhash. Copy it from your Catbox account page: letters and digits only.",
-  "storage.catbox_common.the_link_was_on_the": "the link was not on the test server",
-  "storage.catbox_common.the_link_was_on_the_2": "the link was not on the service's file host",
-  "storage.catbox_common.the_reply_was_a_single": "the reply was not a single address",
-  "storage.catbox_common.the_reply_was_an_address": "the reply was not an address",
+  "storage.catbox_common.the_link_was_not_on": "the link was not on the test server",
+  "storage.catbox_common.the_link_was_not_on_2": "the link was not on the service's file host",
+  "storage.catbox_common.the_reply_was_not_a": "the reply was not a single address",
+  "storage.catbox_common.the_reply_was_not_an": "the reply was not an address",
   "storage.catbox_common.the_reply_was_empty": "the reply was empty",
   "storage.catbox_common.unknown_credential_field_catbox": "Unknown credential field for Catbox.",
   "storage.catbox_provider.asks_catbox_to_file_with": "Asks Catbox to delete this file with your userhash. Its link stops working once Catbox removes it.",
@@ -63,7 +63,7 @@
   "storage.catbox_worker_main.catbox_didnt_confirm_the_deletion": "Catbox didn't confirm the deletion (HTTP %{status}). The file may already be deleted. Select Retry deletion to try again.",
   "storage.catbox_worker_main.deleting_catbox_file_needs_the": "Deleting this Catbox file needs the userhash it was uploaded with. Enter it in Destinations, then select Retry deletion.",
   "storage.catbox_worker_main.file_wasnt_uploaded_to_catbox": "This file wasn't uploaded to Catbox with a userhash, so it can't be deleted.",
-  "storage.catbox_worker_main.request_is_a_catbox_litterbox": "Request is not for a Catbox or Litterbox destination",
+  "storage.catbox_worker_main.request_is_not_a_catbox": "Request is not for a Catbox or Litterbox destination",
   "storage.catbox_worker_main.service_answered_with_a_server": "%{service} answered with a server error (HTTP %{status}). Try again later.",
   "storage.catbox_worker_main.the_link_repeated_the_userhash": "the link repeated the userhash",
   "storage.catbox_worker_main.the_request_carried_an_unusable": "The request carried an unusable userhash",
@@ -80,19 +80,19 @@
   "storage.common.credential_store_is_no_longer": "Credential store is no longer available.",
   "storage.common.credentials_destination_are_locked_missing_2": "Credentials for this destination are locked or missing. Unlock saved credentials, or enter them and select Save to keychain or Use for this session.",
   "storage.common.destination_changed_signing_out_reload": "This destination changed while signing out. Reload settings and try again.",
-  "storage.common.destination_does_store_named_values": "This destination does not store named values",
+  "storage.common.destination_does_not_store_named": "This destination does not store named values",
   "storage.common.destination_has_no_such_setup": "This destination has no such setup step.",
   "storage.common.destination_is_no_longer_saved": "This destination is no longer saved.",
   "storage.common.enter_a_valid_folder_name": "Enter a valid folder name (1–255 UTF-8 bytes, without slashes or control characters).",
-  "storage.common.found_2": "Not found",
+  "storage.common.not_found": "Not found",
   "storage.common.in_to_put_gd": "Signed in to put.gd",
   "storage.common.in_to_put_gd_you": "Signed in to put.gd — you can close this tab.",
   "storage.common.invalid_host": "Invalid host",
   "storage.common.invalid_request": "Invalid request",
   "storage.common.invalid_upload_filename_publication_id": "Invalid upload filename or publication ID.",
   "storage.common.invalid_worker_request": "Invalid worker request",
-  "storage.common.link_does_expire": "This link does not expire",
-  "storage.common.method_allowed_2": "Method not allowed",
+  "storage.common.link_does_not_expire": "This link does not expire",
+  "storage.common.method_not_allowed": "Method not allowed",
   "storage.common.please_restart_sign_in_in": "Please restart sign-in in put.gd.",
   "storage.common.put_gd_couldnt_read_the": "put.gd couldn't read the earlier saved session from the keychain before replacing it.",
   "storage.common.put_gd_is_closing_so": "put.gd is closing, so the request didn't start.",
@@ -104,12 +104,12 @@
   "storage.common.response_exceeded_size_limit": "Response exceeded size limit.",
   "storage.common.sign_in_cancelled": "Sign-in cancelled.",
   "storage.common.sign_in_check_failed": "Sign-in check failed",
-  "storage.common.sign_in_completed": "Sign-in not completed",
+  "storage.common.sign_in_not_completed": "Sign-in not completed",
   "storage.common.sign_in_incomplete": "Sign-in incomplete",
   "storage.common.sign_in_link_didnt_match": "This sign-in link didn't match the active request. Return to put.gd and try again.",
   "storage.common.the_link_carried_more_than": "the link carried more than a file address",
-  "storage.common.the_link_did_name_one": "the link did not name one stored file",
-  "storage.common.the_link_was_an_https": "the link was not an https address",
+  "storage.common.the_link_did_not_name": "the link did not name one stored file",
+  "storage.common.the_link_was_not_an": "the link was not an https address",
   "storage.common.the_staged_file_changed_before": "The staged file changed before upload.",
   "storage.common.the_temporary_file_changed_before": "The temporary file changed before it could be uploaded, so the upload didn't start. Capture or select the file again.",
   "storage.common.the_temporary_file_upload_is": "The temporary file for this upload is missing, so the upload didn't start. Capture or select the file again.",
@@ -125,7 +125,7 @@
   "storage.dav_provider.deletes_the_uploaded_file_only": "Deletes the uploaded file only if it is unchanged since upload. Its share link stops working, and Nextcloud moves the file to the trash bin until emptied.",
   "storage.dav_provider.deletes_the_uploaded_file_only_2": "Deletes the uploaded file only while the server reports it unchanged since the upload (If-Match on its ETag). Links to it stop working.",
   "storage.dav_provider.destination_has_no_such_setup": "This destination has no such setup step",
-  "storage.dav_provider.in_to_nextcloud_destination_unlock": "Not signed in to this Nextcloud destination. Unlock saved credentials, or select Sign in… in Destinations.",
+  "storage.dav_provider.not_in_to_nextcloud_destination": "Not signed in to this Nextcloud destination. Unlock saved credentials, or select Sign in… in Destinations.",
   "storage.dav_provider.nextcloud_share_links_download_html": "Nextcloud share links download HTML files instead of opening them, so an encrypted page can't open there.",
   "storage.dav_provider.nextcloud_share_links_download_html_2": "Nextcloud share links download HTML files instead of opening them, so an album can't open there.",
   "storage.dav_provider.put_gd_hasnt_verified_which": "put.gd hasn't verified which Nextcloud account this app password belongs to yet. Select Test upload and link to check it, or select Sign in… to replace it.",
@@ -134,7 +134,7 @@
   "storage.dav_provider.the_server_reported_no_etag": "The server reported no ETag for this upload, so put.gd can't delete it without risking another file.",
   "storage.dav_provider.the_webdav_request_failed": "The WebDAV request failed",
   "storage.dav_provider.these_credentials_were_saved_a": "These credentials were saved for a different WebDAV address. Enter them again and select Save to keychain or Use for this session.",
-  "storage.dav_worker_main.a_nextcloud_webdav_destination": "Not a Nextcloud or WebDAV destination",
+  "storage.dav_worker_main.not_a_nextcloud_webdav_destination": "Not a Nextcloud or WebDAV destination",
   "storage.dav_worker_main.an_unnamed_authority": "an unnamed authority",
   "storage.dav_worker_main.app_password_belongs_to_a": "This app password belongs to a different Nextcloud account or address. Select Sign in again… to reconnect.",
   "storage.dav_worker_main.cancelled_requests_already_sent_to": "Cancelled. Requests already sent to the server may still have taken effect.",
@@ -160,7 +160,7 @@
   "storage.dav_worker_main.nextcloud_returned_a_different_address": "Nextcloud returned a different address for sign-in. Its overwrite.cli.url or trusted proxy settings may be wrong. Enter the address Nextcloud uses, or ask the administrator.",
   "storage.dav_worker_main.nextcloud_server_a_password_on": "This Nextcloud server requires a password on every public link, which put.gd doesn't set. Ask the administrator to stop enforcing link passwords, or use another destination.",
   "storage.dav_worker_main.plain_http_addresses_on_other": "Plain http:// addresses on other computers require Allow plain HTTP for this destination.",
-  "storage.dav_worker_main.plain_http_is_allowed_destination": "plain HTTP is not allowed for this destination",
+  "storage.dav_worker_main.plain_http_is_not_allowed": "plain HTTP is not allowed for this destination",
   "storage.dav_worker_main.plain_webdav_links_come_from": "Plain WebDAV links come from the link address; there is no share step",
   "storage.dav_worker_main.server_doesnt_support_nextcloud_browser": "This server doesn't support Nextcloud browser sign-in (Login Flow v2). Create an app password in Nextcloud's security settings, then select Use an app password instead.",
   "storage.dav_worker_main.sign_in_to_nextcloud_first": "Sign in to Nextcloud first.",
@@ -186,7 +186,7 @@
   "storage.dropbox.the_dropbox_app_key_changed": "The Dropbox App key changed since you signed in. Select Sign in with Dropbox… again.",
   "storage.dropbox.the_saved_dropbox_session_belongs_3": "The saved Dropbox session belongs to a different Dropbox account. Select Sign in again… to reconnect.",
   "storage.dropbox.the_saved_dropbox_session_belongs_4": "The saved Dropbox session belongs to a different Dropbox App key than the original upload. Sign in with the original App key to continue.",
-  "storage.dropbox_common.a_dropbox_destination": "Not a Dropbox destination.",
+  "storage.dropbox_common.not_a_dropbox_destination": "Not a Dropbox destination.",
   "storage.dropbox_common.only_the_dropbox_app_key": "Only the Dropbox App key override can be stored directly.",
   "storage.dropbox_provider.a_dropbox_request_token_refresh": "A Dropbox request or token refresh is still in progress. Wait a moment and select Sign out again.",
   "storage.dropbox_provider.couldnt_detach_dropbox_destination_from": "Couldn't detach this Dropbox destination from its shared keychain reference.",
@@ -201,7 +201,7 @@
   "storage.dropbox_provider.dropbox_sign_in_returned_an": "Dropbox sign-in returned an incomplete session.",
   "storage.dropbox_provider.dropbox_upload_failed": "Dropbox upload failed.",
   "storage.dropbox_provider.dropbox_uploads_dont_overwrite_an": "Dropbox uploads don't overwrite an existing file by name. Change When a name exists in Settings → Save & share to Add a unique suffix or Skip duplicate names.",
-  "storage.dropbox_provider.in_to_dropbox_destination_unlock": "Not signed in to this Dropbox destination. Unlock saved credentials, or select Sign in with Dropbox… in Destinations.",
+  "storage.dropbox_provider.not_in_to_dropbox_destination": "Not signed in to this Dropbox destination. Unlock saved credentials, or select Sign in with Dropbox… in Destinations.",
   "storage.dropbox_provider.put_gd_couldnt_revoke_the_2": "put.gd couldn't revoke the previous Dropbox account's access. You can disconnect it in Dropbox under Settings → Connected apps.",
   "storage.dropbox_provider.the_destination_changed_you_were": "The destination changed while you were signing in. Select Sign in with Dropbox… to try again.",
   "storage.dropbox_provider.the_saved_dropbox_app_key": "The saved Dropbox App key is missing or invalid. Select Sign in with Dropbox… in Destinations.",
@@ -300,7 +300,7 @@
   "storage.dropbox_worker_main.dropbox_uploads_dont_overwrite_an": "Dropbox uploads don't overwrite an existing file by name.",
   "storage.dropbox_worker_main.dropboxs_token_service_returned_no": "Dropbox's token service returned no access token.",
   "storage.dropbox_worker_main.generated_dropbox_sign_in_url": "Generated Dropbox sign-in URL failed validation.",
-  "storage.dropbox_worker_main.in_to_dropbox": "Not signed in to Dropbox.",
+  "storage.dropbox_worker_main.not_in_to_dropbox": "Not signed in to Dropbox.",
   "storage.dropbox_worker_main.invalid_dropbox_file_name": "Invalid Dropbox file name.",
   "storage.dropbox_worker_main.invalid_dropbox_folder_path": "Invalid Dropbox folder path.",
   "storage.dropbox_worker_main.invalid_parent_folder_path": "Invalid parent folder path.",
@@ -311,7 +311,7 @@
   "storage.dropbox_worker_main.receipt_is_missing_an_immutable_2": "Receipt is missing an immutable Dropbox file ID or revision.",
   "storage.dropbox_worker_main.receipt_is_missing_immutable_dropbox": "Receipt is missing immutable Dropbox file identity or revision.",
   "storage.dropbox_worker_main.revoked_put_gds_share_link": "Revoked put.gd's share link, but another share link is still active on this file in Dropbox.",
-  "storage.dropbox_worker_main.the_dropbox_file_folder_was": "The Dropbox file or folder was not found.",
+  "storage.dropbox_worker_main.the_dropbox_file_folder_was_not": "The Dropbox file or folder was not found.",
   "storage.dropbox_worker_main.the_dropbox_share_link_wasnt": "The Dropbox share link wasn't reachable without signing in.",
   "storage.dropbox_worker_main.the_dropbox_upload_didnt_finish": "The Dropbox upload didn't finish cleanly.",
   "storage.dropbox_worker_main.the_file_in_dropbox_changed": "The file in Dropbox changed since upload.",
@@ -319,14 +319,14 @@
   "storage.dropbox_worker_main.the_recorded_dropbox_share_link": "The recorded Dropbox share link is still active but is not public. Revoke it or inspect sharing directly in Dropbox.",
   "storage.dropbox_worker_main.the_resumable_dropbox_upload_was": "The resumable Dropbox upload was interrupted. Retry to resume.",
   "storage.dropbox_worker_main.the_selected_dropbox_folder_was": "The selected Dropbox folder was deleted or moved. Choose another folder or create a new one in Destinations.",
-  "storage.dropbox_worker_main.the_selected_dropbox_path_is": "The selected Dropbox path is not a folder. Choose another folder or create a new one in Destinations.",
+  "storage.dropbox_worker_main.the_selected_dropbox_path_is_not": "The selected Dropbox path is not a folder. Choose another folder or create a new one in Destinations.",
   "storage.dropbox_worker_main.the_uploaded_file_is_no": "The uploaded file is no longer in Dropbox.",
   "storage.dropbox_worker_main.too_many_unexpected_callback_requests": "Too many unexpected callback requests during Dropbox sign-in. Try again.",
   "storage.dropbox_worker_main.unknown_dropbox_helper_method": "Unknown Dropbox helper method.",
   "storage.dropbox_worker_main.unknown_dropbox_share_action": "Unknown Dropbox share action.",
   "storage.dropbox_worker_main.upload_receipt_is_missing_the": "This upload receipt is missing the immutable Dropbox file ID and revision required for safe deletion.",
   "storage.gcs.unsupported_upload_precondition_google_cloud": "Unsupported upload precondition for Google Cloud Storage.",
-  "storage.gcs_common.a_google_cloud_storage_destination": "Not a Google Cloud Storage destination.",
+  "storage.gcs_common.not_a_google_cloud_storage": "Not a Google Cloud Storage destination.",
   "storage.gcs_common.provide_a_google_cloud_service": "Provide a Google Cloud Service Account JSON key.",
   "storage.gcs_common.the_json_key_must_have": "The JSON key must have \"type\": \"service_account\".",
   "storage.gcs_common.the_service_account_json_key": "The Service Account JSON key is too large (maximum 32 KB).",
@@ -374,15 +374,15 @@
   "storage.gcs_worker_main.google_cloud_storage_stopped_confirming": "Google Cloud Storage stopped confirming uploaded bytes.",
   "storage.gcs_worker_main.google_oauth2_returned_an_incomplete": "Google OAuth2 returned an incomplete token reply. Try again.",
   "storage.gcs_worker_main.google_rejected_the_service_account": "Google rejected the Service Account key. Check that the key is active and your system clock is accurate, then save it again in Destinations.",
-  "storage.gcs_worker_main.link_does_expire": "This link does not expire.",
+  "storage.gcs_worker_main.link_does_not_expire": "This link does not expire.",
   "storage.gcs_worker_main.missing_expected_generation_conditional_replace": "Missing expected generation for conditional replace.",
-  "storage.gcs_worker_main.request_is_a_google_cloud": "Request is not for a Google Cloud Storage destination.",
+  "storage.gcs_worker_main.request_is_not_a_google": "Request is not for a Google Cloud Storage destination.",
   "storage.gcs_worker_main.resumable_upload_ended_without_confirmation": "Resumable upload ended without confirmation from Google Cloud Storage.",
   "storage.gcs_worker_main.the_file_name_is_invalid": "The file name is invalid or too long for Google Cloud Storage. Use a shorter name or Folder in bucket.",
   "storage.gcs_worker_main.the_file_name_is_invalid_2": "The file name is invalid or too long for Google Cloud Storage.",
   "storage.gcs_worker_main.the_object_in_google_cloud": "The object in Google Cloud Storage changed or already exists.",
   "storage.gcs_worker_main.the_saved_receipt_is_missing": "The saved receipt is missing object identity fields.",
-  "storage.gcs_worker_main.the_saved_resumable_upload_does": "The saved resumable upload does not belong to this destination.",
+  "storage.gcs_worker_main.the_saved_resumable_upload_does_not": "The saved resumable upload does not belong to this destination.",
   "storage.gcs_worker_main.the_saved_resumable_upload_uri": "The saved resumable upload URI does not belong to this destination.",
   "storage.gcs_worker_main.unsupported_worker_method": "Unsupported worker method.",
   "storage.gcs_worker_main.uploads_work_but_expiring_link": "Uploads work, but expiring link access didn't work as expected. The V4 signed link must open and unsigned access must be denied.",
@@ -390,7 +390,7 @@
   "storage.gcs_worker_main.uploads_work_the_v4_link": "Uploads work and the V4 signed link opened, but unsigned access was also allowed. Make the bucket private in Google Cloud Storage, or switch to Public bucket.",
   "storage.gdrive.add_a_google_oauth_desktop": "Add a Google OAuth Desktop client JSON under Credentials first, then select Sign in with Google…",
   "storage.gdrive.upload_receipt_is_missing_the": "This upload receipt is missing the Google Drive file identity required for safe deletion.",
-  "storage.gdrive_common.a_google_drive_destination": "Not a Google Drive destination.",
+  "storage.gdrive_common.not_a_google_drive_destination": "Not a Google Drive destination.",
   "storage.gdrive_common.is_a_google_cloud_service": "This is a Google Cloud Service Account key. Google Drive uses a Desktop app OAuth client JSON.",
   "storage.gdrive_common.is_a_web_application_oauth": "This is a Web application OAuth client. Create a Desktop app OAuth client in Google Cloud Console instead.",
   "storage.gdrive_common.only_the_google_oauth_desktop": "Only the Google OAuth Desktop client JSON can be stored directly.",
@@ -414,7 +414,7 @@
   "storage.gdrive_provider.google_drive_sign_in_returned": "Google Drive sign-in returned an incomplete session.",
   "storage.gdrive_provider.google_drive_upload_failed": "Google Drive upload failed.",
   "storage.gdrive_provider.google_drive_uploads_dont_overwrite": "Google Drive uploads don't overwrite an existing file by name. Change When a name exists in Settings → Save & share to Add a unique suffix or Skip duplicate names.",
-  "storage.gdrive_provider.in_to_google_drive_destination": "Not signed in to this Google Drive destination. Unlock saved credentials, or select Sign in with Google… in Destinations.",
+  "storage.gdrive_provider.not_in_to_google_drive": "Not signed in to this Google Drive destination. Unlock saved credentials, or select Sign in with Google… in Destinations.",
   "storage.gdrive_provider.permanently_deletes_the_uploaded_file": "Permanently deletes the uploaded file from Google Drive (bypassing trash) after checking that its file ID, publication marker, content revision, and checksum still match. Google Drive has no atomic conditional delete, so a file replaced right after the check is still deleted. Its share link stops working.",
   "storage.gdrive_provider.put_gd_couldnt_revoke_the_2": "put.gd couldn't revoke the previous Google account's access. You can remove it in that Google Account under Security → Third-party apps & services.",
   "storage.gdrive_provider.the_destination_changed_you_were": "The destination changed while you were signing in. Select Sign in with Google… to try again.",
@@ -500,7 +500,7 @@
   "storage.gdrive_worker_main.google_sign_in_was_cancelled": "Google sign-in was cancelled — you can close this tab.",
   "storage.gdrive_worker_main.google_sign_in_was_cancelled_2": "Google sign-in was cancelled or denied.",
   "storage.gdrive_worker_main.googles_token_service_returned_no": "Google's token service returned no access token.",
-  "storage.gdrive_worker_main.in_to_google_drive": "Not signed in to Google Drive.",
+  "storage.gdrive_worker_main.not_in_to_google_drive": "Not signed in to Google Drive.",
   "storage.gdrive_worker_main.invalid_google_drive_file_name": "Invalid Google Drive file name.",
   "storage.gdrive_worker_main.invalid_parent_folder_id": "Invalid parent folder ID.",
   "storage.gdrive_worker_main.missing_publication_id_reconciliation": "Missing publication ID for reconciliation.",
@@ -553,7 +553,7 @@
   "storage.http_common.the_files_addresses_hold_more": "The file's addresses hold more key-like values than a destination can store.",
   "storage.http_common.the_files_header_parameter_argument": "The file's header, parameter and argument values are too large to store.",
   "storage.http_common.the_files_request_body_text": "The file's request body text is too long.",
-  "storage.http_common.uploaders_requestmethod_is_one_put": "This uploader's RequestMethod is not one put.gd supports. Use GET, POST, PUT or PATCH.",
+  "storage.http_common.uploaders_requestmethod_is_not_one": "This uploader's RequestMethod is not one put.gd supports. Use GET, POST, PUT or PATCH.",
   "storage.http_common.withheld_the_servers_text_repeats": "<withheld: the server's text repeats a stored value>",
   "storage.http_import.a_destination_with_id_already": "A destination with this ID already exists",
   "storage.http_import.another_uploader_is_still_being": "Another uploader is still being imported. Try again when it has finished.",
@@ -583,26 +583,26 @@
   "storage.http_template.a_placeholder_is_missing_its": "A placeholder is missing its closing brace.",
   "storage.http_template.a_placeholder_name_is_malformed": "A placeholder name is malformed.",
   "storage.http_template.a_stored_value_destination_refers": "A stored value this destination refers to is missing.",
-  "storage.http_template.json_path_is_supported_use": "This JSON path is not supported. Use names, [index] and ['name'] steps, such as files[0].url.",
+  "storage.http_template.json_path_is_not_supported": "This JSON path is not supported. Use names, [index] and ['name'] steps, such as files[0].url.",
   "storage.http_template.name_needs_a_parameter": "{%{name}} needs a parameter.",
   "storage.http_template.name_takes_no_parameter": "{%{name}} takes no parameter.",
   "storage.http_template.placeholders_are_nested_too_deeply": "Placeholders are nested too deeply.",
   "storage.http_template.secret_must_stand_on_its": "{secret:…} must stand on its own here and can't be nested inside another placeholder.",
-  "storage.http_template.the_placeholder_left_is_supported": "The placeholder {%{left}} is not supported.",
+  "storage.http_template.the_placeholder_left_is_not": "The placeholder {%{left}} is not supported.",
   "storage.http_template.the_placeholder_name_interactive_input": "The placeholder {%{name}} requires interactive input while uploading, which put.gd doesn't support.",
   "storage.http_template.the_placeholder_name_reads_the": "The placeholder {%{name}} reads the reply and cannot be used in the request.",
-  "storage.http_template.the_regular_expression_is_valid": "The regular expression is not valid.",
+  "storage.http_template.the_regular_expression_is_not": "The regular expression is not valid.",
   "storage.http_template.the_value_is_too": "The value is too long.",
-  "storage.http_template.xpath_is_supported_use_steps": "This XPath is not supported. Use steps such as /files/file[1]/url, //url or /file/@href.",
+  "storage.http_template.xpath_is_not_supported_use": "This XPath is not supported. Use steps such as /files/file[1]/url, //url or /file/@href.",
   "storage.http_worker_main.cant_use_request_url_2": "Can't use Request URL.",
   "storage.http_worker_main.couldnt_reach_the_server_host": "Couldn't reach the server (host not found), so nothing was deleted.",
-  "storage.http_worker_main.it_is_an_address_put": "it is not an address put.gd can open",
+  "storage.http_worker_main.it_is_not_an_address": "it is not an address put.gd can open",
   "storage.http_worker_main.it_redirects_to_an_address": "it redirects to an address put.gd does not follow",
   "storage.http_worker_main.it_redirects_to_another_host": "it redirects to another host, which put.gd does not follow for a deletion",
   "storage.http_worker_main.it_redirects_too_many_times": "it redirects too many times",
   "storage.http_worker_main.it_uses_plain_http_which": "it uses plain HTTP, which this destination does not allow",
-  "storage.http_worker_main.its_host_could_be_looked": "its host could not be looked up",
-  "storage.http_worker_main.request_is_a_custom_uploader": "Request is not for a custom uploader destination",
+  "storage.http_worker_main.its_host_could_not_be": "its host could not be looked up",
+  "storage.http_worker_main.request_is_not_a_custom": "Request is not for a custom uploader destination",
   "storage.http_worker_main.the_saved_request_body_is": "The saved request body is missing. Enter it under Body text in Destinations and select Save to keychain or Use for this session.",
   "storage.http_worker_main.the_server_accepted_the_upload": "The server accepted the upload (HTTP %{status}), but compressed its reply (%{coding}), which put.gd doesn't unpack. The file may already be on the server, and Retry upload will send it again. Turn off response compression for this endpoint, or return the link in a response header.",
   "storage.http_worker_main.the_server_answered_the_deletion_2": "The server answered the deletion request (HTTP %{status}), but the link still serves the file, so it wasn't deleted. The server may require confirmation on its own page or may be serving a cached copy. Select Retry deletion later, or delete it on the server.",
@@ -796,7 +796,7 @@
   "storage.s3_driver.the_multipart_upload_plan_doesnt": "The multipart upload plan doesn't meet S3's part size or count limits. No new upload started.",
   "storage.s3_driver.the_s3_object_changed_during": "The S3 object changed during the request, so put.gd stopped without overwriting or deleting it. Check its state in the bucket before retrying.",
   "storage.s3_driver.the_s3_request_timed_out": "The S3 request timed out. Check your network and Endpoint, or raise Connect timeout or Request timeout in Advanced connection settings.",
-  "storage.s3_driver.the_saved_multipart_upload_does": "The saved multipart upload does not belong to this destination",
+  "storage.s3_driver.the_saved_multipart_upload_does_not": "The saved multipart upload does not belong to this destination",
   "storage.s3_driver.the_saved_object_key_contains": "The saved object key contains a \".\" or \"..\" segment that S3 requests can't address reliably, so put.gd left the object alone. Check the bucket with another tool.",
   "storage.s3_driver.the_secure_connection_to_s3": "The secure connection to S3 failed. Check the endpoint, system clock and trusted certificates, including any proxy certificate.",
   "storage.s3_driver.the_storage_service_received_different": "The storage service received different bytes than put.gd sent. Select Retry upload. If it keeps happening, check proxies or network equipment that alter request bodies.",
@@ -809,7 +809,7 @@
   "storage.s3_process_driver.cancelled_before_s3_support_started": "Cancelled before S3 support started, so nothing was sent.",
   "storage.s3_process_driver.recorded_storage_receipt_is_invalid": "Recorded storage receipt is invalid",
   "storage.s3_process_driver.retained_artifact_metadata_is_invalid": "Retained artifact metadata is invalid",
-  "storage.s3_process_driver.storage_request_does_match_its": "Storage request does not match its supported schema",
+  "storage.s3_process_driver.storage_request_does_not_match": "Storage request does not match its supported schema",
   "storage.s3_process_driver.the_s3_helper_exited_unexpectedly": "The S3 helper exited unexpectedly, so the file may already be in S3. Select Retry upload to check before sending again.",
   "storage.s3_process_driver.the_s3_helper_exited_unexpectedly_2": "The S3 helper exited unexpectedly, so the file may already be deleted. Check the bucket before you retry the deletion.",
   "storage.s3_process_driver.the_s3_helper_exited_unexpectedly_3": "The S3 helper exited unexpectedly. Try again.",
@@ -822,9 +822,9 @@
   "storage.sftp.cancelled": "Cancelled",
   "storage.sftp.sftp_uploads_cant_replace_an": "SFTP uploads can't replace an existing file. Change When a name exists in Settings → Save & share to Add a unique suffix or Skip duplicate names.",
   "storage.sftp_client.the_connection_to_the_server": "The connection to the server ended before it answered.",
-  "storage.sftp_client.the_file_changed_could_be": "The file changed or could not be read while it was uploading",
+  "storage.sftp_client.the_file_changed_could_not": "The file changed or could not be read while it was uploading",
   "storage.sftp_client.the_server_answered_with_sftp": "The server answered with SFTP version %{version}, but put.gd requires SFTP version 3.",
-  "storage.sftp_client.the_server_did_start_sftp": "The server did not start SFTP",
+  "storage.sftp_client.the_server_did_not_start": "The server did not start SFTP",
   "storage.sftp_client.the_server_sent_an_unexpected": "The server sent an unexpected SFTP reply.",
   "storage.sftp_client.the_server_sent_an_unexpected_2": "The server sent an unexpected reply to limits@openssh.com.",
   "storage.sftp_client.the_server_sent_an_unexpected_3": "The server sent an unexpected reply to a path lookup.",
@@ -880,8 +880,8 @@
   "storage.sftp_provider.the_sftp_upload_failed": "The SFTP upload failed",
   "storage.sftp_provider.uploads_record_lacks_the_server": "This upload's record lacks the server identity and file details put.gd checks before deleting it.",
   "storage.sftp_ssh.cant_check_known_hosts_files": "Can't check known_hosts files because ssh-keygen isn't installed.",
-  "storage.sftp_ssh.could_create_the_askpass_folder": "could not create the askpass folder",
-  "storage.sftp_ssh.could_open_the_askpass_socket": "could not open the askpass socket",
+  "storage.sftp_ssh.could_not_create_the_askpass": "could not create the askpass folder",
+  "storage.sftp_ssh.could_not_open_the_askpass": "could not open the askpass socket",
   "storage.sftp_ssh.couldnt_create_a_temporary_file": "Couldn't create a temporary file for the host key. Check free disk space and permissions in your temp folder.",
   "storage.sftp_ssh.couldnt_parse_the_servers_host": "Couldn't parse the server's host key line.",
   "storage.sftp_ssh.it_cant_be_checked": "it can't be checked",
@@ -943,9 +943,9 @@
   "storage.sftp_worker_main.uploads_record_is_missing_the": "This upload's record is missing the details put.gd needs to verify the file on the server.",
   "storage.sftp_worker_main.your_ssh_settings_turn_known": "Your SSH settings turn known_hosts files off for this server (UserKnownHostsFile none), so put.gd can't keep a key for it.",
   "storage.transport.connection_refused": "connection refused",
-  "storage.transport.could_connect_in_time": "could not connect in time",
-  "storage.transport.could_connect_within_the_connect": "could not connect within the connect timeout",
-  "storage.transport.host_found": "host not found",
+  "storage.transport.could_not_connect_in_time": "could not connect in time",
+  "storage.transport.could_not_connect_within_the": "could not connect within the connect timeout",
+  "storage.transport.host_not_found": "host not found",
   "storage.transport.network_error_error": "network error %{error}",
   "storage.transport.no_reply_in_time": "no reply in time",
   "storage.transport.no_reply_within_the_request": "no reply within the request timeout",
@@ -966,15 +966,15 @@
   "storage.uguu_common.server_must_be_an_https": "Server must be an https:// address such as https://files.example.com, without a username, query or fragment.",
   "storage.uguu_common.server_must_be_the_base": "Server must be the base address of your Uguu install, such as https://files.example.com, without /upload or a trailing /.",
   "storage.uguu_common.the_link_pointed_somewhere_other": "the link pointed somewhere other than the server",
-  "storage.uguu_common.the_link_was_a_single": "the link was not a single plain address",
-  "storage.uguu_common.the_link_was_an_address": "the link was not an address",
+  "storage.uguu_common.the_link_was_not_a": "the link was not a single plain address",
+  "storage.uguu_common.the_link_was_not_an": "the link was not an address",
   "storage.uguu_common.the_link_was_empty_too": "the link was empty or too long",
-  "storage.uguu_common.the_link_was_on_the": "the link was not on the server's host or its file domain",
+  "storage.uguu_common.the_link_was_not_on": "the link was not on the server's host or its file domain",
   "storage.uguu_common.the_reply_carried_no_link": "the reply carried no link",
-  "storage.uguu_common.the_reply_did_list_exactly": "the reply did not list exactly one file",
-  "storage.uguu_common.the_reply_did_report_success": "the reply did not report success",
+  "storage.uguu_common.the_reply_did_not_list": "the reply did not list exactly one file",
+  "storage.uguu_common.the_reply_did_not_report": "the reply did not report success",
   "storage.uguu_common.the_reply_reported_a_different": "the reply reported a different file size",
-  "storage.uguu_common.the_reply_was_uguus_json": "the reply was not Uguu's JSON",
+  "storage.uguu_common.the_reply_was_not_uguus": "the reply was not Uguu's JSON",
   "storage.uguu_provider.enter_your_uguu_servers_address": "Enter your Uguu server's address in Destinations, such as https://files.example.com.",
   "storage.uguu_provider.the_request_to_the_uguu": "The request to the Uguu server failed",
   "storage.uguu_provider.uguu_cant_check_whether_an": "Uguu can't check whether an upload was stored",
@@ -983,7 +983,7 @@
   "storage.uguu_provider.uguu_servers_refuse_html_files": "Uguu servers refuse .html files by default and can't replace or delete a file, so an encrypted page can't be published there.",
   "storage.uguu_provider.uguu_servers_refuse_html_files_2": "Uguu servers refuse .html files by default and can't replace or delete a file, so an album can't be published there.",
   "storage.uguu_worker_main.enter_your_uguu_servers_address": "Enter your Uguu server's address first.",
-  "storage.uguu_worker_main.request_is_an_uguu_destination": "Request is not for an Uguu destination",
+  "storage.uguu_worker_main.request_is_not_an_uguu": "Request is not for an Uguu destination",
   "storage.uguu_worker_main.your_uguu_server_at_server_6": "Your Uguu server at %{server} answered the upload with a redirect (HTTP %{status}). Check the server address in Destinations; it may need https:// or a different path.",
   "storage.uguu_worker_main.your_uguu_server_at_server_8": "Your Uguu server at %{server} answered with a server error (HTTP %{status}). Try again later."
  },
@@ -1225,7 +1225,7 @@
    "text": "Request is not for a Backblaze B2 destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.b2_worker_main.request_is_a_backblaze_b2",
+   "id": "storage.b2_worker_main.request_is_not_a_backblaze",
    "qt": {}
   },
   {
@@ -1313,7 +1313,7 @@
    "text": "This link does not expire",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.link_does_expire",
+   "id": "storage.common.link_does_not_expire",
    "qt": {}
   },
   {
@@ -1427,7 +1427,7 @@
    "text": "Not a Catbox destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.a_catbox_destination",
+   "id": "storage.catbox_common.not_a_catbox_destination",
    "qt": {}
   },
   {
@@ -1435,7 +1435,7 @@
    "text": "Not a Catbox or Litterbox destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.a_catbox_litterbox_destination",
+   "id": "storage.catbox_common.not_a_catbox_litterbox_destination",
    "qt": {}
   },
   {
@@ -1475,7 +1475,7 @@
    "text": "the link did not name one stored file",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.the_link_did_name_one",
+   "id": "storage.common.the_link_did_not_name",
    "qt": {}
   },
   {
@@ -1483,7 +1483,7 @@
    "text": "the link was not an https address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.the_link_was_an_https",
+   "id": "storage.common.the_link_was_not_an",
    "qt": {}
   },
   {
@@ -1491,7 +1491,7 @@
    "text": "the link was not on the service's file host",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.the_link_was_on_the_2",
+   "id": "storage.catbox_common.the_link_was_not_on_2",
    "qt": {}
   },
   {
@@ -1499,7 +1499,7 @@
    "text": "the link was not on the test server",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.the_link_was_on_the",
+   "id": "storage.catbox_common.the_link_was_not_on",
    "qt": {}
   },
   {
@@ -1515,7 +1515,7 @@
    "text": "the reply was not a single address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.the_reply_was_a_single",
+   "id": "storage.catbox_common.the_reply_was_not_a",
    "qt": {}
   },
   {
@@ -1523,7 +1523,7 @@
    "text": "the reply was not an address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_common.the_reply_was_an_address",
+   "id": "storage.catbox_common.the_reply_was_not_an",
    "qt": {}
   },
   {
@@ -1690,7 +1690,7 @@
    "text": "Request is not for a Catbox or Litterbox destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.catbox_worker_main.request_is_a_catbox_litterbox",
+   "id": "storage.catbox_worker_main.request_is_not_a_catbox",
    "qt": {}
   },
   {
@@ -1762,7 +1762,7 @@
    "text": "could not connect within the connect timeout",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.could_connect_within_the_connect",
+   "id": "storage.transport.could_not_connect_within_the",
    "qt": {}
   },
   {
@@ -1770,7 +1770,7 @@
    "text": "host not found",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {
@@ -1932,7 +1932,7 @@
    "text": "Not signed in to this Nextcloud destination. Unlock saved credentials, or select Sign in… in Destinations.",
    "occurrence": 1,
    "count": 2,
-   "id": "storage.dav_provider.in_to_nextcloud_destination_unlock",
+   "id": "storage.dav_provider.not_in_to_nextcloud_destination",
    "qt": {}
   },
   {
@@ -1940,7 +1940,7 @@
    "text": "Not signed in to this Nextcloud destination. Unlock saved credentials, or select Sign in… in Destinations.",
    "occurrence": 2,
    "count": 2,
-   "id": "storage.dav_provider.in_to_nextcloud_destination_unlock",
+   "id": "storage.dav_provider.not_in_to_nextcloud_destination",
    "qt": {}
   },
   {
@@ -2224,7 +2224,7 @@
    "text": "Not a Nextcloud or WebDAV destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dav_worker_main.a_nextcloud_webdav_destination",
+   "id": "storage.dav_worker_main.not_a_nextcloud_webdav_destination",
    "qt": {}
   },
   {
@@ -2456,7 +2456,7 @@
    "text": "could not connect in time",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.could_connect_in_time",
+   "id": "storage.transport.could_not_connect_in_time",
    "qt": {}
   },
   {
@@ -2464,7 +2464,7 @@
    "text": "host not found",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {
@@ -2490,7 +2490,7 @@
    "text": "plain HTTP is not allowed for this destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dav_worker_main.plain_http_is_allowed_destination",
+   "id": "storage.dav_worker_main.plain_http_is_not_allowed",
    "qt": {}
   },
   {
@@ -2578,7 +2578,7 @@
    "text": "Not a Dropbox destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dropbox_common.a_dropbox_destination",
+   "id": "storage.dropbox_common.not_a_dropbox_destination",
    "qt": {}
   },
   {
@@ -2794,7 +2794,7 @@
    "text": "Not signed in to this Dropbox destination. Unlock saved credentials, or select Sign in with Dropbox… in Destinations.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dropbox_provider.in_to_dropbox_destination_unlock",
+   "id": "storage.dropbox_provider.not_in_to_dropbox_destination",
    "qt": {}
   },
   {
@@ -3930,7 +3930,7 @@
    "text": "Method not allowed",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.method_allowed_2",
+   "id": "storage.common.method_not_allowed",
    "qt": {}
   },
   {
@@ -3946,7 +3946,7 @@
    "text": "Not found",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.found_2",
+   "id": "storage.common.not_found",
    "qt": {}
   },
   {
@@ -3954,7 +3954,7 @@
    "text": "Not signed in to Dropbox.",
    "occurrence": 1,
    "count": 2,
-   "id": "storage.dropbox_worker_main.in_to_dropbox",
+   "id": "storage.dropbox_worker_main.not_in_to_dropbox",
    "qt": {}
   },
   {
@@ -3962,7 +3962,7 @@
    "text": "Not signed in to Dropbox.",
    "occurrence": 2,
    "count": 2,
-   "id": "storage.dropbox_worker_main.in_to_dropbox",
+   "id": "storage.dropbox_worker_main.not_in_to_dropbox",
    "qt": {}
   },
   {
@@ -4106,7 +4106,7 @@
    "text": "Sign-in not completed",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.sign_in_completed",
+   "id": "storage.common.sign_in_not_completed",
    "qt": {}
   },
   {
@@ -4154,7 +4154,7 @@
    "text": "The Dropbox file or folder was not found.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dropbox_worker_main.the_dropbox_file_folder_was",
+   "id": "storage.dropbox_worker_main.the_dropbox_file_folder_was_not",
    "qt": {}
   },
   {
@@ -4242,7 +4242,7 @@
    "text": "The selected Dropbox path is not a folder. Choose another folder or create a new one in Destinations.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.dropbox_worker_main.the_selected_dropbox_path_is",
+   "id": "storage.dropbox_worker_main.the_selected_dropbox_path_is_not",
    "qt": {}
   },
   {
@@ -4338,7 +4338,7 @@
    "text": "Not a Google Cloud Storage destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gcs_common.a_google_cloud_storage_destination",
+   "id": "storage.gcs_common.not_a_google_cloud_storage",
    "qt": {}
   },
   {
@@ -4794,7 +4794,7 @@
    "text": "Request is not for a Google Cloud Storage destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gcs_worker_main.request_is_a_google_cloud",
+   "id": "storage.gcs_worker_main.request_is_not_a_google",
    "qt": {}
   },
   {
@@ -4850,7 +4850,7 @@
    "text": "The saved resumable upload does not belong to this destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gcs_worker_main.the_saved_resumable_upload_does",
+   "id": "storage.gcs_worker_main.the_saved_resumable_upload_does_not",
    "qt": {}
   },
   {
@@ -4874,7 +4874,7 @@
    "text": "This link does not expire.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gcs_worker_main.link_does_expire",
+   "id": "storage.gcs_worker_main.link_does_not_expire",
    "qt": {}
   },
   {
@@ -4950,7 +4950,7 @@
    "text": "Not a Google Drive destination.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gdrive_common.a_google_drive_destination",
+   "id": "storage.gdrive_common.not_a_google_drive_destination",
    "qt": {}
   },
   {
@@ -5214,7 +5214,7 @@
    "text": "Not signed in to this Google Drive destination. Unlock saved credentials, or select Sign in with Google… in Destinations.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.gdrive_provider.in_to_google_drive_destination",
+   "id": "storage.gdrive_provider.not_in_to_google_drive",
    "qt": {}
   },
   {
@@ -6158,7 +6158,7 @@
    "text": "Method not allowed",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.method_allowed_2",
+   "id": "storage.common.method_not_allowed",
    "qt": {}
   },
   {
@@ -6182,7 +6182,7 @@
    "text": "Not found",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.found_2",
+   "id": "storage.common.not_found",
    "qt": {}
   },
   {
@@ -6190,7 +6190,7 @@
    "text": "Not signed in to Google Drive.",
    "occurrence": 1,
    "count": 2,
-   "id": "storage.gdrive_worker_main.in_to_google_drive",
+   "id": "storage.gdrive_worker_main.not_in_to_google_drive",
    "qt": {}
   },
   {
@@ -6198,7 +6198,7 @@
    "text": "Not signed in to Google Drive.",
    "occurrence": 2,
    "count": 2,
-   "id": "storage.gdrive_worker_main.in_to_google_drive",
+   "id": "storage.gdrive_worker_main.not_in_to_google_drive",
    "qt": {}
   },
   {
@@ -6342,7 +6342,7 @@
    "text": "Sign-in not completed",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.sign_in_completed",
+   "id": "storage.common.sign_in_not_completed",
    "qt": {}
   },
   {
@@ -6783,7 +6783,7 @@
    "text": "This uploader's RequestMethod is not one put.gd supports. Use GET, POST, PUT or PATCH.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_common.uploaders_requestmethod_is_one_put",
+   "id": "storage.http_common.uploaders_requestmethod_is_not_one",
    "qt": {}
   },
   {
@@ -6898,7 +6898,7 @@
    "text": "This destination does not store named values",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.destination_does_store_named_values",
+   "id": "storage.common.destination_does_not_store_named",
    "qt": {}
   },
   {
@@ -7106,7 +7106,7 @@
    "text": "The placeholder {%1} is not supported.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_template.the_placeholder_left_is_supported",
+   "id": "storage.http_template.the_placeholder_left_is_not",
    "qt": {
     "left": "%1"
    }
@@ -7136,7 +7136,7 @@
    "text": "The regular expression is not valid.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_template.the_regular_expression_is_valid",
+   "id": "storage.http_template.the_regular_expression_is_not",
    "qt": {}
   },
   {
@@ -7152,7 +7152,7 @@
    "text": "This JSON path is not supported. Use names, [index] and ['name'] steps, such as files[0].url.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_template.json_path_is_supported_use",
+   "id": "storage.http_template.json_path_is_not_supported",
    "qt": {}
   },
   {
@@ -7160,7 +7160,7 @@
    "text": "This XPath is not supported. Use steps such as /files/file[1]/url, //url or /file/@href.",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_template.xpath_is_supported_use_steps",
+   "id": "storage.http_template.xpath_is_not_supported_use",
    "qt": {}
   },
   {
@@ -7236,7 +7236,7 @@
    "text": "Request is not for a custom uploader destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_worker_main.request_is_a_custom_uploader",
+   "id": "storage.http_worker_main.request_is_not_a_custom",
    "qt": {}
   },
   {
@@ -7420,7 +7420,7 @@
    "text": "could not connect within the connect timeout",
    "occurrence": 1,
    "count": 2,
-   "id": "storage.transport.could_connect_within_the_connect",
+   "id": "storage.transport.could_not_connect_within_the",
    "qt": {}
   },
   {
@@ -7428,7 +7428,7 @@
    "text": "could not connect within the connect timeout",
    "occurrence": 2,
    "count": 2,
-   "id": "storage.transport.could_connect_within_the_connect",
+   "id": "storage.transport.could_not_connect_within_the",
    "qt": {}
   },
   {
@@ -7436,7 +7436,7 @@
    "text": "host not found",
    "occurrence": 1,
    "count": 3,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {
@@ -7444,7 +7444,7 @@
    "text": "host not found",
    "occurrence": 2,
    "count": 3,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {
@@ -7452,7 +7452,7 @@
    "text": "host not found",
    "occurrence": 3,
    "count": 3,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {
@@ -7460,7 +7460,7 @@
    "text": "it is not an address put.gd can open",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_worker_main.it_is_an_address_put",
+   "id": "storage.http_worker_main.it_is_not_an_address",
    "qt": {}
   },
   {
@@ -7508,7 +7508,7 @@
    "text": "its host could not be looked up",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.http_worker_main.its_host_could_be_looked",
+   "id": "storage.http_worker_main.its_host_could_not_be",
    "qt": {}
   },
   {
@@ -9222,7 +9222,7 @@
    "text": "The saved multipart upload does not belong to this destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.s3_driver.the_saved_multipart_upload_does",
+   "id": "storage.s3_driver.the_saved_multipart_upload_does_not",
    "qt": {}
   },
   {
@@ -9446,7 +9446,7 @@
    "text": "Storage request does not match its supported schema",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.s3_process_driver.storage_request_does_match_its",
+   "id": "storage.s3_process_driver.storage_request_does_not_match",
    "qt": {}
   },
   {
@@ -9558,7 +9558,7 @@
    "text": "This link does not expire",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.link_does_expire",
+   "id": "storage.common.link_does_not_expire",
    "qt": {}
   },
   {
@@ -9606,7 +9606,7 @@
    "text": "The file changed or could not be read while it was uploading",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.sftp_client.the_file_changed_could_be",
+   "id": "storage.sftp_client.the_file_changed_could_not",
    "qt": {}
   },
   {
@@ -9624,7 +9624,7 @@
    "text": "The server did not start SFTP",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.sftp_client.the_server_did_start_sftp",
+   "id": "storage.sftp_client.the_server_did_not_start",
    "qt": {}
   },
   {
@@ -9952,7 +9952,7 @@
    "text": "This destination does not store named values",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.destination_does_store_named_values",
+   "id": "storage.common.destination_does_not_store_named",
    "qt": {}
   },
   {
@@ -10220,7 +10220,7 @@
    "text": "could not create the askpass folder",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.sftp_ssh.could_create_the_askpass_folder",
+   "id": "storage.sftp_ssh.could_not_create_the_askpass",
    "qt": {}
   },
   {
@@ -10228,7 +10228,7 @@
    "text": "could not open the askpass socket",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.sftp_ssh.could_open_the_askpass_socket",
+   "id": "storage.sftp_ssh.could_not_open_the_askpass",
    "qt": {}
   },
   {
@@ -10782,7 +10782,7 @@
    "text": "the link did not name one stored file",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.the_link_did_name_one",
+   "id": "storage.common.the_link_did_not_name",
    "qt": {}
   },
   {
@@ -10806,7 +10806,7 @@
    "text": "the link was not a single plain address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_link_was_a_single",
+   "id": "storage.uguu_common.the_link_was_not_a",
    "qt": {}
   },
   {
@@ -10814,7 +10814,7 @@
    "text": "the link was not an address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_link_was_an_address",
+   "id": "storage.uguu_common.the_link_was_not_an",
    "qt": {}
   },
   {
@@ -10822,7 +10822,7 @@
    "text": "the link was not an https address",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.common.the_link_was_an_https",
+   "id": "storage.common.the_link_was_not_an",
    "qt": {}
   },
   {
@@ -10830,7 +10830,7 @@
    "text": "the link was not on the server's host or its file domain",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_link_was_on_the",
+   "id": "storage.uguu_common.the_link_was_not_on",
    "qt": {}
   },
   {
@@ -10846,7 +10846,7 @@
    "text": "the reply did not list exactly one file",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_reply_did_list_exactly",
+   "id": "storage.uguu_common.the_reply_did_not_list",
    "qt": {}
   },
   {
@@ -10854,7 +10854,7 @@
    "text": "the reply did not report success",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_reply_did_report_success",
+   "id": "storage.uguu_common.the_reply_did_not_report",
    "qt": {}
   },
   {
@@ -10870,7 +10870,7 @@
    "text": "the reply was not Uguu's JSON",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_common.the_reply_was_uguus_json",
+   "id": "storage.uguu_common.the_reply_was_not_uguus",
    "qt": {}
   },
   {
@@ -10982,7 +10982,7 @@
    "text": "Request is not for an Uguu destination",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.uguu_worker_main.request_is_an_uguu_destination",
+   "id": "storage.uguu_worker_main.request_is_not_an_uguu",
    "qt": {}
   },
   {
@@ -11060,7 +11060,7 @@
    "text": "could not connect within the connect timeout",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.could_connect_within_the_connect",
+   "id": "storage.transport.could_not_connect_within_the",
    "qt": {}
   },
   {
@@ -11068,7 +11068,7 @@
    "text": "host not found",
    "occurrence": 1,
    "count": 1,
-   "id": "storage.transport.host_found",
+   "id": "storage.transport.host_not_found",
    "qt": {}
   },
   {

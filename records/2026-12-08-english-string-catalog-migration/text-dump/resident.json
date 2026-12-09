@@ -7,7 +7,7 @@
   "resident.app_image_install.couldnt_replace_the_appimage_with": "Couldn't replace the AppImage with the new version.",
   "resident.app_image_install.in_app_updates_replace_appimages": "In-app updates replace AppImages on Linux only",
   "resident.app_image_install.put_gd_cant_write_to": "put.gd can't write to the AppImage's folder",
-  "resident.app_image_install.put_gd_is_running_from": "put.gd is not running from an AppImage file",
+  "resident.app_image_install.put_gd_is_not_running": "put.gd is not running from an AppImage file",
   "resident.app_image_install.the_appimage_belongs_to_another": "The AppImage belongs to another user, so put.gd won't replace it",
   "resident.app_image_install.the_appimage_put_gd_is": "The AppImage put.gd is running from is missing or invalid.",
   "resident.app_image_install.the_appimages_folder_is_on": "The AppImage's folder is on a read-only file system",
@@ -37,7 +37,7 @@
   "resident.diagnostics_bundle.resident_cannot_test_destinations": "This resident cannot test destinations",
   "resident.diagnostics_bundle.the_diagnostics_package_uploaded_but": "The diagnostics package uploaded, but this destination doesn't create links.",
   "resident.diagnostics_bundle.the_last_upload_to_destination": "The last upload to this destination failed due to a credential or configuration error, so the upload didn't start. Fix the destination in Destinations, then try again.",
-  "resident.diagnostics_bundle.the_output_folder_does_exist": "The output folder does not exist",
+  "resident.diagnostics_bundle.the_output_folder_does_not": "The output folder does not exist",
   "resident.diagnostics_bundle.the_output_path_must_be": "The output path must be a folder or end in .zip",
   "resident.encrypt_check.couldnt_find_a_free_name": "Couldn't find a free name for the test page.",
   "resident.encrypt_check.couldnt_open_the_test_pages": "Couldn't open the test page's link.",
@@ -75,7 +75,7 @@
   "resident.false_alarm_reports.couldnt_save_the_report_again": "Couldn't save the report. Try again.",
   "resident.false_alarm_reports.couldnt_save_the_report_check": "Couldn't save the report. Check free disk space and try again.",
   "resident.false_alarm_reports.couldnt_save_the_report_the": "Couldn't save the report: the diagnostics folder isn't available.",
-  "resident.false_alarm_reports.the_editors_report_is_in": "The editor's report is not in the expected form",
+  "resident.false_alarm_reports.the_editors_report_is_not": "The editor's report is not in the expected form",
   "resident.file_manager_integration.cannot_move_a_changed_file": "Cannot move a changed file manager entry aside",
   "resident.file_manager_integration.cannot_move_a_changed_file_2": "Cannot move a changed file manager script aside",
   "resident.file_manager_integration.cannot_move_a_replaced_file": "Cannot move a replaced file manager entry aside",
@@ -104,7 +104,7 @@
   "resident.file_manager_integration.script_name": "Upload with put.gd",
   "resident.file_manager_integration.the_appimage_discovery_script_is": "The AppImage discovery script is missing",
   "resident.file_manager_integration.the_file_manager_launcher_is": "The file manager launcher is missing",
-  "resident.file_manager_integration.the_file_manager_launcher_is_2": "The file manager launcher is not managed by put.gd",
+  "resident.file_manager_integration.the_file_manager_launcher_is_not": "The file manager launcher is not managed by put.gd",
   "resident.file_manager_integration.the_file_managers_encrypted_entry": "The file manager's encrypted-entry marker isn't a file put.gd can replace",
   "resident.file_manager_integration.the_file_managers_images_only": "The file manager's images-only marker isn't a file put.gd can replace",
   "resident.file_uploads.another_saved_destination": "another saved destination",
@@ -118,14 +118,14 @@
   "resident.file_uploads.contains_no_files_to_upload": "contains no files to upload",
   "resident.file_uploads.destination_changed": "Destination changed to %{to} because %{from} %{reason}.",
   "resident.file_uploads.doesnt_support_private_uploads": "%{name} doesn't support private uploads.",
-  "resident.file_uploads.enough_free_disk_space_upload": "Not enough free disk space. This upload needs %{disk_bytes}. The disk with put.gd's data folder has %{free_bytes} free, and put.gd reserves %{kept}. Free up at least %{step} and try again.",
+  "resident.file_uploads.not_enough_free_disk_space": "Not enough free disk space. This upload needs %{disk_bytes}. The disk with put.gd's data folder has %{free_bytes} free, and put.gd reserves %{kept}. Free up at least %{step} and try again.",
   "resident.file_uploads.exceeds_the_files_in_a": "exceeds the Files in a batch limit of %{max_files}",
   "resident.file_uploads.files_without_extension": "files without an extension",
   "resident.file_uploads.folder_could_zip_to_bound": "folder could zip to %{bound} (this destination's limit is %{object_limit})",
   "resident.file_uploads.folder_could_zip_to_bound_2": "folder could zip to %{bound} (exceeds the Largest file limit of %{max_file_bytes})",
   "resident.file_uploads.folder_has_more_than_max": "folder has more than %{max_files} files (the Files in a batch limit). Upload it as a .zip, or raise the limit in Settings → Advanced → Resource limits.",
-  "resident.file_uploads.is_a_regular_file_folder": "is not a regular file or folder",
-  "resident.file_uploads.is_an_absolute_path": "is not an absolute path",
+  "resident.file_uploads.is_not_a_regular_file": "is not a regular file or folder",
+  "resident.file_uploads.is_not_an_absolute_path": "is not an absolute path",
   "resident.file_uploads.is_empty": "is empty",
   "resident.file_uploads.is_size_destinations_limit_is": "is %{size} (this destination's limit is %{object_limit})",
   "resident.file_uploads.is_size_exceeds_the_largest": "is %{size} (exceeds the Largest file limit of %{max_file_bytes})",
@@ -203,8 +203,8 @@
   "resident.history_service.the_file_exists_pass_overwrite": "The file exists; pass overwrite to replace it",
   "resident.history_service.the_files_to_their_status": "The files to delete or their status changed. Review the confirmation and try again.",
   "resident.history_service.the_local_copy_moved_changed": "The local copy moved or changed, so it can't go in an album.",
-  "resident.history_service.the_qr_code_could_be": "The QR code could not be encoded",
-  "resident.history_service.the_qr_code_could_be_2": "The QR code could not be saved",
+  "resident.history_service.the_qr_code_could_not": "The QR code could not be encoded",
+  "resident.history_service.the_qr_code_could_not_2": "The QR code could not be saved",
   "resident.history_service.upload_is_running_history_is": "This upload is running, or History is already changing it. Wait a moment, then select Forget key again.",
   "resident.history_service.upload_is_still_running": "This upload is still running.",
   "resident.history_service.use_a_keychain_password_reference": "Use a keychain password reference",
@@ -220,7 +220,7 @@
   "resident.local_server.couldnt_remove_file_from_history_2": "Couldn't remove this file from History because an earlier deletion may have reached the destination. Check the file there first.",
   "resident.local_server.couldnt_remove_file_from_history_3": "Couldn't remove this file from History because a deletion or share link change started.",
   "resident.local_server.error_log_entry_doesnt_offer": "This error log entry doesn't offer that step",
-  "resident.local_server.existing_endpoint_is_an_owned": "Existing endpoint is not an owned session socket",
+  "resident.local_server.existing_endpoint_is_not_an": "Existing endpoint is not an owned session socket",
   "resident.local_server.files_destination_is_back_in": "This file's destination is back in Destinations, so put.gd can delete it there. Delete it from History instead.",
   "resident.local_server.invalid_request_fields_parameter_types": "Invalid request fields or parameter types",
   "resident.local_server.it_worked_when_tried_again": "It worked when tried again",
@@ -240,7 +240,7 @@
   "resident.local_server.resident_cannot_open_a_file": "This resident cannot open a file manager",
   "resident.local_server.resident_cannot_open_links": "This resident cannot open links",
   "resident.local_server.resident_cant_share_albums": "This resident can't share albums.",
-  "resident.local_server.resident_does_check_updates": "This resident does not check for updates",
+  "resident.local_server.resident_does_not_check_updates": "This resident does not check for updates",
   "resident.local_server.resident_has_no_application_quit": "This resident has no application quit handler",
   "resident.local_server.resident_has_no_graphical_interface": "This resident has no graphical interface",
   "resident.local_server.resident_has_no_interface_view": "This resident has no interface view state",
@@ -248,7 +248,7 @@
   "resident.local_server.resident_has_no_shortcut_backend": "This resident has no shortcut backend.",
   "resident.local_server.resident_keeps_no_error_log": "This resident keeps no error log",
   "resident.local_server.runtime_directory_has_a_different": "Runtime directory has a different owner",
-  "resident.local_server.runtime_directory_must_be_a": "Runtime directory must not be a symbolic link",
+  "resident.local_server.runtime_directory_must_not_be": "Runtime directory must not be a symbolic link",
   "resident.local_server.settings_changed_elsewhere_reload_before": "Settings changed elsewhere. Reload before saving.",
   "resident.local_server.the_error_log_queue_is": "The error log queue is full, so this entry wasn't saved.",
   "resident.local_server.unknown_deletion_method": "Unknown deletion method",
@@ -267,7 +267,7 @@
   "resident.login_startup.login_startup_an_absolute_script": "Login startup requires an absolute script path",
   "resident.login_startup.login_startup_an_accessible_appimage": "Login startup requires an accessible AppImage file",
   "resident.login_startup.login_startup_an_accessible_executable": "Login startup requires an accessible executable",
-  "resident.login_startup.login_startup_script_is_managed": "Login startup script is not managed by put.gd",
+  "resident.login_startup.login_startup_script_is_not": "Login startup script is not managed by put.gd",
   "resident.main.a_recording_is_running_install": "A recording is running. Install the update after it finishes",
   "resident.main.a_scrolling_capture_is_running": "A scrolling capture is running. Install the update after it finishes",
   "resident.main.an_upload_is_running_install": "An upload is running. Install the update after it finishes",
@@ -277,7 +277,7 @@
   "resident.main.couldnt_save_the_destination_test": "Couldn't save the destination test log.",
   "resident.main.couldnt_write_the_destination_test": "Couldn't write the destination test log to disk.",
   "resident.main.credentials_were_stored_during_the": "New credentials were stored during the check. Test again.",
-  "resident.main.desktop_does_support_restoring_hotkeys": "This desktop does not support restoring hotkeys.",
+  "resident.main.desktop_does_not_support_restoring": "This desktop does not support restoring hotkeys.",
   "resident.main.destination_doesnt_support_connection_tests": "This destination doesn't support connection tests.",
   "resident.main.destination_is_unavailable": "This destination is unavailable.",
   "resident.main.hotkey_recording_is_unavailable_in": "Hotkey recording is unavailable in this session.",
@@ -295,10 +295,10 @@
   "resident.main.the_destination_test_recorded_too": "The destination test recorded too many steps and stopped.",
   "resident.main.the_destination_test_was_cancelled": "The destination test was cancelled before every check finished.",
   "resident.main.the_destination_was_removed_its": "The destination was removed while its host key was trusted",
-  "resident.main.the_test_file_may_be": "The test file may not be reachable or may still be at the destination. Check the destination and remove the test file if it is still there.",
-  "resident.main.the_test_file_may_be_2": "The test file may not be reachable, may still be in Google Drive, or the resumable upload check didn't complete. Check Google Drive and test again.",
-  "resident.main.the_test_file_may_be_3": "The test file may not be reachable or may still be in your Dropbox App folder. Check Dropbox and test again.",
-  "resident.main.the_test_image_may_have": "The test image may not have uploaded or may still be on Imgur. Check its link and test again.",
+  "resident.main.the_test_file_may_not": "The test file may not be reachable or may still be at the destination. Check the destination and remove the test file if it is still there.",
+  "resident.main.the_test_file_may_not_2": "The test file may not be reachable, may still be in Google Drive, or the resumable upload check didn't complete. Check Google Drive and test again.",
+  "resident.main.the_test_file_may_not_3": "The test file may not be reachable or may still be in your Dropbox App folder. Check Dropbox and test again.",
+  "resident.main.the_test_image_may_not": "The test image may not have uploaded or may still be on Imgur. Check its link and test again.",
   "resident.main.ui_incompatible": "The installed UI version does not match the running app. Restart put.gd after pending uploads finish.",
   "resident.main.unknown_shortcut_control_action": "Unknown shortcut control action.",
   "resident.ocr_model_service.cancel_the_active_model_download": "Cancel the active model download before deleting the model.",
@@ -420,7 +420,7 @@
   "resident.operation_service.give_put_gds_google_cloud": "Give put.gd's Google Cloud Service Account storage.objects.delete on the bucket, or add a lifecycle rule to abort incomplete multipart uploads.",
   "resident.operation_service.give_put_gds_r2_api": "Give put.gd's R2 API token Object Read & Write on the bucket, or add a lifecycle rule to the bucket that aborts incomplete multipart uploads after a few days.",
   "resident.operation_service.history_is_changing_upload_again": "History is changing this upload. Try again in a moment.",
-  "resident.operation_service.history_record_found": "History record not found",
+  "resident.operation_service.history_record_not_found": "History record not found",
   "resident.operation_service.image_file_is_too_large": "This image file is too large to edit",
   "resident.operation_service.image_is_too_large_to": "This image is too large to copy to the clipboard.",
   "resident.operation_service.image_wasnt_copied_because_your": "Image wasn't copied because your clipboard changed or another copy started.",
@@ -447,7 +447,7 @@
   "resident.operation_service.only_file_stops_already_sent": "Only this file stops; already sent network requests cannot be rolled back",
   "resident.operation_service.opens_the_image_editor": "Opens the image editor",
   "resident.operation_service.operation_has_no_sensitive_text": "This operation has no sensitive text warning waiting, and no editor that check opened",
-  "resident.operation_service.operation_is_waiting_a_sensitive": "This operation is not waiting for a sensitive text decision",
+  "resident.operation_service.operation_is_not_waiting_a": "This operation is not waiting for a sensitive text decision",
   "resident.operation_service.other_files": "other files",
   "resident.operation_service.other_previews_are_still_loading": "Other previews are still loading. Select the item again in a moment.",
   "resident.operation_service.own_doesnt_support_uploads": "%{own} doesn't support private uploads.",
@@ -476,7 +476,7 @@
   "resident.operation_service.takes_files_only": "%{destination} takes %{types} files only, so %{what} can't upload.",
   "resident.operation_service.temporary_files_are_being_cleared": "Temporary files are being cleared. Wait a moment and try again.",
   "resident.operation_service.text_recognition_is_currently_running": "Text recognition is currently running. Wait for it to finish before deleting the model.",
-  "resident.operation_service.text_recognition_method_is_built": "This text recognition method is not built yet",
+  "resident.operation_service.text_recognition_method_is_not": "This text recognition method is not built yet",
   "resident.operation_service.text_recognition_reads_an_image": "Text recognition reads an image, or one PNG or JPEG file",
   "resident.operation_service.text_recognition_stops_nothing_is": "Text recognition stops; nothing is copied",
   "resident.operation_service.that_operation_has_finished_there": "That operation has finished, or there is none with this ID.",
@@ -493,7 +493,7 @@
   "resident.operation_service.the_encrypted_links_passphrase_isnt": "The Encrypted links passphrase isn't loaded. Unlock it in Destinations, then upload again.",
   "resident.operation_service.the_encrypted_links_passphrase_isnt_2": "The Encrypted links passphrase isn't loaded. Unlock it in Destinations, then select Retry upload.",
   "resident.operation_service.the_encrypted_links_random_data": "The encrypted link's random data file name is already taken at the destination, so the upload didn't finish.",
-  "resident.operation_service.the_image_preview_could_be": "The image preview could not be made",
+  "resident.operation_service.the_image_preview_could_not": "The image preview could not be made",
   "resident.operation_service.the_local_copy_of_image": "The local copy of this image changed since it was saved.",
   "resident.operation_service.the_local_file_changed_since": "The local file changed since it was uploaded.",
   "resident.operation_service.the_local_file_upload_is": "The local file for this upload is gone, so it can't be retried. Start a new capture or upload.",
@@ -522,7 +522,7 @@
   "resident.operation_service.upload_to_label_2": "Upload to %{label}",
   "resident.operation_service.upload_to_label_shared_link": "Upload to %{label} · Shared link",
   "resident.operation_service.upload_was_interrupted_before_it": "Upload was interrupted before it finished. Select Retry upload in History.",
-  "resident.operation_service.uploaded_the_destination_chosen_in": "Not uploaded: the destination chosen in the editor couldn't take it (%{message}). It was kept on this computer.",
+  "resident.operation_service.not_uploaded_the_destination_chosen": "Not uploaded: the destination chosen in the editor couldn't take it (%{message}). It was kept on this computer.",
   "resident.operation_service.uploads_passphrase_came_with_the": "This upload's passphrase came with the request and isn't kept, so it can't be encrypted now. Upload the file again with its passphrase.",
   "resident.operation_service.uploads_right_away_to": "Uploads right away to %{destination} · %{mode}",
   "resident.operation_service.wait_action_to_finish_before": "Wait for this action to finish before copying its result.",
@@ -534,7 +534,7 @@
   "resident.page_service.choose_a_destination_the_album": "Choose a destination for the album, or add one in Destinations.",
   "resident.page_service.couldnt_save_the_unfinished_album": "Couldn't save the unfinished album. Check free disk space and try again.",
   "resident.page_service.history_entry_isnt_an_album": "This History entry isn't an album.",
-  "resident.page_service.history_record_found": "History record not found",
+  "resident.page_service.history_record_not_found": "History record not found",
   "resident.page_service.invalid_request_fields_parameter_types": "Invalid request fields or parameter types",
   "resident.page_service.label_needs_a_passed_test": "%{label} needs a passed Test upload and link before it can show an album.",
   "resident.page_service.no_destination_has_id": "No destination has this ID",
@@ -545,11 +545,11 @@
   "resident.page_service.the_encrypted_links_passphrase_isnt": "The Encrypted links passphrase isn't loaded. Unlock it in Destinations.",
   "resident.page_service.the_unfinished_album_changed_since": "The unfinished album changed since it was read. Check it, then share again.",
   "resident.page_service.the_unfinished_album_changed_since_2": "The unfinished album changed since it was read. Read it again, then make the change.",
-  "resident.recording_backend.microphone_recording_is_available_on": "Microphone recording is not available on this installation.",
-  "resident.recording_backend.screen_recording_is_available_on": "Screen recording is not available on this installation",
+  "resident.recording_backend.microphone_recording_is_not_available": "Microphone recording is not available on this installation.",
+  "resident.recording_backend.screen_recording_is_not_available": "Screen recording is not available on this installation",
   "resident.recording_helper_backend.a_recording_is_already_running": "A recording is already running. Stop or cancel it first.",
   "resident.recording_helper_backend.screen_recording_is_unavailable": "Screen recording is unavailable",
-  "resident.recording_helper_backend.the_microphone_list_could_be": "The microphone list could not be read.",
+  "resident.recording_helper_backend.the_microphone_list_could_not": "The microphone list could not be read.",
   "resident.recording_helper_backend.the_recording_session_was_discarded": "The recording session was discarded",
   "resident.recording_service.a_recording_is_already_running": "A recording is already running. Stop or cancel it first.",
   "resident.recording_service.an_is_running_so_the": "An export is running, so the change wasn't applied",
@@ -557,36 +557,36 @@
   "resident.recording_service.another_is_running_so_one": "Another export is running, so this one didn't start. Try again when it finishes.",
   "resident.recording_service.another_recording_command_is_still": "Another recording command is still being acknowledged",
   "resident.recording_service.cannot_write_the_copy": "Cannot write the copy",
-  "resident.recording_service.click_highlights_are_available_a": "Click highlights are not available for a %{kind} recording on this desktop",
-  "resident.recording_service.click_highlights_are_available_on": "Click highlights are not available on this desktop",
-  "resident.recording_service.codec_is_supported_here": "This codec is not supported here",
+  "resident.recording_service.click_highlights_are_not_available": "Click highlights are not available for a %{kind} recording on this desktop",
+  "resident.recording_service.click_highlights_are_not_available_2": "Click highlights are not available on this desktop",
+  "resident.recording_service.codec_is_not_supported_here": "This codec is not supported here",
   "resident.recording_service.couldnt_create_the_temporary_recording": "Couldn't create the temporary recording folder.",
-  "resident.recording_service.desktop_does_list_windows_recording": "This desktop does not list windows for recording; a window target without an identity records the focused window",
+  "resident.recording_service.desktop_does_not_list_windows": "This desktop does not list windows for recording; a window target without an identity records the focused window",
   "resident.recording_service.desktop_doesnt_report_mouse_clicks": "This desktop doesn't report mouse clicks to put.gd, so click highlights aren't available.",
   "resident.recording_service.desktop_doesnt_report_pointer_position": "This desktop doesn't report pointer position for recordings, so click highlights aren't available.",
   "resident.recording_service.device_is_the_name_of": "device is the name of an input device",
   "resident.recording_service.edit_takes_the_current_revision": "edit takes the current revision and 1 to 100 commands",
   "resident.recording_service.encrypt_is": "encrypt is true or false",
-  "resident.recording_service.enough_free_disk_space_to": "Not enough free disk space to record. %{free_bytes} is free, put.gd reserves %{reserved_bytes} for the system, and a recording needs %{minimum_budget_bytes} more. Free up at least %{shortfall} and try again.",
+  "resident.recording_service.not_enough_free_disk_space": "Not enough free disk space to record. %{free_bytes} is free, put.gd reserves %{reserved_bytes} for the system, and a recording needs %{minimum_budget_bytes} more. Free up at least %{shortfall} and try again.",
   "resident.recording_service.format_audio_changed_since_the": "Format or audio changed since the upload failed, so the upload didn't start. Select Upload again.",
   "resident.recording_service.format_audio_changed_since_the_2": "Format or audio changed since the export failed. Select Save a copy… again.",
   "resident.recording_service.free_up_space_in_put": "Free up space in put.gd's data folder, then record again",
   "resident.recording_service.free_up_space_in_put_2": "Free up space in put.gd's data folder before the next recording",
   "resident.recording_service.free_up_space_in_put_3": "Free up space in put.gd's data folder before exporting or recording again",
-  "resident.recording_service.microphone_recording_is_available_on": "Microphone recording is not available on this installation.",
-  "resident.recording_service.microphone_recording_is_supported_here": "Microphone recording is not supported here",
+  "resident.recording_service.microphone_recording_is_not_available": "Microphone recording is not available on this installation.",
+  "resident.recording_service.microphone_recording_is_not_supported": "Microphone recording is not supported here",
   "resident.recording_service.no_active_recording_has_id": "No active recording has this ID",
   "resident.recording_service.no_external_window_has_focus": "No external window has focus; focus one or pass its identity from recording.windows",
   "resident.recording_service.no_external_window_has_identity": "No external window has this identity; recording.windows lists them",
   "resident.recording_service.no_microphone_is_available": "No microphone is available.",
   "resident.recording_service.no_recording_is_active": "No recording is active",
   "resident.recording_service.no_region_selection_is_open": "No region selection is open",
-  "resident.recording_service.output_format_is_supported_here": "This output format is not supported here",
+  "resident.recording_service.output_format_is_not_supported": "This output format is not supported here",
   "resident.recording_service.pipewire_stopped_the_recording_was": "PipeWire stopped while the recording was starting. Try again.",
   "resident.recording_service.preview_takes_a_clip_time": "preview takes a clip time in microseconds and an optional maxEdge of 64 to 1600",
   "resident.recording_service.profileid_names_a_saved_destination": "profileId names a saved destination",
   "resident.recording_service.put_gd_is_shutting_down": "put.gd is shutting down.",
-  "resident.recording_service.put_gds_own_windows_are": "put.gd's own windows are not recorded; focus another window or pass its identity from recording.windows",
+  "resident.recording_service.put_gds_own_windows_are_not": "put.gd's own windows are not recorded; focus another window or pass its identity from recording.windows",
   "resident.recording_service.raise_largest_file_in_settings": "Raise Largest file in Settings → Advanced → Resource limits to record longer.",
   "resident.recording_service.recording_cancelled": "Recording cancelled.",
   "resident.recording_service.recording_source_isnt_supported_on": "This recording source isn't supported on this desktop.",
@@ -594,15 +594,15 @@
   "resident.recording_service.recording_stopped_at_at_because_2": "Recording stopped at %{at} because the disk is nearly full. Free up disk space before recording again (%{budget} recording limit). The clip so far is ready for review.",
   "resident.recording_service.recording_stopped_at_at_because_4": "Recording stopped at %{at} because it reached the Largest file limit (%{max_file}, stopping at %{budget} to leave room to finish). Raise Largest file in Settings → Advanced → Resource limits to record longer. The clip so far is ready for review.",
   "resident.recording_service.region_selection_cancelled": "Region selection cancelled.",
-  "resident.recording_service.screen_recording_is_available_on": "Screen recording is not available on this installation",
+  "resident.recording_service.screen_recording_is_not_available": "Screen recording is not available on this installation",
   "resident.recording_service.select_takes_rect_x_y": "select takes rect [x, y, width, height] with a positive size",
   "resident.recording_service.stopped_disk_low": "Recording stopped at %{at} because free disk space ran low. Free up disk space before exporting or recording again (%{free} free, %{reserved} reserved, %{needed} needed to finish and copy the clip). The clip so far is kept for private review.",
-  "resident.recording_service.system_audio_capture_is_supported": "System audio capture is not supported here",
+  "resident.recording_service.system_audio_capture_is_not": "System audio capture is not supported here",
   "resident.recording_service.the_audio_sources_can_be": "The audio sources can be changed only while the recording is ready",
   "resident.recording_service.the_desktop_shell_returned_an": "The desktop shell returned an invalid selection",
   "resident.recording_service.the_edit_proposal_is_malformed": "The edit proposal is malformed",
   "resident.recording_service.the_edit_revision_moved_inspect": "The edit revision moved; inspect and retry",
-  "resident.recording_service.the_edit_was_answered": "The edit was not answered",
+  "resident.recording_service.the_edit_was_not_answered": "The edit was not answered",
   "resident.recording_service.the_edits_changed_before_change": "The edits changed before this change arrived, so it wasn't applied",
   "resident.recording_service.the_exported_clip_exceeds_the": "The exported clip exceeds the Largest file limit. Trim it, change format, or raise Largest file in Settings → Advanced → Resource limits.",
   "resident.recording_service.the_file_already_exists_pass": "The file already exists; pass overwrite to replace it",
@@ -622,11 +622,11 @@
   "resident.recording_service.upload_takes_the_edit_revision": "upload takes the edit revision it was reviewed at",
   "resident.recording_service.your_edits_changed_since_the": "Your edits changed since the upload failed, so the upload didn't start. Select Upload to upload the updated clip.",
   "resident.recording_service.your_edits_changed_so_the": "Your edits changed, so the upload didn't start. Check your edits, then select Upload again.",
-  "resident.scroll_backend.scrolling_capture_is_available_on": "Scrolling capture is not available on this installation",
+  "resident.scroll_backend.scrolling_capture_is_not_available": "Scrolling capture is not available on this installation",
   "resident.scroll_capture_service.a_scroll_command_is_pending": "A scroll command is pending",
   "resident.scroll_capture_service.a_scrolling_capture_is_already": "A scrolling capture is already running. Stop or cancel it first.",
   "resident.scroll_capture_service.command_is_unavailable_in_state": "Command is unavailable in this state",
-  "resident.scroll_capture_service.could_reach_the_top_of": "Could not reach the top of the page. The image starts partway down.",
+  "resident.scroll_capture_service.could_not_reach_the_top": "Could not reach the top of the page. The image starts partway down.",
   "resident.scroll_capture_service.desktop_doesnt_have_a_region": "This desktop doesn't have a region selector for scrolling capture.",
   "resident.scroll_capture_service.finished_by_itself_after_10": "Finished by itself after 10 minutes without scrolling.",
   "resident.scroll_capture_service.invalid_scrolling_capture_parameters": "Invalid scrolling capture parameters",
@@ -653,9 +653,9 @@
   "resident.setup_service.choose_on_with_a_passphrase": "Choose On with a passphrase for Encrypted links on this destination first.",
   "resident.setup_service.destination_has_no_secret_values": "This destination has no secret values to store",
   "resident.setup_service.destination_has_no_stored_secret": "This destination has no stored secret key",
-  "resident.setup_service.destination_is_saved_yet": "This destination is not saved yet",
+  "resident.setup_service.destination_is_not_saved_yet": "This destination is not saved yet",
   "resident.setup_service.destination_stores_an_access_key": "This destination stores an access key and secret key",
-  "resident.setup_service.destination_stores_named_values_an": "This destination stores named values, not an access key",
+  "resident.setup_service.destination_stores_named_values_not": "This destination stores named values, not an access key",
   "resident.setup_service.enter_all_required_secrets_destination": "Enter all required secrets for this destination, or select Unlock saved credentials first.",
   "resident.setup_service.fix_the_settings_error_before": "Fix the settings error before continuing.",
   "resident.setup_service.fix_the_settings_error_before_2": "Fix the settings error before viewing credentials.",
@@ -674,7 +674,7 @@
   "resident.setup_service.the_connection_test_passed_but": "The connection test passed, but the encrypted-link check was cancelled. Test again to check encrypted links.",
   "resident.setup_service.the_destination_changed_during_the": "The destination changed during the test. Test again.",
   "resident.stdio_device.cannot_open_interface_control_pipes": "Cannot open interface control pipes",
-  "resident.stdio_device.interface_control_pipes_are_implemented": "Interface control pipes are not implemented on this platform",
+  "resident.stdio_device.interface_control_pipes_are_not": "Interface control pipes are not implemented on this platform",
   "resident.storage_locations.cannot_create_the_journal_lock": "Cannot create the journal lock file",
   "resident.storage_locations.cannot_create_the_put_gd": "Cannot create the put.gd data folder",
   "resident.storage_locations.cannot_remove_the_emptied_staging": "Cannot remove the emptied staging folder",
@@ -683,9 +683,9 @@
   "resident.storage_locations.moving_put_gds_files_was": "Moving put.gd's files was interrupted. It will resume the next time put.gd starts.",
   "resident.text_service.an_older_paddleocr_model_pack": "An older PaddleOCR model pack is installed. Download the updated model in Settings → Text & redaction, or switch to Tesseract.",
   "resident.text_service.invalid_text_recognition_parameters": "Invalid text recognition parameters",
-  "resident.text_service.operation_found": "Operation not found",
-  "resident.text_service.paddleocr_model_is_downloaded_download": "PaddleOCR model is not downloaded. Download it in Settings → Text & redaction, or switch to Tesseract.",
-  "resident.text_service.paddleocrs_model_pack_does_support": "PaddleOCR's model pack does not support this language. Switch to Tesseract for other languages.",
+  "resident.text_service.operation_not_found": "Operation not found",
+  "resident.text_service.paddleocr_model_is_not_downloaded": "PaddleOCR model is not downloaded. Download it in Settings → Text & redaction, or switch to Tesseract.",
+  "resident.text_service.paddleocrs_model_pack_does_not": "PaddleOCR's model pack does not support this language. Switch to Tesseract for other languages.",
   "resident.text_service.source_holds_no_image_to": "This source holds no image to read",
   "resident.text_service.the_paddleocr_model_files_are": "The PaddleOCR model files are incomplete or damaged. Download them again in Settings → Text & redaction, or switch to Tesseract.",
   "resident.text_service.the_paddleocr_model_folder_failed": "The PaddleOCR model folder failed safety checks. Check %{default_directory}, or switch to Tesseract.",
@@ -694,14 +694,14 @@
   "resident.ui_process_controller.close_some_windows_reduce_the": "Close some windows or reduce the draft before closing this window.",
   "resident.ui_process_controller.hotkey_recording_is_unavailable_in": "Hotkey recording is unavailable in this session.",
   "resident.ui_process_controller.open_put_gds_window_before": "Open put.gd's window before driving it.",
-  "resident.ui_process_controller.the_installed_ui_version_does": "The installed UI version does not match the running app. Restart put.gd after pending uploads finish.",
+  "resident.ui_process_controller.the_installed_ui_version_does_not": "The installed UI version does not match the running app. Restart put.gd after pending uploads finish.",
   "resident.ui_process_controller.the_window_closed_before_answering": "The window closed before answering.",
-  "resident.ui_process_controller.the_window_could_be_opened": "The window could not be opened. Try opening it again from the tray.",
-  "resident.ui_process_controller.the_window_did_answer_in": "The window did not answer in time. Check it before retrying.",
+  "resident.ui_process_controller.the_window_could_not_be": "The window could not be opened. Try opening it again from the tray.",
+  "resident.ui_process_controller.the_window_did_not_answer": "The window did not answer in time. Check it before retrying.",
   "resident.update_service.an_update_is_already_being": "An update is already being installed",
   "resident.update_service.an_update_is_already_installed": "An update is already installed. Restart put.gd to finish updating",
   "resident.update_service.an_update_is_being_installed": "An update is being installed",
-  "resident.update_service.build_does_check_updates": "This build does not check for updates",
+  "resident.update_service.build_does_not_check_updates": "This build does not check for updates",
   "resident.update_service.cannot_start_the_update_check": "Cannot start the update check",
   "resident.update_service.cannot_start_the_update_install": "Cannot start the update install",
   "resident.update_service.channel_is_stable_nightly_allowolder": "channel is stable or nightly and allowOlder true or false",
@@ -712,7 +712,7 @@
   "resident.update_service.no_installed_update_is_waiting": "No installed update is waiting for a restart",
   "resident.update_service.only_an_appimage_installs_updates": "Only an AppImage installs updates itself",
   "resident.update_service.restarting_needs_confirm": "Restarting needs confirm: true",
-  "resident.update_service.the_software_updater_could_be": "The software updater could not be started",
+  "resident.update_service.the_software_updater_could_not": "The software updater could not be started",
   "resident.update_service.the_update_check_stopped_unexpectedly": "The update check stopped unexpectedly",
   "resident.update_service.the_update_installer_stopped_unexpectedly": "The update installer stopped unexpectedly",
   "resident.update_service.update_install_takes_confirm_method": "update.install takes confirm, method, channel and allowOlder",
@@ -870,7 +870,7 @@
    "text": "put.gd is not running from an AppImage file",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.app_image_install.put_gd_is_running_from",
+   "id": "resident.app_image_install.put_gd_is_not_running",
    "qt": {}
   },
   {
@@ -1024,7 +1024,7 @@
    "text": "The output folder does not exist",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.diagnostics_bundle.the_output_folder_does_exist",
+   "id": "resident.diagnostics_bundle.the_output_folder_does_not",
    "qt": {}
   },
   {
@@ -1420,7 +1420,7 @@
    "text": "The editor's report is not in the expected form",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.false_alarm_reports.the_editors_report_is_in",
+   "id": "resident.false_alarm_reports.the_editors_report_is_not",
    "qt": {}
   },
   {
@@ -1652,7 +1652,7 @@
    "text": "The file manager launcher is not managed by put.gd",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.file_manager_integration.the_file_manager_launcher_is_2",
+   "id": "resident.file_manager_integration.the_file_manager_launcher_is_not",
    "qt": {}
   },
   {
@@ -1907,7 +1907,7 @@
    "text": "Not enough free disk space. This upload needs %1. The disk with put.gd's data folder has %2 free, and put.gd reserves %3. Free up at least %4 and try again.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.file_uploads.enough_free_disk_space_upload",
+   "id": "resident.file_uploads.not_enough_free_disk_space",
    "qt": {
     "disk_bytes": "%1",
     "free_bytes": "%2",
@@ -2116,7 +2116,7 @@
    "text": "is not a regular file or folder",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.file_uploads.is_a_regular_file_folder",
+   "id": "resident.file_uploads.is_not_a_regular_file",
    "qt": {}
   },
   {
@@ -2124,7 +2124,7 @@
    "text": "is not an absolute path",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.file_uploads.is_an_absolute_path",
+   "id": "resident.file_uploads.is_not_an_absolute_path",
    "qt": {}
   },
   {
@@ -2394,7 +2394,7 @@
    "text": "The QR code could not be encoded",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.history_service.the_qr_code_could_be",
+   "id": "resident.history_service.the_qr_code_could_not",
    "qt": {}
   },
   {
@@ -2402,7 +2402,7 @@
    "text": "The QR code could not be saved",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.history_service.the_qr_code_could_be_2",
+   "id": "resident.history_service.the_qr_code_could_not_2",
    "qt": {}
   },
   {
@@ -2816,7 +2816,7 @@
    "text": "Existing endpoint is not an owned session socket",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.local_server.existing_endpoint_is_an_owned",
+   "id": "resident.local_server.existing_endpoint_is_not_an",
    "qt": {}
   },
   {
@@ -2930,7 +2930,7 @@
    "text": "Runtime directory must not be a symbolic link",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.local_server.runtime_directory_must_be_a",
+   "id": "resident.local_server.runtime_directory_must_not_be",
    "qt": {}
   },
   {
@@ -3042,7 +3042,7 @@
    "text": "This resident does not check for updates",
    "occurrence": 1,
    "count": 4,
-   "id": "resident.local_server.resident_does_check_updates",
+   "id": "resident.local_server.resident_does_not_check_updates",
    "qt": {}
   },
   {
@@ -3050,7 +3050,7 @@
    "text": "This resident does not check for updates",
    "occurrence": 2,
    "count": 4,
-   "id": "resident.local_server.resident_does_check_updates",
+   "id": "resident.local_server.resident_does_not_check_updates",
    "qt": {}
   },
   {
@@ -3058,7 +3058,7 @@
    "text": "This resident does not check for updates",
    "occurrence": 3,
    "count": 4,
-   "id": "resident.local_server.resident_does_check_updates",
+   "id": "resident.local_server.resident_does_not_check_updates",
    "qt": {}
   },
   {
@@ -3066,7 +3066,7 @@
    "text": "This resident does not check for updates",
    "occurrence": 4,
    "count": 4,
-   "id": "resident.local_server.resident_does_check_updates",
+   "id": "resident.local_server.resident_does_not_check_updates",
    "qt": {}
   },
   {
@@ -3522,7 +3522,7 @@
    "text": "Login startup script is not managed by put.gd",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.login_startup.login_startup_script_is_managed",
+   "id": "resident.login_startup.login_startup_script_is_not",
    "qt": {}
   },
   {
@@ -4641,7 +4641,7 @@
    "text": "History record not found",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.operation_service.history_record_found",
+   "id": "resident.operation_service.history_record_not_found",
    "qt": {}
   },
   {
@@ -4849,7 +4849,7 @@
    "text": "Not uploaded: the destination chosen in the editor couldn't take it (%1). It was kept on this computer.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.operation_service.uploaded_the_destination_chosen_in",
+   "id": "resident.operation_service.not_uploaded_the_destination_chosen",
    "qt": {
     "message": "%1"
    }
@@ -5288,7 +5288,7 @@
    "text": "The image preview could not be made",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.operation_service.the_image_preview_could_be",
+   "id": "resident.operation_service.the_image_preview_could_not",
    "qt": {}
   },
   {
@@ -5603,7 +5603,7 @@
    "text": "This operation is not waiting for a sensitive text decision",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.operation_service.operation_is_waiting_a_sensitive",
+   "id": "resident.operation_service.operation_is_not_waiting_a",
    "qt": {}
   },
   {
@@ -5611,7 +5611,7 @@
    "text": "This text recognition method is not built yet",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.operation_service.text_recognition_method_is_built",
+   "id": "resident.operation_service.text_recognition_method_is_not",
    "qt": {}
   },
   {
@@ -6053,7 +6053,7 @@
    "text": "History record not found",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.page_service.history_record_found",
+   "id": "resident.page_service.history_record_not_found",
    "qt": {}
   },
   {
@@ -6161,7 +6161,7 @@
    "text": "Microphone recording is not available on this installation.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_backend.microphone_recording_is_available_on",
+   "id": "resident.recording_backend.microphone_recording_is_not_available",
    "qt": {}
   },
   {
@@ -6169,7 +6169,7 @@
    "text": "Screen recording is not available on this installation",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_backend.screen_recording_is_available_on",
+   "id": "resident.recording_backend.screen_recording_is_not_available",
    "qt": {}
   },
   {
@@ -6193,7 +6193,7 @@
    "text": "The microphone list could not be read.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_helper_backend.the_microphone_list_could_be",
+   "id": "resident.recording_helper_backend.the_microphone_list_could_not",
    "qt": {}
   },
   {
@@ -6257,7 +6257,7 @@
    "text": "Click highlights are not available for a %1 recording on this desktop",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.click_highlights_are_available_a",
+   "id": "resident.recording_service.click_highlights_are_not_available",
    "qt": {
     "kind": "%1"
    }
@@ -6267,7 +6267,7 @@
    "text": "Click highlights are not available on this desktop",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.click_highlights_are_available_on",
+   "id": "resident.recording_service.click_highlights_are_not_available_2",
    "qt": {}
   },
   {
@@ -6323,7 +6323,7 @@
    "text": "Microphone recording is not available on this installation.",
    "occurrence": 1,
    "count": 2,
-   "id": "resident.recording_service.microphone_recording_is_available_on",
+   "id": "resident.recording_service.microphone_recording_is_not_available",
    "qt": {}
   },
   {
@@ -6331,7 +6331,7 @@
    "text": "Microphone recording is not available on this installation.",
    "occurrence": 2,
    "count": 2,
-   "id": "resident.recording_service.microphone_recording_is_available_on",
+   "id": "resident.recording_service.microphone_recording_is_not_available",
    "qt": {}
   },
   {
@@ -6339,7 +6339,7 @@
    "text": "Microphone recording is not supported here",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.microphone_recording_is_supported_here",
+   "id": "resident.recording_service.microphone_recording_is_not_supported",
    "qt": {}
   },
   {
@@ -6403,7 +6403,7 @@
    "text": "Not enough free disk space to record. %1 is free, put.gd reserves %2 for the system, and a recording needs %3 more. Free up at least %4 and try again.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.enough_free_disk_space_to",
+   "id": "resident.recording_service.not_enough_free_disk_space",
    "qt": {
     "free_bytes": "%1",
     "reserved_bytes": "%2",
@@ -6497,7 +6497,7 @@
    "text": "Screen recording is not available on this installation",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.screen_recording_is_available_on",
+   "id": "resident.recording_service.screen_recording_is_not_available",
    "qt": {}
   },
   {
@@ -6505,7 +6505,7 @@
    "text": "System audio capture is not supported here",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.system_audio_capture_is_supported",
+   "id": "resident.recording_service.system_audio_capture_is_not",
    "qt": {}
   },
   {
@@ -6545,7 +6545,7 @@
    "text": "The edit was not answered",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.the_edit_was_answered",
+   "id": "resident.recording_service.the_edit_was_not_answered",
    "qt": {}
   },
   {
@@ -6673,7 +6673,7 @@
    "text": "This codec is not supported here",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.codec_is_supported_here",
+   "id": "resident.recording_service.codec_is_not_supported_here",
    "qt": {}
   },
   {
@@ -6681,7 +6681,7 @@
    "text": "This desktop does not list windows for recording; a window target without an identity records the focused window",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.desktop_does_list_windows_recording",
+   "id": "resident.recording_service.desktop_does_not_list_windows",
    "qt": {}
   },
   {
@@ -6705,7 +6705,7 @@
    "text": "This output format is not supported here",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.output_format_is_supported_here",
+   "id": "resident.recording_service.output_format_is_not_supported",
    "qt": {}
   },
   {
@@ -6809,7 +6809,7 @@
    "text": "put.gd's own windows are not recorded; focus another window or pass its identity from recording.windows",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.recording_service.put_gds_own_windows_are",
+   "id": "resident.recording_service.put_gds_own_windows_are_not",
    "qt": {}
   },
   {
@@ -6833,7 +6833,7 @@
    "text": "Scrolling capture is not available on this installation",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.scroll_backend.scrolling_capture_is_available_on",
+   "id": "resident.scroll_backend.scrolling_capture_is_not_available",
    "qt": {}
   },
   {
@@ -6889,7 +6889,7 @@
    "text": "Could not reach the top of the page. The image starts partway down.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.scroll_capture_service.could_reach_the_top_of",
+   "id": "resident.scroll_capture_service.could_not_reach_the_top",
    "qt": {}
   },
   {
@@ -7299,7 +7299,7 @@
    "text": "This destination is not saved yet",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.setup_service.destination_is_saved_yet",
+   "id": "resident.setup_service.destination_is_not_saved_yet",
    "qt": {}
   },
   {
@@ -7315,7 +7315,7 @@
    "text": "This destination stores named values, not an access key",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.setup_service.destination_stores_named_values_an",
+   "id": "resident.setup_service.destination_stores_named_values_not",
    "qt": {}
   },
   {
@@ -7395,7 +7395,7 @@
    "text": "Operation not found",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.text_service.operation_found",
+   "id": "resident.text_service.operation_not_found",
    "qt": {}
   },
   {
@@ -7403,7 +7403,7 @@
    "text": "PaddleOCR model is not downloaded. Download it in Settings → Text & redaction, or switch to Tesseract.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.text_service.paddleocr_model_is_downloaded_download",
+   "id": "resident.text_service.paddleocr_model_is_not_downloaded",
    "qt": {}
   },
   {
@@ -7411,7 +7411,7 @@
    "text": "PaddleOCR's model pack does not support this language. Switch to Tesseract for other languages.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.text_service.paddleocrs_model_pack_does_support",
+   "id": "resident.text_service.paddleocrs_model_pack_does_not",
    "qt": {}
   },
   {
@@ -7485,7 +7485,7 @@
    "text": "The installed UI version does not match the running app. Restart put.gd after pending uploads finish.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.ui_process_controller.the_installed_ui_version_does",
+   "id": "resident.ui_process_controller.the_installed_ui_version_does_not",
    "qt": {}
   },
   {
@@ -7509,7 +7509,7 @@
    "text": "The window could not be opened. Try opening it again from the tray.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.ui_process_controller.the_window_could_be_opened",
+   "id": "resident.ui_process_controller.the_window_could_not_be",
    "qt": {}
   },
   {
@@ -7517,7 +7517,7 @@
    "text": "The window did not answer in time. Check it before retrying.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.ui_process_controller.the_window_did_answer_in",
+   "id": "resident.ui_process_controller.the_window_did_not_answer",
    "qt": {}
   },
   {
@@ -7613,7 +7613,7 @@
    "text": "The software updater could not be started",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.update_service.the_software_updater_could_be",
+   "id": "resident.update_service.the_software_updater_could_not",
    "qt": {}
   },
   {
@@ -7637,7 +7637,7 @@
    "text": "This build does not check for updates",
    "occurrence": 1,
    "count": 2,
-   "id": "resident.update_service.build_does_check_updates",
+   "id": "resident.update_service.build_does_not_check_updates",
    "qt": {}
   },
   {
@@ -7645,7 +7645,7 @@
    "text": "This build does not check for updates",
    "occurrence": 2,
    "count": 2,
-   "id": "resident.update_service.build_does_check_updates",
+   "id": "resident.update_service.build_does_not_check_updates",
    "qt": {}
   },
   {
@@ -7849,7 +7849,7 @@
    "text": "Interface control pipes are not implemented on this platform",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.stdio_device.interface_control_pipes_are_implemented",
+   "id": "resident.stdio_device.interface_control_pipes_are_not",
    "qt": {}
   },
   {
@@ -8025,7 +8025,7 @@
    "text": "The test file may not be reachable or may still be at the destination. Check the destination and remove the test file if it is still there.",
    "occurrence": 1,
    "count": 2,
-   "id": "resident.main.the_test_file_may_be",
+   "id": "resident.main.the_test_file_may_not",
    "qt": {}
   },
   {
@@ -8033,7 +8033,7 @@
    "text": "The test file may not be reachable or may still be at the destination. Check the destination and remove the test file if it is still there.",
    "occurrence": 2,
    "count": 2,
-   "id": "resident.main.the_test_file_may_be",
+   "id": "resident.main.the_test_file_may_not",
    "qt": {}
   },
   {
@@ -8041,7 +8041,7 @@
    "text": "The test file may not be reachable or may still be in your Dropbox App folder. Check Dropbox and test again.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.main.the_test_file_may_be_3",
+   "id": "resident.main.the_test_file_may_not_3",
    "qt": {}
   },
   {
@@ -8049,7 +8049,7 @@
    "text": "The test file may not be reachable, may still be in Google Drive, or the resumable upload check didn't complete. Check Google Drive and test again.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.main.the_test_file_may_be_2",
+   "id": "resident.main.the_test_file_may_not_2",
    "qt": {}
   },
   {
@@ -8057,7 +8057,7 @@
    "text": "The test image may not have uploaded or may still be on Imgur. Check its link and test again.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.main.the_test_image_may_have",
+   "id": "resident.main.the_test_image_may_not",
    "qt": {}
   },
   {
@@ -8065,7 +8065,7 @@
    "text": "This desktop does not support restoring hotkeys.",
    "occurrence": 1,
    "count": 1,
-   "id": "resident.main.desktop_does_support_restoring_hotkeys",
+   "id": "resident.main.desktop_does_not_support_restoring",
    "qt": {}
   },
   {
