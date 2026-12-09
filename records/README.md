@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-09-pr-2482-catalog-installs](2026-12-09-pr-2482-catalog-installs/README.md) | — | PR 2482 catalog install acceptance |
 | [2026-12-08-english-string-catalog-migration](2026-12-08-english-string-catalog-migration/README.md) | — | English string catalog migration: records and proofs |
 | [2026-12-08-proton-helper-51b50c9c](2026-12-08-proton-helper-51b50c9c/README.md) | — | Proton helper 51b50c9c P6: desktop acceptance passed |
 | [2026-12-08-imgur-flatpak-chromium-aurora](2026-12-08-imgur-flatpak-chromium-aurora/README.md) | #2419 | Imgur uploads through Chromium-family Flatpaks on Aurora (#2419) |
