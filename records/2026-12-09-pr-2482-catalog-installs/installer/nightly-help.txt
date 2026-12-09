@@ -1,0 +1,11 @@
+Install put.gd for x86_64 Linux (curl and sha256sum required).
+Usage: curl -fsSL https://app.put.gd/install | sh -s -- [OPTIONS]
+  --channel stable|nightly  Release channel (default: stable; nightly if none exists)
+  --appimage                Install ~/.local/bin/putgd.AppImage without sudo
+  --dry-run                 Show the plan; only checks channel availability online
+  --help                    Show this help
+Native packages use sudo only for apt/dnf/pacman install, with prompts on your terminal.
+On an Arch-family system other than Arch Linux itself (Omarchy, Manjaro) whose OpenSSL is older than
+the one the package was built against, or where the installed putgd-cli does not start, the AppImage is
+installed instead.
+AppImage requires glibc 2.39+ and a working AppImage/FUSE runtime.

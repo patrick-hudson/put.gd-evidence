@@ -1,0 +1,23 @@
+Updating and loading repositories:
+Repositories loaded.
+Package            Arch   Version                                 Repository         Size
+Upgrading:
+ putgd             x86_64 0:26.1209.8506~dev+g785d705be3bf-1.fc44 @commandline  349.2 MiB
+   replacing putgd x86_64 0:26.1208.8361~nightly-1.fc44           putgd-nightly 364.2 MiB
+
+Transaction Summary:
+ Upgrading:          1 package
+ Replacing:          1 package
+
+Total size of inbound packages is 118 MiB. Need to download 0 B.
+After this operation, 15 MiB will be freed (install 349 MiB, remove 364 MiB).
+Warning: A pending offline transaction initiated by the following command will be invalidated: dnf5daemon-server
+Running transaction
+[1/4] Verify package files              100% |   0.0   B/s |   1.0   B |  00m01s
+[2/4] Prepare transaction               100% |   7.0   B/s |   2.0   B |  00m00s
+[3/4] Upgrading putgd-0:26.1209.8506~de 100% | 161.9 MiB/s | 349.2 MiB |  00m02s
+[4/4] Removing putgd-0:26.1208.8361~nig 100% | 201.0   B/s | 237.0   B |  00m01s
+Warning: skipped OpenPGP checks for 1 package from repository: @commandline
+Warning: Pending offline transaction has been invalidated.
+To reschedule, run: dnf5daemon-server
+Complete!
