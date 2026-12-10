@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-10-imgur-reliability-warning](2026-12-10-imgur-reliability-warning/README.md) | #2499 | Imgur destination reliability warning (put.gd-desktop #2499) |
 | [2026-12-09-tier1-finish-share-cleanup](2026-12-09-tier1-finish-share-cleanup/README.md) | #2493 | Tier 1 Proton cleanup finishes an unknown share link, then revokes it (#2493) |
 | [2026-12-09-pr-2482-catalog-installs](2026-12-09-pr-2482-catalog-installs/README.md) | — | PR 2482 catalog install acceptance |
 | [2026-12-08-english-string-catalog-migration](2026-12-08-english-string-catalog-migration/README.md) | — | English string catalog migration: records and proofs |
