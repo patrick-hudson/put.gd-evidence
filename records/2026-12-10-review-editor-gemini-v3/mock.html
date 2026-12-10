@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>put.gd — Review recording (v2)</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url('../../fonts/IBMPlexSans-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../../fonts/IBMPlexSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../../fonts/IBMPlexSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('../../fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+:root {
+  --well: #121212;
+  --bg: #191919;
+  --surface: #202020;
+  --surfaceRaised: #2A2A2A;
+  --selected: #333230;
+  --border: rgba(255, 255, 255, 0.075);
+  --borderStrong: #737373;
+  --controlOutline: #7C7C78;
+  --controlStroke: rgba(255, 255, 255, 0.14);
+  --text: #F0F0EC;
+  --textSecondary: #C4C4BF;
+  --textMuted: #AAAAA6;
+  --textDisabled: #7B7B77;
+  --accent: #E8B66D;
+  --accentHover: #F0C887;
+  --onAccent: #24201A;
+  --primary: #DEDED8;
+  --primaryHover: #F0F0EC;
+  --onPrimary: #191919;
+  --success: #91BCA2;
+  --successSurface: #29372E;
+  --warning: #E8B66D;
+  --warningSurface: #332C22;
+  --danger: #E59B93;
+  --dangerSurface: #3D2A29;
+  --icon: #D6D6D2;
+  --iconSecondary: #777773;
+  --dimMask: rgba(0, 0, 0, 0.60);
+  --cutBg: rgba(18, 18, 18, 0.62);
+  --cutStripe: rgba(255, 255, 255, 0.08);
+  --stageRing: rgba(255, 255, 255, 0.12);
+  --trackBg: #151515;
+  --railOff: rgba(115, 115, 115, 0.42);
+}
+
+body.light {
+  --well: #EDEDEA;
+  --bg: #FFFFFF;
+  --surface: #F5F5F2;
+  --surfaceRaised: #FFFFFF;
+  --selected: #ECEBE6;
+  --border: rgba(0, 0, 0, 0.085);
+  --borderStrong: #8E8E87;
+  --controlOutline: #82827B;
+  --controlStroke: rgba(0, 0, 0, 0.18);
+  --text: #292926;
+  --textSecondary: #484844;
+  --textMuted: #62625B;
+  --textDisabled: #878780;
+  --accent: #8F5B20;
+  --accentHover: #774816;
+  --onAccent: #FFFFFF;
+  --primary: #292926;
+  --primaryHover: #3A3A37;
+  --onPrimary: #FFFFFF;
+  --success: #386A4B;
+  --successSurface: #DFEDE3;
+  --warning: #8F5B20;
+  --warningSurface: #EEE5D8;
+  --danger: #A44139;
+  --dangerSurface: #F4E0DE;
+  --icon: #383834;
+  --iconSecondary: #86867E;
+  --dimMask: rgba(237, 237, 234, 0.60);
+  --cutBg: rgba(20, 20, 20, 0.56);
+  --cutStripe: rgba(255, 255, 255, 0.10);
+  --stageRing: rgba(0, 0, 0, 0.16);
+  --trackBg: #E7E6E0;
+  --railOff: rgba(41, 41, 38, 0.24);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg);
+}
+
+/* Shared Controls (putgd::Ui idioms) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.btn.icon-only { width: 32px; padding: 0; }
+.btn.quiet { color: var(--textSecondary); }
+.btn.quiet.active { background: var(--selected); color: var(--text); border-color: var(--controlStroke); }
+.btn.armed { background: var(--warningSurface); color: var(--text); border-color: var(--warning); }
+.btn.secondary {
+  background: var(--surfaceRaised);
+  border-color: var(--controlStroke);
+  color: var(--text);
+}
+.btn.toggle-neutral {
+  background: var(--selected);
+  border-color: var(--borderStrong);
+  color: var(--text);
+}
+.btn.toggle-on {
+  background: var(--warningSurface);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.btn.toggle-warn {
+  background: var(--warningSurface);
+  border-color: var(--warning);
+  color: var(--text);
+}
+.btn.primary {
+  background: var(--primary);
+  color: var(--onPrimary);
+  font-weight: 600;
+  height: 34px;
+  padding: 0 14px;
+  border-color: transparent;
+}
+.btn.foot-h { height: 34px; }
+.btn.disabled { opacity: 0.42; }
+.btn.locked-info {
+  background: var(--surfaceRaised);
+  border-color: var(--controlOutline);
+  color: var(--textSecondary);
+}
+.btn.danger-quiet { color: var(--textSecondary); height: 34px; }
+.btn.wb-h { height: 30px; font-size: 12.5px; padding: 0 9px; }
+
+.sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+svg.ic {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg.ic.sm { width: 15px; height: 15px; }
+svg.ic.xs { width: 12px; height: 12px; }
+
+/* Band 1: Studio Tool Bar (44px, sits beneath native desktop title bar) */
+.header {
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+  position: relative;
+  z-index: 20;
+}
+.tool-cluster {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.header-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 5px 0 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surface);
+  color: var(--text);
+  max-width: 100%;
+}
+.status-pill.warning {
+  background: var(--warningSurface);
+  border-color: var(--warning);
+}
+.status-pill.warning .warn-ic { color: var(--warning); }
+.status-pill.mode {
+  background: var(--surfaceRaised);
+  border-color: var(--accent);
+}
+.status-pill .pill-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surfaceRaised);
+  border: 1px solid var(--controlStroke);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Segmented track (Ui::SegmentTrack) */
+.seg-track {
+  display: inline-flex;
+  align-items: center;
+  background: var(--trackBg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+  height: 32px;
+}
+.seg-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--textMuted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.seg-btn.active {
+  background: var(--surfaceRaised);
+  color: var(--text);
+  border: 1px solid var(--controlStroke);
+}
+.seg-track.wb-seg { height: 30px; }
+.seg-track.wb-seg .seg-btn { height: 24px; padding: 0 8px; font-size: 12px; }
+
+.edits-btn {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surfaceRaised);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.edits-btn.open {
+  background: var(--selected);
+  border-color: var(--accent);
+}
+/* Neutral count badge (no loud amber dot!) */
+.count-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--selected);
+  border: 1px solid var(--controlStroke);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Band 2: Full-Width Cinema Stage */
+.stage {
+  flex: 1;
+  min-height: 0;
+  background: var(--well);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 14px 24px;
+  overflow: hidden;
+}
+.video-frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  background: #0D1117;
+  border-radius: 3px;
+  outline: 1px solid var(--stageRing);
+  overflow: hidden;
+  color: #E6EDF3;
+}
+.video-inner {
+  width: 1024px;
+  height: 576px;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+  position: relative;
+}
+
+/* Realistic Linux desktop inside video */
+.desk-bar {
+  height: 24px;
+  background: #161B22;
+  border-bottom: 1px solid #262C36;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 10.5px;
+  color: #9DA7B3;
+  flex-shrink: 0;
+}
+.desk-ws { display: flex; gap: 6px; align-items: center; }
+.desk-ws span { padding: 1px 6px; border-radius: 3px; background: #21262D; color: #8B949E; }
+.desk-ws span.on { background: #2F3844; color: #F0F6FC; font-weight: 500; }
+.desk-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  min-height: 0;
+}
+.desk-win {
+  background: #131820;
+  border: 1px solid #262E3B;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.desk-win-hdr {
+  height: 24px;
+  background: #19202A;
+  border-bottom: 1px solid #242C38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  font-size: 10.5px;
+  color: #9DA7B3;
+}
+.desk-tabs { display: flex; gap: 8px; }
+.desk-tabs span.on { color: #E6EDF3; font-weight: 500; }
+.desk-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.code-area {
+  flex: 1;
+  padding: 10px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #C9D1D9;
+  overflow: hidden;
+}
+.ln { color: #545D68; display: inline-block; width: 24px; text-align: right; margin-right: 10px; }
+.kw { color: #FF7B72; }
+.ty { color: #79C0FF; }
+.fn { color: #D2A8FF; }
+.st { color: #A5D6FF; }
+.cm { color: #7D8590; }
+.nu { color: #E8B66D; }
+.code-hi { background: rgba(121, 192, 255, 0.08); margin: 0 -12px; padding: 0 12px; border-left: 2px solid #E8B66D; }
+.code-split {
+  border-top: 1px solid #262E3B;
+  background: #10151C;
+  padding: 8px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #B1BAC4;
+}
+.code-split-hdr {
+  font-size: 10px;
+  color: #8B949E;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+.term-area {
+  flex: 1;
+  padding: 9px 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #C9D1D9;
+}
+.ok { color: #7EE787; }
+.dim { color: #7D8590; }
+.warn-txt { color: #E8B66D; }
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 10px 6px;
+}
+.m-card {
+  background: #171D26;
+  border: 1px solid #242C38;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.m-lbl { font-size: 9px; color: #7D8590; letter-spacing: 0.03em; }
+.m-val { font-size: 13px; font-weight: 600; color: #E6EDF3; margin-top: 2px; }
+.m-val.g { color: #7EE787; }
+.m-val.a { color: #E8B66D; }
+.wave-box {
+  flex: 1;
+  padding: 4px 10px 8px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Committed opaque cover (unselected, always painted even during placement!) */
+.cover-committed {
+  position: absolute;
+  background: #000000;
+}
+
+/* Selected cover: dual-contrast #E8B66D + #121212 offset 1.5px outward! */
+.cover-box {
+  position: absolute;
+}
+.cover-box.redact-fill { background: #000000; }
+.cover-box.blur-fill {
+  background: rgba(20, 26, 35, 0.42);
+  backdrop-filter: blur(11px);
+}
+.cover-ring {
+  position: absolute;
+  inset: -3.5px;
+  border: 2px solid #E8B66D;
+  box-shadow: 0 0 0 1px #121212;
+  pointer-events: none;
+}
+.cover-box.placing {
+  background: rgba(0, 0, 0, 0.78);
+}
+.cover-box.placing .cover-ring {
+  border-style: dashed;
+}
+.hdl {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #E8B66D;
+  border: 1.25px solid #121212;
+  border-radius: 1.5px;
+}
+.hdl.tl { top: -5px; left: -5px; }
+.hdl.tc { top: -5px; left: calc(50% - 4px); }
+.hdl.tr { top: -5px; right: -5px; }
+.hdl.ml { top: calc(50% - 4px); left: -5px; }
+.hdl.mr { top: calc(50% - 4px); right: -5px; }
+.hdl.bl { bottom: -5px; left: -5px; }
+.hdl.bc { bottom: -5px; left: calc(50% - 4px); }
+.hdl.br { bottom: -5px; right: -5px; }
+
+/* Band 3: Mid-Deck Workbench & Transport Bar (unified surface fill across 1 or 2 rows!) */
+.workbench {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.wb-row {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 8px;
+  background: var(--surface);
+}
+.wb-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.compact .wb-row { height: 38px; padding: 0 12px; }
+.wb-row.inspector-row {
+  height: 38px;
+  border-top: 1px solid var(--border);
+  justify-content: center;
+  background: var(--surface);
+}
+
+.wb-left, .wb-center, .wb-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wb-center {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+.play-btn {
+  width: 32px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--surfaceRaised);
+  border: 1px solid var(--controlStroke);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.speed-btn {
+  min-width: 46px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--textSecondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.clock-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: 4px;
+}
+.clock-main { font-size: 13px; color: var(--text); font-weight: 500; }
+.clock-dim { font-size: 12px; color: var(--textMuted); }
+.silent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--textMuted);
+  margin-left: 4px;
+}
+
+.idle-whisper {
+  font-size: 12px;
+  color: var(--textMuted);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.kcap {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surfaceRaised);
+  border: 1px solid var(--controlStroke);
+  color: var(--textSecondary);
+}
+
+/* Contextual Inspector Controls */
+.ctx-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ctx-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.ctx-meta { font-size: 12px; color: var(--textMuted); white-space: nowrap; }
+.ctx-lbl { font-size: 12px; color: var(--textMuted); white-space: nowrap; }
+
+/* Consistent BoundaryControl: [Jump (30x30, full text contrast) | Time | Set] */
+.edge-join {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surfaceRaised);
+  overflow: hidden;
+}
+.edge-join .ej-btn {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+}
+.edge-join .ej-btn.jump { width: 30px; border-right: 1px solid var(--border); }
+.edge-join .ej-btn.set { border-left: 1px solid var(--border); padding: 0 9px; }
+.edge-join .ej-val {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.stepper-join {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surfaceRaised);
+  overflow: hidden;
+}
+.stepper-join .st-btn {
+  width: 26px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: 14px;
+}
+.stepper-join .st-val {
+  padding: 0 7px;
+  font-size: 12px;
+  color: var(--text);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Band 3 Mode Chips (exclusive home for 6px dot indicator) */
+.opt-chip {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--textMuted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.opt-chip.on { color: var(--text); background: var(--selected); }
+.opt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--textDisabled);
+}
+.opt-chip.on .opt-dot { background: var(--accent); }
+
+/* 1-Click Timeline Zoom Stepper (no magnifying glass, unambiguous "Fit all") */
+.zoom-join {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surfaceRaised);
+  overflow: hidden;
+}
+.zoom-join span {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text);
+}
+.zoom-join .z-step { width: 28px; font-size: 14px; }
+.zoom-join .z-mid {
+  padding: 0 9px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-weight: 500;
+}
+
+/* Band 4: Locked-Height Adaptive Timeline Deck (156px default / 142px compact) */
+.timeline-deck {
+  height: 156px;
+  flex-shrink: 0;
+  background: var(--bg);
+  padding: 6px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.compact .timeline-deck { height: 142px; padding: 5px 14px 8px; }
+
+.ruler {
+  height: 24px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.ruler-labels {
+  height: 14px;
+  position: relative;
+  font-size: 10.5px;
+  color: var(--textMuted);
+}
+.ruler-lbl { position: absolute; top: 0; transform: translateX(-50%); }
+.ruler-lbl.first { transform: translateX(0); }
+.ruler-caption { position: absolute; right: 0; top: 0; font-size: 10.5px; color: var(--textMuted); }
+.ruler-ticks { height: 10px; position: relative; }
+.tick { position: absolute; bottom: 0; width: 1px; background: var(--borderStrong); opacity: 0.45; }
+.tick.major { height: 7px; opacity: 0.72; }
+.tick.minor { height: 4px; opacity: 0.35; }
+
+/* Output Continuity Rail (3px: quiet neutral when unedited, accent on kept spans when edited) */
+.continuity-rail {
+  height: 3px;
+  flex-shrink: 0;
+  background: var(--railOff);
+  border-radius: 2px;
+  margin-bottom: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.kept-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent);
+  border-radius: 1.5px;
+}
+.kept-seg.unedited {
+  background: var(--borderStrong);
+  opacity: 0.55;
+}
+
+/* Filmstrip Track */
+.strip-wrap {
+  flex: 1;
+  min-height: 56px;
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--controlStroke);
+  background: var(--well);
+}
+.strip-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols, 10), 1fr);
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.52);
+}
+.tile {
+  background: #10151C;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tile-topbar {
+  height: 6px;
+  background: #1B222D;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+.tile-body {
+  flex: 1;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4px;
+  min-height: 0;
+}
+.tile-code {
+  background: #171D27;
+  border-radius: 2px;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.tile-line { height: 2px; border-radius: 1px; background: #3B4758; }
+.tile-line.a { background: #6FA3DC; width: 72%; }
+.tile-line.b { background: #C296E6; width: 55%; }
+.tile-line.c { background: #77CE82; width: 85%; }
+.tile-line.d { background: #D9A965; width: 45%; }
+.tile-right { display: flex; flex-direction: column; gap: 3px; }
+.tile-pane {
+  flex: 1;
+  background: #171D27;
+  border-radius: 2px;
+  padding: 2.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trim-dim { position: absolute; top: 0; bottom: 0; background: var(--dimMask); z-index: 4; }
+.trim-bracket {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 11px;
+  background: var(--accent);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trim-bracket.start { border-radius: 4px 0 0 4px; }
+.trim-bracket.end { border-radius: 0 4px 4px 0; }
+.trim-grip { width: 2px; height: 18px; border-radius: 1px; background: var(--onAccent); opacity: 0.78; }
+
+.cover-tint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(232, 182, 109, 0.17);
+  border-bottom: 2.5px solid var(--accent);
+  z-index: 5;
+}
+body.light .cover-tint { background: rgba(143, 91, 32, 0.16); }
+
+.time-sel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(232, 182, 109, 0.16);
+  border: 1.5px dashed var(--accent);
+  z-index: 6;
+}
+
+/* Hatched Cut: translucent dark scrim in BOTH themes, 18px chip pinned flush to top seam! */
+.cut-span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cutBg),
+    var(--cutBg) 6px,
+    var(--cutStripe) 6px,
+    var(--cutStripe) 12px
+  );
+  border-left: 1.5px solid var(--borderStrong);
+  border-right: 1.5px solid var(--borderStrong);
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+.cut-span.selected {
+  border-left: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent);
+}
+.cut-chip {
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--bg);
+  border: 1px solid var(--controlOutline);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.cut-span.selected .cut-chip {
+  border-color: var(--accent);
+  background: var(--warningSurface);
+}
+
+.playhead-cap {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--text);
+  transform: translateX(-50%);
+  z-index: 12;
+}
+.playhead-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--bg);
+  transform: translateX(-50%);
+  z-index: 11;
+}
+
+/* Adaptive Cover Lane (3.8:1 controlOutline border on unselected bars!) */
+.cover-lane {
+  height: 26px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  position: relative;
+}
+.cover-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--surfaceRaised);
+  border: 1px solid var(--controlOutline);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 5px;
+  overflow: hidden;
+}
+body.light .cover-bar:not(.selected) {
+  background: var(--selected);
+}
+.cover-bar.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--onAccent);
+  font-weight: 600;
+}
+.cover-bar .cb-grip {
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--onAccent);
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+.cover-bar .cb-lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Band 5: Coupled Delivery Footer (52px, uniform 34px control heights) */
+.footer {
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 8px;
+  position: relative;
+  z-index: 20;
+}
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.compact .btn.foot-h { padding: 0 8px; font-size: 12.5px; }
+.compact .delivery-capsule { padding: 0 8px; gap: 6px; font-size: 12.5px; }
+.compact .draft-meta { font-size: 12px; }
+.draft-meta {
+  font-size: 12.5px;
+  color: var(--textMuted);
+  white-space: nowrap;
+}
+
+/* Unified Delivery Capsule (one trigger for one popover!) */
+.delivery-capsule {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--controlStroke);
+  background: var(--surfaceRaised);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.delivery-capsule.open {
+  background: var(--selected);
+  border-color: var(--accent);
+}
+.delivery-capsule.over-limit {
+  border-color: var(--warning);
+  background: var(--warningSurface);
+}
+.dc-div {
+  width: 1px;
+  height: 14px;
+  background: var(--controlOutline);
+  opacity: 0.45;
+}
+.dc-fmt { color: var(--textSecondary); display: inline-flex; align-items: center; gap: 5px; }
+
+/* Inline ActivityStrip during Export */
+.export-strip {
+  width: 280px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--surfaceRaised);
+  border: 1px solid var(--controlStroke);
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.es-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.es-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.es-fill {
+  position: absolute;
+  left: 24%;
+  width: 34%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Flat Edits Ledger Popover (crisp 1px borderStrong, NO blur shadow!) */
+.edits-popover {
+  position: absolute;
+  top: 50px;
+  right: 14px;
+  width: 304px;
+  background: var(--surface);
+  border: 1px solid var(--borderStrong);
+  border-radius: 8px;
+  z-index: 40;
+  overflow: hidden;
+}
+.pop-hdr {
+  padding: 9px 12px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pop-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.pop-sub { font-size: 11.5px; color: var(--textMuted); }
+.edits-list { padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.edit-row {
+  height: 36px;
+  padding: 0 6px 0 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.edit-row.selected { background: var(--selected); }
+.edit-row.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.edit-row .er-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
+.edit-row .er-span { font-size: 12px; color: var(--textMuted); }
+.edit-row .er-act {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+/* Compact Output & Destination Popover (384px wide, anchored directly above Delivery Capsule so Trim Out stays uncovered!) */
+.delivery-popover {
+  position: absolute;
+  bottom: 60px;
+  right: 266px;
+  width: 384px;
+  background: var(--surface);
+  border: 1px solid var(--borderStrong);
+  border-radius: 8px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dp-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dp-sec-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--textSecondary);
+  margin-bottom: 5px;
+}
+.fmt-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--trackBg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+.fmt-seg span {
+  height: 26px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--textMuted);
+}
+.fmt-seg span.on {
+  background: var(--surfaceRaised);
+  color: var(--text);
+  border: 1px solid var(--controlStroke);
+}
+/* Side-by-side 2-col codec cards (48px tall!) */
+.codec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.codec-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.codec-card.selected {
+  background: var(--selected);
+  border-color: var(--controlOutline);
+}
+.radio-list { display: flex; flex-direction: column; gap: 3px; }
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.radio-row.selected { background: var(--selected); border-color: var(--controlStroke); }
+.radio-row.warn-sel { background: var(--warningSurface); border-color: var(--warning); }
+.r-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--controlOutline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.selected .r-dot, .warn-sel .r-dot { border-color: var(--accent); }
+.r-dot i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: none; }
+.selected .r-dot i, .warn-sel .r-dot i { display: block; }
+.r-main { flex: 1; min-width: 0; }
+.r-title { font-size: 12.5px; font-weight: 500; color: var(--text); }
+.r-sub { font-size: 11px; color: var(--textMuted); margin-top: 1px; }
+.r-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.r-tag.fit { background: var(--successSurface); color: var(--success); }
+.r-tag.over { background: var(--warningSurface); color: var(--warning); }
+
+.dp-pinned {
+  border-top: 1px solid var(--border);
+  background: var(--warningSurface);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dp-adv-txt { font-size: 12px; line-height: 1.4; color: var(--text); flex: 1; }
+.dp-rule { height: 1px; background: var(--border); }
+
+.dimmed-during-export { opacity: 0.48; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const params = new URLSearchParams(location.search);
+// open | edit | placing | blur | export | limit-compact | exporting | compact
+const state = params.get('state') || 'open';
+const theme = params.get('theme') || 'dark';
+const isCompact = state === 'compact' || state === 'limit-compact' || params.get('compact') === '1';
+
+if (theme === 'light') document.body.classList.add('light');
+
+const IC = {
+  select: `<svg class="ic" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.8L10 20.5z"/></svg>`,
+  cut: `<svg class="ic" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg>`,
+  redact: `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.22"/><path d="M6 10h12M6 14h8"/></svg>`,
+  blur: `<svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5c4.2 5 6.5 8.2 6.5 11.2a6.5 6.5 0 1 1-13 0c0-3 2.3-6.2 6.5-11.2z" fill="currentColor" fill-opacity="0.16"/></svg>`,
+  undo: `<svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`,
+  redo: `<svg class="ic" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>`,
+  edits: `<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>`,
+  chev: `<svg class="ic xs" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`,
+  play: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M7 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg>`,
+  /* Distinct IconArt film-frame + arrow glyphs for frame-back / frame-forward! */
+  fback: `<svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M11 9l-3 3 3 3M20 7v10"/></svg>`,
+  ffwd: `<svg class="ic sm" viewBox="0 0 24 24"><rect x="7" y="5" width="14" height="14" rx="2"/><path d="M13 9l3 3-3 3M4 7v10"/></svg>`,
+  mute: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M21 9l-6 6M15 9l6 6"/></svg>`,
+  audio: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
+  trash: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M7 7l1 13h8l1-13"/></svg>`,
+  save: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>`,
+  lock: `<svg class="ic sm" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>`,
+  info: `<svg class="ic xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>`,
+  upload: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>`,
+  video: `<svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>`,
+  warn: `<svg class="ic sm warn-ic" viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4M12 17h.01"/></svg>`,
+  trim: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M7 5H4v14h3M17 5h3v14h-3M9 12h6"/></svg>`,
+  /* Distinct Home/End edge-jump glyphs for Starts / Ends */
+  jumpL: `<svg class="ic xs" viewBox="0 0 24 24"><path d="M5 5v14M18 12H9M13 8l-4 4 4 4"/></svg>`,
+  jumpR: `<svg class="ic xs" viewBox="0 0 24 24"><path d="M19 5v14M6 12h9M11 8l4 4-4 4"/></svg>`,
+  restore: `<svg class="ic sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+};
+
+const isEdited = ['edit', 'blur', 'placing', 'compact', 'exporting'].includes(state);
+const hasCovers = ['edit', 'blur', 'placing', 'compact', 'exporting'].includes(state);
+const isBlur = state === 'blur';
+const isPlacing = state === 'placing';
+const isExport = state === 'export';
+const isLimitCompact = state === 'limit-compact';
+const isExporting = state === 'exporting';
+const isCut = state === 'compact';
+
+// Band 1 Center Status Pill (fits inline at BOTH 1440x900 and 1100x700 because native title bar freed 240px!)
+let headerCenter = '';
+if (isBlur) {
+  headerCenter = `
+    <div class="status-pill warning">
+      ${IC.warn}
+      <span>Blur may be reversible. Use Redact for private information.</span>
+      <span class="pill-btn">Use Redact</span>
+    </div>`;
+} else if (isPlacing) {
+  headerCenter = `
+    <div class="status-pill mode">
+      ${IC.redact}
+      <span>Draw the redaction · <span class="mono">0:08.2 – 0:12.6</span></span>
+      <span class="pill-btn" title="Cancel placement (Esc)">Cancel</span>
+    </div>`;
+} else if (isLimitCompact) {
+  headerCenter = `
+    <div class="status-pill warning">
+      ${IC.warn}
+      <span>May be about 416 MB (Catbox limit: 200 MB).</span>
+      <span class="pill-btn">Upload to Litterbox</span>
+    </div>`;
+}
+
+// Stage Covers (committed Redaction 1 ALWAYS painted opaque over secret line, even while placing a new cover!)
+let stageCover = '';
+if (state === 'edit') {
+  // Single-line cover (<36px tall): corner + top/bottom handles, mid-left/right omitted to prevent collision!
+  stageCover = `
+    <div class="cover-box redact-fill" style="left: 12.6%; top: 91.0%; width: 32.0%; height: 3.6%;">
+      <div class="cover-ring">
+        <span class="hdl tl"></span><span class="hdl tc"></span><span class="hdl tr"></span>
+        <span class="hdl bl"></span><span class="hdl bc"></span><span class="hdl br"></span>
+      </div>
+    </div>`;
+} else if (state === 'placing') {
+  // Committed Redaction 1 stays opaque black; user is drawing a new redaction marquee over the runner host!
+  stageCover = `
+    <div class="cover-committed" style="left: 12.6%; top: 91.0%; width: 32.0%; height: 3.6%;"></div>
+    <div class="cover-box placing" style="left: 55.6%; top: 21.8%; width: 40.8%; height: 9.2%;">
+      <div class="cover-ring"></div>
+    </div>`;
+} else if (state === 'blur') {
+  // Taller cover (>=36px): all 8 handles cleanly spaced on outward-offset dual-contrast ring!
+  stageCover = `
+    <div class="cover-box blur-fill" style="left: 55.6%; top: 21.8%; width: 40.8%; height: 9.2%;">
+      <div class="cover-ring">
+        <span class="hdl tl"></span><span class="hdl tc"></span><span class="hdl tr"></span>
+        <span class="hdl ml"></span><span class="hdl mr"></span>
+        <span class="hdl bl"></span><span class="hdl bc"></span><span class="hdl br"></span>
+      </div>
+    </div>`;
+} else if (state === 'exporting') {
+  stageCover = `<div class="cover-committed" style="left: 12.6%; top: 91.0%; width: 32.0%; height: 3.6%;"></div>`;
+}
+
+// Band 3 Contextual Inspector (consistent Starts/Ends labels & [Jump | Time | Set] order!)
+let wbInspector = '';
+if (state === 'open' || isExport || isLimitCompact) {
+  wbInspector = `
+    <div class="idle-whisper">
+      <span>Drag filmstrip to select</span>
+      <span><span class="kcap">I</span> <span class="kcap">O</span> trim</span>
+      <span><span class="kcap">C</span> cut</span>
+      <span><span class="kcap">X</span> redact</span>
+    </div>`;
+} else if (state === 'edit' || isExporting) {
+  wbInspector = `
+    <div class="ctx-group">
+      <span class="ctx-title">${IC.redact} Redaction 1</span>
+      <div class="seg-track wb-seg">
+        <span class="seg-btn active">Redact</span>
+        <span class="seg-btn">Blur</span>
+      </div>
+      <span class="ctx-lbl">Starts</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="First kept covered frame (Home)">${IC.jumpL}</span>
+        <span class="ej-val mono">0:08.2</span>
+        <span class="ej-btn set" title="Set start to current playhead (Shift+I)">Here</span>
+      </div>
+      <span class="ctx-lbl">Ends</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="Last kept covered frame (End)">${IC.jumpR}</span>
+        <span class="ej-val mono">0:12.6</span>
+        <span class="ej-btn set" title="Set end to current playhead (Shift+O)">Here</span>
+      </div>
+      <span class="btn icon-only quiet" style="height:30px;width:30px" title="Remove cover (Del)">${IC.trash}</span>
+    </div>`;
+} else if (state === 'blur') {
+  wbInspector = `
+    <div class="ctx-group">
+      <span class="ctx-title">${IC.blur} Blur 2</span>
+      <div class="seg-track wb-seg">
+        <span class="seg-btn">Redact</span>
+        <span class="seg-btn active">Blur</span>
+      </div>
+      <div class="stepper-join" title="Blur strength">
+        <span class="st-btn">−</span>
+        <span class="st-val mono">16 px</span>
+        <span class="st-btn">+</span>
+      </div>
+      <span class="ctx-lbl">Starts</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="First kept covered frame (Home)">${IC.jumpL}</span>
+        <span class="ej-val mono">0:22.1</span>
+        <span class="ej-btn set" title="Set start to current playhead (Shift+I)">Here</span>
+      </div>
+      <span class="ctx-lbl">Ends</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="Last kept covered frame (End)">${IC.jumpR}</span>
+        <span class="ej-val mono">0:24.9</span>
+        <span class="ej-btn set" title="Set end to current playhead (Shift+O)">Here</span>
+      </div>
+      <span class="btn icon-only quiet" style="height:30px;width:30px" title="Remove cover (Del)">${IC.trash}</span>
+    </div>`;
+} else if (state === 'placing') {
+  // No duplicate Cut/Redact/Blur buttons in Band 3 during placement; Clear stays accessible!
+  wbInspector = `
+    <div class="ctx-group">
+      <span class="ctx-title">Selected time</span>
+      <span class="ctx-meta mono">0:08.2 – 0:12.6 · 4.4 s</span>
+      <span class="btn secondary wb-h">Clear</span>
+    </div>`;
+} else if (state === 'compact') {
+  wbInspector = `
+    <div class="ctx-group">
+      <span class="ctx-title">${IC.cut} Cut</span>
+      <span class="ctx-meta">6.5 s left out</span>
+      <span class="btn secondary wb-h">${IC.play} Play across</span>
+      <span class="ctx-lbl">Starts</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="Kept frame before cut">${IC.jumpL}</span>
+        <span class="ej-val mono">0:13.0</span>
+        <span class="ej-btn set" title="Set cut start to current playhead">Here</span>
+      </div>
+      <span class="ctx-lbl">Ends</span>
+      <div class="edge-join">
+        <span class="ej-btn jump" title="Kept frame after cut">${IC.jumpR}</span>
+        <span class="ej-val mono">0:19.5</span>
+        <span class="ej-btn set" title="Set cut end to current playhead">Here</span>
+      </div>
+      <span class="btn secondary wb-h">${IC.restore} Restore</span>
+    </div>`;
+}
+
+// Clock text (always keeps readable muted Silent preview / Silent label — never bare icon!)
+let clockHtml = '';
+if (state === 'open') {
+  clockHtml = `
+    <span class="clock-main mono">0:00.0</span>
+    <span class="clock-dim mono">/ 0:32.0 output</span>
+    <span class="silent-chip">${IC.mute} Silent preview</span>`;
+} else if (isExport || isLimitCompact) {
+  clockHtml = `
+    <span class="clock-main mono">0:00.0</span>
+    <span class="clock-dim mono">/ 3:14.0 output</span>
+    <span class="silent-chip">${IC.mute} Silent preview</span>`;
+} else if (state === 'edit' || state === 'placing' || isExporting) {
+  clockHtml = `
+    <span class="clock-main mono">0:07.8</span>
+    <span class="clock-dim mono">/ 0:20.3 output · source 0:10.4</span>
+    <span class="silent-chip">${IC.mute} Silent</span>`;
+} else if (state === 'blur') {
+  clockHtml = `
+    <span class="clock-main mono">0:13.0</span>
+    <span class="clock-dim mono">/ 0:20.3 output · source 0:22.1</span>
+    <span class="silent-chip">${IC.mute} Silent</span>`;
+} else if (state === 'compact') {
+  clockHtml = `
+    <span class="clock-main mono">0:10.4</span>
+    <span class="clock-dim mono">/ 0:20.3 output · source 0:19.5</span>
+    <span class="silent-chip">${IC.mute} Silent</span>`;
+}
+
+// Ruler ticks & labels
+const isLongClip = isExport || isLimitCompact;
+const totalSec = isLongClip ? 194 : 32;
+const stepSec = isLongClip ? 30 : 4;
+let labelsHtml = '';
+let ticksHtml = '';
+for (let s = 0; s <= totalSec; s += (isLongClip ? 15 : 2)) {
+  const pct = (s / totalSec) * 100;
+  const isMaj = s % stepSec === 0;
+  ticksHtml += `<span class="tick ${isMaj ? 'major' : 'minor'}" style="left:${pct.toFixed(2)}%"></span>`;
+  if (isMaj && pct < 91) {
+    const mm = Math.floor(s / 60);
+    const ss = String(s % 60).padStart(2, '0');
+    labelsHtml += `<span class="ruler-lbl mono ${s === 0 ? 'first' : ''}" style="left:${pct.toFixed(2)}%">${mm}:${ss}</span>`;
+  }
+}
+
+// Playhead position (at 0:00.0 sits at inner edge of 11px Trim In bracket so it never splits the bracket!)
+let phStyle = 'left:12px';
+if (state === 'edit' || state === 'placing' || isExporting) phStyle = `left:${((10.4 / 32) * 100).toFixed(2)}%`;
+else if (state === 'blur') phStyle = `left:${((22.1 / 32) * 100).toFixed(2)}%`;
+else if (state === 'compact') phStyle = `left:${((19.5 / 32) * 100).toFixed(2)}%`;
+
+const tStart = isEdited ? (2.6 / 32) * 100 : 0;
+const tEnd = isEdited ? (29.4 / 32) * 100 : 100;
+const cutStart = (13.0 / 32) * 100;
+const cutEnd = (19.5 / 32) * 100;
+
+// True 16:9 filmstrip tile count derived from strip height & aspect ratio
+const tileCols = isCompact ? (hasCovers ? 9 : 6) : (hasCovers ? 10 : 7);
+let tilesHtml = '';
+for (let i = 0; i < tileCols; i++) {
+  const shift = (i * 11) % 30;
+  tilesHtml += `
+    <div class="tile">
+      <div class="tile-topbar"></div>
+      <div class="tile-body">
+        <div class="tile-code">
+          <div class="tile-line a" style="width:${58 + (i*7)%32}%"></div>
+          <div class="tile-line" style="width:${42 + (i*13)%45}%"></div>
+          <div class="tile-line b" style="width:${50 + (i*5)%35}%"></div>
+          <div class="tile-line" style="width:${65 + (i*3)%25}%"></div>
+          <div class="tile-line c" style="width:${48 + (i*11)%40}%"></div>
+          <div class="tile-line d" style="width:${35 + shift}%"></div>
+          <div class="tile-line" style="width:${70 - (i*4)%25}%"></div>
+        </div>
+        <div class="tile-right">
+          <div class="tile-pane">
+            <div class="tile-line c" style="width:${40 + (i*9)%45}%"></div>
+            <div class="tile-line" style="width:${60 + (i*5)%30}%"></div>
+            <div class="tile-line a" style="width:${45 + (i*6)%35}%"></div>
+          </div>
+          <div class="tile-pane">
+            <div class="tile-line a" style="width:${50 + (i*7)%35}%"></div>
+            <div class="tile-line d" style="width:${30 + (i*13)%50}%"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Output Continuity Rail: quiet neutral when unedited, amber on kept spans when edited!
+const railHtml = isEdited
+  ? `<div class="kept-seg" style="left:${tStart.toFixed(2)}%;width:${(cutStart - tStart).toFixed(2)}%"></div>
+     <div class="kept-seg" style="left:${cutEnd.toFixed(2)}%;width:${(tEnd - cutEnd).toFixed(2)}%"></div>`
+  : `<div class="kept-seg unedited" style="left:0%;width:100%"></div>`;
+
+const redStart = (8.2 / 32) * 100;
+const redW = ((12.6 - 8.2) / 32) * 100;
+const blurStart = (22.1 / 32) * 100;
+const blurW = ((24.9 - 22.1) / 32) * 100;
+
+const coverLaneHtml = hasCovers ? `
+  <div class="cover-lane">
+    <div class="cover-bar ${state === 'edit' ? 'selected' : ''}" style="left:${redStart.toFixed(2)}%;width:${redW.toFixed(2)}%">
+      ${state === 'edit' ? '<span class="cb-grip"></span>' : ''}
+      ${IC.redact}
+      <span class="cb-lbl">Redaction 1</span>
+      ${state === 'edit' ? '<span class="cb-grip"></span>' : ''}
+    </div>
+    <div class="cover-bar ${state === 'blur' ? 'selected' : ''}" style="left:${blurStart.toFixed(2)}%;width:${blurW.toFixed(2)}%">
+      ${state === 'blur' ? '<span class="cb-grip"></span>' : ''}
+      ${IC.blur}
+      <span class="cb-lbl">Blur 2</span>
+      ${state === 'blur' ? '<span class="cb-grip"></span>' : ''}
+    </div>
+  </div>` : '';
+
+let stripOverlays = '';
+if (isEdited) {
+  stripOverlays += `
+    <div class="trim-dim" style="left:0;width:${tStart.toFixed(2)}%"></div>
+    <div class="trim-dim" style="left:${tEnd.toFixed(2)}%;right:0"></div>`;
+}
+if (state === 'edit') {
+  stripOverlays += `<div class="cover-tint" style="left:${redStart.toFixed(2)}%;width:${redW.toFixed(2)}%"></div>`;
+} else if (state === 'blur') {
+  stripOverlays += `<div class="cover-tint" style="left:${blurStart.toFixed(2)}%;width:${blurW.toFixed(2)}%"></div>`;
+} else if (state === 'placing') {
+  stripOverlays += `<div class="time-sel" style="left:${redStart.toFixed(2)}%;width:${redW.toFixed(2)}%"></div>`;
+}
+if (isEdited) {
+  stripOverlays += `
+    <div class="cut-span ${isCut ? 'selected' : ''}" style="left:${cutStart.toFixed(2)}%;width:${(cutEnd - cutStart).toFixed(2)}%">
+      <span class="cut-chip">${IC.cut} 6.5 s</span>
+    </div>`;
+}
+stripOverlays += `
+  <div class="trim-bracket start" style="left:calc(${tStart.toFixed(2)}% - ${tStart > 0 ? 5 : 0}px)"><span class="trim-grip"></span></div>
+  <div class="trim-bracket end" style="left:calc(${tEnd.toFixed(2)}% - ${tEnd < 100 ? 6 : 11}px)"><span class="trim-grip"></span></div>
+  <div class="playhead-line" style="${phStyle}"></div>`;
+
+// Flat Edits Ledger Popover (action icon shown ONLY on selected row at full contrast!)
+const editsPopoverHtml = state === 'compact' ? `
+  <div class="edits-popover">
+    <div class="pop-hdr">
+      <span class="pop-title">Edits in recording</span>
+      <span class="pop-sub mono">Alt+← / →</span>
+    </div>
+    <div class="edits-list">
+      <div class="edit-row">
+        ${IC.trim}<span class="er-name">Trim</span><span class="er-span mono">0:02.6–0:29.4</span><span class="er-act"></span>
+      </div>
+      <div class="edit-row">
+        ${IC.redact}<span class="er-name">Redaction 1</span><span class="er-span mono">0:08.2–0:12.6</span><span class="er-act"></span>
+      </div>
+      <div class="edit-row selected">
+        ${IC.cut}<span class="er-name">Cut</span><span class="er-span mono">0:13.0–0:19.5</span><span class="er-act" title="Restore cut">${IC.restore}</span>
+      </div>
+      <div class="edit-row">
+        ${IC.blur}<span class="er-name">Blur 2</span><span class="er-span mono">0:22.1–0:24.9</span><span class="er-act"></span>
+      </div>
+    </div>
+  </div>` : '';
+
+// Compact Output & Destination Popover (~386px tall, NO blur shadow, NO duplicate audio checkbox, NO dead-end Try H.265!)
+const deliveryPopoverHtml = isExport ? `
+  <div class="delivery-popover">
+    <div class="pop-hdr">
+      <span class="pop-title">Output & destination</span>
+      <span class="pop-sub mono">3:14.0 · 1080p60 · ~416 MB</span>
+    </div>
+    <div class="dp-body">
+      <div>
+        <div class="dp-sec-lbl">Format</div>
+        <div class="fmt-seg">
+          <span class="on">MP4</span><span>WebM</span><span>GIF</span><span>WebP</span>
+        </div>
+      </div>
+      <div>
+        <div class="dp-sec-lbl">Video codec</div>
+        <div class="codec-grid">
+          <div class="codec-card selected">
+            <span class="r-dot"><i></i></span>
+            <div class="r-main"><div class="r-title">H.264</div><div class="r-sub mono">~416 MB</div></div>
+          </div>
+          <div class="codec-card">
+            <span class="r-dot"><i></i></span>
+            <div class="r-main"><div class="r-title">H.265</div><div class="r-sub mono">~265 MB</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dp-rule"></div>
+      <div>
+        <div class="dp-sec-lbl">Upload to</div>
+        <div class="radio-list">
+          <div class="radio-row warn-sel">
+            <span class="r-dot"><i></i></span>
+            <div class="r-main"><div class="r-title">Catbox · Shared link</div><div class="r-sub">Up to 200 MB · Encrypt up to 64 MB</div></div>
+            <span class="r-tag over">Over limit</span>
+          </div>
+          <div class="radio-row">
+            <span class="r-dot"><i></i></span>
+            <div class="r-main"><div class="r-title">Litterbox · Shared link</div><div class="r-sub">Expires in 72 hours · Up to 1 GB</div></div>
+            <span class="r-tag fit">Fits</span>
+          </div>
+          <div class="radio-row">
+            <span class="r-dot"><i></i></span>
+            <div class="r-main"><div class="r-title">Project archive · Shared link</div><div class="r-sub">S3 bucket · Supports Encrypt</div></div>
+            <span class="r-tag fit">Fits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dp-pinned">
+      <div class="dp-adv-txt">May be about 416 MB. Catbox accepts files up to 200 MB.</div>
+      <span class="btn secondary wb-h">Upload to Litterbox instead</span>
+    </div>
+  </div>` : '';
+
+// Footer Left & Right (causal pipeline: Audio + Format/Dest -> Save a copy… | Encrypt -> Upload)
+const statsStr = isLongClip
+  ? '3:14.0 · ~416 MB'
+  : (isEdited ? '0:20.3 kept · ~14.2 MB' : '0:32.0 · ~22.4 MB');
+
+const footerLeft = `
+  <span class="btn danger-quiet ${isExporting ? 'disabled' : ''}">Discard…</span>
+  <span class="sep"></span>
+  <span class="draft-meta">Not uploaded · <span class="mono">${statsStr}</span></span>`;
+
+const destText = isLongClip ? 'Catbox · Shared link' : 'Project archive · Shared link';
+const fmtShort = isCompact ? 'MP4' : 'MP4 · H.264';
+
+const encryptBtn = isLongClip
+  ? `<span class="btn foot-h locked-info" title="Catbox links can't serve split encrypted files over 64 MB">${IC.lock} Encrypt ${IC.info}</span>`
+  : (state === 'edit'
+      ? `<span class="btn foot-h toggle-on">${IC.lock} Encrypt</span>`
+      : `<span class="btn foot-h secondary">${IC.lock} Encrypt</span>`);
+
+const footerRight = isExporting
+  ? `<div class="export-strip">
+       <div class="es-top"><span>Exporting MP4…</span></div>
+       <div class="es-track"><div class="es-fill"></div></div>
+     </div>
+     <span class="btn secondary foot-h">Cancel</span>`
+  : `<span class="btn foot-h toggle-neutral">${IC.audio} System audio</span>
+     <span class="delivery-capsule ${isExport ? 'open' : ''} ${isLongClip ? 'over-limit' : ''}">
+       <span class="dc-fmt">${isLongClip ? IC.warn : IC.video} ${fmtShort}</span>
+       <span class="dc-div"></span>
+       <span>${destText}</span>
+       ${IC.chev}
+     </span>
+     <span class="btn foot-h secondary ${isPlacing ? 'disabled' : ''}">${IC.save} Save a copy…</span>
+     <span class="sep"></span>
+     ${encryptBtn}
+     <span class="btn primary ${isPlacing ? 'disabled' : ''}">${IC.upload} Upload</span>`;
+
+// Workbench Layout (invariant 1-row at 1440 with cluster dividers, unified-surface 2-row at compact 1100!)
+const wbRightHtml = `
+  <div class="wb-right">
+    <span class="opt-chip on"><span class="opt-dot"></span>Skim</span>
+    <span class="opt-chip on"><span class="opt-dot"></span>Snap</span>
+    <div class="zoom-join">
+      <span class="z-step">−</span>
+      <span class="z-mid">Fit all</span>
+      <span class="z-step">+</span>
+    </div>
+  </div>`;
+
+const wbLeftHtml = `
+  <div class="wb-left">
+    <span class="play-btn">${IC.play}</span>
+    <span class="speed-btn">1× ${IC.chev}</span>
+    <span class="btn icon-only quiet" style="height:30px;width:30px" title="Previous frame (,)">${IC.fback}</span>
+    <span class="btn icon-only quiet" style="height:30px;width:30px" title="Next frame (.)">${IC.ffwd}</span>
+    <div class="clock-group">${clockHtml}</div>
+  </div>`;
+
+const workbenchHtml = isCompact
+  ? `<div class="workbench ${isExporting ? 'dimmed-during-export' : ''}">
+       <div class="wb-row">${wbLeftHtml}${wbRightHtml}</div>
+       <div class="wb-row inspector-row">${wbInspector}</div>
+     </div>`
+  : `<div class="workbench ${isExporting ? 'dimmed-during-export' : ''}">
+       <div class="wb-row">${wbLeftHtml}<span class="wb-sep"></span><div class="wb-center">${wbInspector}</div><span class="wb-sep"></span>${wbRightHtml}</div>
+     </div>`;
+
+const fitPct = isCompact ? '50%' : '83%';
+const selectBtnHtml = isCompact
+  ? `<span class="btn icon-only quiet ${!isPlacing ? 'active' : ''}" title="Select (V)">${IC.select}</span>`
+  : `<span class="btn quiet ${!isPlacing ? 'active' : ''}" title="Select (V)">${IC.select} Select</span>`;
+
+document.getElementById('root').innerHTML = `
+<div class="app ${isCompact ? 'compact' : ''}">
+  <!-- Band 1: Studio Tool Bar (44px, under native desktop title bar) -->
+  <div class="header ${isExporting ? 'dimmed-during-export' : ''}">
+    <div class="tool-cluster">
+      ${selectBtnHtml}
+      <span class="btn quiet ${isPlacing ? 'disabled' : ''}" title="Cut selected time or drag to cut (C)">${IC.cut} Cut</span>
+      <span class="btn quiet ${isPlacing ? 'armed' : ''}" title="Redact an area (X)">${IC.redact} Redact</span>
+      <span class="btn quiet" title="Blur an area (B)">${IC.blur} Blur</span>
+      <span class="sep"></span>
+      <span class="btn icon-only quiet ${!isEdited ? 'disabled' : ''}" title="Undo (Ctrl+Z)">${IC.undo}</span>
+      <span class="btn icon-only quiet disabled" title="Redo (Ctrl+Shift+Z)">${IC.redo}</span>
+    </div>
+    <div class="header-center">${headerCenter}</div>
+    <div class="header-right">
+      <div class="seg-track">
+        <span class="seg-btn active">Fit · ${fitPct}</span>
+        <span class="seg-btn">100%</span>
+      </div>
+      ${isEdited ? `<span class="edits-btn ${state === 'compact' ? 'open' : ''}">${IC.edits} Edits <span class="count-badge">4</span> ${IC.chev}</span>` : ''}
+    </div>
+  </div>
+
+  <!-- Band 2: Full-Width Cinema Stage -->
+  <div class="stage">
+    <div class="video-frame" id="videoFrame">
+      <div class="video-inner" id="videoInner">
+        <div class="desk-bar">
+          <div class="desk-ws"><span class="on">1 code</span><span>2 lab</span><span>3 web</span></div>
+          <span class="mono">put.gd · feat/gpu-decode-2502</span>
+          <span class="mono">VAAPI 60 fps · 23:41</span>
+        </div>
+        <div class="desk-body">
+          <div class="desk-win">
+            <div class="desk-win-hdr">
+              <div class="desk-tabs"><span class="on">VideoDecoder.cpp</span><span>Filmstrip.cpp</span><span>KeptSpans.h</span></div>
+              <span class="mono">C++20</span>
+            </div>
+            <div class="code-area">
+              <div><span class="ln">140</span><span class="ty">DecoderResult</span> <span class="fn">VideoDecoder::openHardware</span>(<span class="kw">const</span> <span class="ty">QString</span>&amp; path) {</div>
+              <div><span class="ln">141</span>  <span class="cm">// Prefer VA-API zero-copy decode; fall back silently to software.</span></div>
+              <div><span class="ln">142</span>  <span class="ty">AVBufferRef</span>* hwCtx = <span class="kw">nullptr</span>;</div>
+              <div class="code-hi"><span class="ln">143</span>  <span class="kw">const int</span> err = <span class="fn">av_hwdevice_ctx_create</span>(&amp;hwCtx,</div>
+              <div><span class="ln">144</span>      AV_HWDEVICE_TYPE_VAAPI, <span class="st">"/dev/dri/renderD128"</span>, <span class="kw">nullptr</span>, <span class="nu">0</span>);</div>
+              <div><span class="ln">145</span>  <span class="kw">if</span> (err &lt; <span class="nu">0</span>) <span class="kw">return</span> <span class="fn">openSoftware</span>(path);</div>
+              <div><span class="ln">146</span>  codecCtx_-&gt;hw_device_ctx = <span class="fn">av_buffer_ref</span>(hwCtx);</div>
+              <div><span class="ln">147</span>  codecCtx_-&gt;get_format = selectVaapiFormat;</div>
+              <div><span class="ln">148</span>  <span class="kw">return</span> {Backend::Vaapi, <span class="kw">true</span>};</div>
+              <div><span class="ln">149</span>}</div>
+              <div><span class="ln">150</span></div>
+              <div><span class="ln">151</span><span class="ty">QImage</span> <span class="fn">FrameSkimmer::decodeExact</span>(<span class="ty">qint64</span> targetUs) {</div>
+              <div><span class="ln">152</span>  <span class="kw">if</span> (lastUs_ &lt;= targetUs &amp;&amp; (targetUs - lastUs_) &lt; gopUs_)</div>
+              <div><span class="ln">153</span>    <span class="kw">return</span> <span class="fn">stepForwardTo</span>(targetUs);</div>
+              <div><span class="ln">154</span>  <span class="kw">return</span> <span class="fn">seekKeyframeAndStep</span>(targetUs);</div>
+              <div><span class="ln">155</span>}</div>
+            </div>
+            <div class="code-split">
+              <div class="code-split-hdr"><span>local-staging.env</span><span>UTF-8</span></div>
+              <div>STORAGE_BUCKET=<span class="st">"putgd-staging-demo"</span></div>
+              <div>STORAGE_ENDPOINT=<span class="st">"https://storage.example.invalid"</span></div>
+              <div>DEMO_SESSION_REF=<span class="warn-txt">"demo-staging-ref-0000-redacted-line"</span></div>
+              <div>REGION_NAME=<span class="st">"demo-region-1"</span></div>
+            </div>
+          </div>
+          <div class="desk-right">
+            <div class="desk-win" style="flex: 1.05;">
+              <div class="desk-win-hdr">
+                <span>Preview Pipeline · aurora-amd</span>
+                <span class="ok mono">59.4 fps</span>
+              </div>
+              <div class="metrics-grid">
+                <div class="m-card"><div class="m-lbl">4K60 SCRUB</div><div class="m-val g mono">16.4 ms</div></div>
+                <div class="m-card"><div class="m-lbl">FILMSTRIP</div><div class="m-val a mono">148 ms</div></div>
+                <div class="m-card"><div class="m-lbl">DECODER</div><div class="m-val mono">VA-API</div></div>
+              </div>
+              <div class="term-area" style="padding-top:4px;font-size:10px">
+                <div class="dim"># Internal build notification (demo placeholder)</div>
+                <div>Account: <span class="st">reviewer@demo.example.invalid</span></div>
+                <div>Runner host: <span class="warn-txt">lab-runner-04.example.invalid</span></div>
+              </div>
+              <div class="wave-box">
+                <svg viewBox="0 0 320 44" style="width:100%;height:38px">
+                  <path d="M0 34 Q 30 12, 64 26 T 128 18 T 192 28 T 256 14 T 320 22" fill="none" stroke="#79C0FF" stroke-width="1.8"/>
+                  <path d="M0 34 Q 30 12, 64 26 T 128 18 T 192 28 T 256 14 T 320 22 L 320 44 L 0 44 Z" fill="#79C0FF" fill-opacity="0.10"/>
+                </svg>
+              </div>
+            </div>
+            <div class="desk-win" style="flex: 0.95;">
+              <div class="desk-win-hdr"><span>kitty — ctest --preset dev</span><span class="mono">exit 0</span></div>
+              <div class="term-area">
+                <div><span class="ok">patrick@aurora</span>:<span class="st">~/put.gd</span>$ ctest --preset dev -R record</div>
+                <div class="dim">Test project /var/home/patrick/work/put.gd/build/dev</div>
+                <div>1/4 Test #18: filmstrip_contract ......... <span class="ok">Passed 0.15s</span></div>
+                <div>2/4 Test #19: review_window_actions ...... <span class="ok">Passed 0.31s</span></div>
+                <div>3/4 Test #20: export_av_sync_60fps ....... <span class="ok">Passed 0.44s</span></div>
+                <div>4/4 Test #21: hw_decode_fallback ......... <span class="ok">Passed 0.19s</span></div>
+                <div class="ok" style="margin-top:4px">100% tests passed, 0 tests failed out of 4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${stageCover}
+      </div>
+    </div>
+  </div>
+
+  <!-- Band 3: Mid-Deck Workbench & Transport -->
+  ${workbenchHtml}
+
+  <!-- Band 4: Locked-Height Adaptive Timeline Deck -->
+  <div class="timeline-deck ${isExporting ? 'dimmed-during-export' : ''}">
+    <div class="ruler">
+      <div class="ruler-labels">
+        ${labelsHtml}
+        <span class="ruler-caption">source time</span>
+      </div>
+      <div class="ruler-ticks">
+        ${ticksHtml}
+        <div class="playhead-cap" style="${phStyle}"></div>
+      </div>
+    </div>
+    <div class="continuity-rail">${railHtml}</div>
+    <div class="strip-wrap">
+      <div class="strip-tiles" style="--tile-cols:${tileCols}">${tilesHtml}</div>
+      ${stripOverlays}
+    </div>
+    ${coverLaneHtml}
+  </div>
+
+  <!-- Band 5: Coupled Delivery Footer (52px) -->
+  <div class="footer">
+    <div class="footer-left">${footerLeft}</div>
+    <div class="footer-right">${footerRight}</div>
+  </div>
+
+  ${editsPopoverHtml}
+  ${deliveryPopoverHtml}
+</div>`;
+
+const vf = document.getElementById('videoFrame');
+const vi = document.getElementById('videoInner');
+function fitVideo() {
+  const s = vf.clientWidth / 1024;
+  vi.style.transform = `scale(${s})`;
+}
+fitVideo();
+window.addEventListener('resize', fitVideo);
+</script>
+</body>
+</html>
