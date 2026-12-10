@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-10-user-guide-simplify](2026-12-10-user-guide-simplify/README.md) | — | User guide simplification: before and after |
 | [2026-12-10-version-count](2026-12-10-version-count/README.md) | — | Anonymous version count: Settings row and live /versions page |
 | [2026-12-10-site-guide-sidebar-redesign](2026-12-10-site-guide-sidebar-redesign/README.md) | #47 | put.gd-site PR #47: user guide sidebar, before and after |
 | [2026-12-10-imgur-live-cell-and-canary](2026-12-10-imgur-live-cell-and-canary/README.md) | — | Live Imgur Tier 1 cell and the daily Imgur canary, first proof |
