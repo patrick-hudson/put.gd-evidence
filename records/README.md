@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-10-review-editor-gemini-v9](2026-12-10-review-editor-gemini-v9/README.md) | — | Review Window Redesign — Converged v9 (Breakthrough Round 1) |
 | [2026-12-10-review-editor-gemini-v8](2026-12-10-review-editor-gemini-v8/README.md) | — | ReviewWindow Redesign — Accepted v8 |
 | [2026-12-10-review-editor-gemini-v7](2026-12-10-review-editor-gemini-v7/README.md) | — | ReviewWindow Redesign — Accepted v7 |
 | [2026-12-10-review-editor-gemini-v6](2026-12-10-review-editor-gemini-v6/README.md) | — | ReviewWindow Redesign — Accepted v6 |
