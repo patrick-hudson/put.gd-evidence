@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-11-issue-2530-appimage-cli-path](2026-12-11-issue-2530-appimage-cli-path/README.md) | #2530, #2541 | Issue #2530: AppImage Command Line Tools in `~/.local/bin` (PR #2541) |
 | [2026-12-11-recording-ready-dim-2521](2026-12-11-recording-ready-dim-2521/README.md) | #2521 | Recording ready-state dim acceptance (#2521) |
 | [2026-12-10-review-window-workbench-qt6](2026-12-10-review-window-workbench-qt6/) | — | — |
 | [2026-12-10-review-editor-gemini-v16](2026-12-10-review-editor-gemini-v16/README.md) | — | Recording Review Window Redesign — Locked Pre-Build Baseline (v16) |
