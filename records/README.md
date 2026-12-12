@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-12-silver-main-capture](2026-12-12-silver-main-capture/README.md) | — | Choose the main capture button in Silver |
 | [2026-12-11-folded-p-progress](2026-12-11-folded-p-progress/README.md) | — | Early upload progress on the Folded P |
 | [2026-12-12-video-annotations-2537-cbe1cd918](2026-12-12-video-annotations-2537-cbe1cd918/README.md) | — | Drawing on a recording in private review |
 | [2026-12-11-folded-p-2551](2026-12-11-folded-p-2551/README.md) | #2551 | Folded P on Linux panels |
