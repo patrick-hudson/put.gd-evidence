@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-11-folded-p-2551](2026-12-11-folded-p-2551/README.md) | #2551 | Folded P on Linux panels |
 | [2026-12-12-video-annotations-2537-4a660373b](2026-12-12-video-annotations-2537-4a660373b/README.md) | — | Drawing on a recording in private review |
 | [2026-12-12-video-annotations-2537](2026-12-12-video-annotations-2537/README.md) | #2537 | Drawing on a recording in private review |
 | [2026-12-11-silver-history](2026-12-11-silver-history/README.md) | — | Silver layout and History views |
