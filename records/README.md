@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-12-annotation-defaults-2570](2026-12-12-annotation-defaults-2570/README.md) | #2570 | Photo and video annotation defaults |
 | [2026-12-12-history-preview-quality](2026-12-12-history-preview-quality/README.md) | — | Image quality in History |
 | [2026-12-12-silver-main-capture](2026-12-12-silver-main-capture/README.md) | — | Choose the main capture button in Silver |
 | [2026-12-11-folded-p-progress](2026-12-11-folded-p-progress/README.md) | — | Early upload progress on the Folded P |
