@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-16-v26.1216.8695-acceptance](2026-12-16-v26.1216.8695-acceptance/README.md) | — | Stable draft v26.1216.8695, 2026-12-16 |
 | [2026-12-15-paddle-2601](2026-12-15-paddle-2601/README.md) | #2601 | PaddleOCR on first use |
 | [2026-12-15-silver-default-2602-recheck](2026-12-15-silver-default-2602-recheck/README.md) | — | Silver as the default layout |
 | [2026-12-15-silver-default-2602](2026-12-15-silver-default-2602/README.md) | #2602 | Silver as the default layout |
