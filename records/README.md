@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-16-v26.1216.8716-acceptance](2026-12-16-v26.1216.8716-acceptance/README.md) | — | Stable draft v26.1216.8716 acceptance |
 | [2026-12-17-scroll-bars-2663](2026-12-17-scroll-bars-2663/README.md) | #2663 | Scrolling capture around chat bars |
 | [2026-12-16-v26.1216.8709-acceptance](2026-12-16-v26.1216.8709-acceptance/README.md) | — | Stable draft v26.1216.8709, 2026-12-16 |
 | [2026-12-16-v26.1216.8695-acceptance](2026-12-16-v26.1216.8695-acceptance/README.md) | — | Stable draft v26.1216.8695, 2026-12-16 |
