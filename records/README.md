@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-17-mint-firefox-recovery-1847](2026-12-17-mint-firefox-recovery-1847/README.md) | #1847 | Finding the right copy of a picture after a gap |
 | [2026-12-17-firefox-image-only-1558](2026-12-17-firefox-image-only-1558/README.md) | #1558 | Firefox picture redraws and scrolling back on Mint |
 | [2026-12-17-english-catalog-2478](2026-12-17-english-catalog-2478/README.md) | #2478 | English catalog and History recovery messages |
 | [2026-12-17-mint-firefox-scroll-1558](2026-12-17-mint-firefox-scroll-1558/README.md) | #1558 | Firefox scrolling over a rescaled diagram on Mint Cinnamon |
