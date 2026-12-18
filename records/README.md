@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-18-2708-pr2745-live-gate-100pct](2026-12-18-2708-pr2745-live-gate-100pct/README.md) | #2708, #2745 | #2708 / PR #2745: live gate at 100% on Fedora 44 GNOME, nightly vs head |
 | [2026-12-17-scroll-highlight-2675](2026-12-17-scroll-highlight-2675/README.md) | #2675 | Highlighted chat messages beside a fixed pane |
 | [2026-12-17-mint-firefox-recovery-1847](2026-12-17-mint-firefox-recovery-1847/README.md) | #1847 | Finding the right copy of a picture after a gap |
 | [2026-12-17-firefox-image-only-1558](2026-12-17-firefox-image-only-1558/README.md) | #1558 | Firefox picture redraws and scrolling back on Mint |
