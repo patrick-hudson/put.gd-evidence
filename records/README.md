@@ -9,6 +9,7 @@ for local bulk artifacts and [verification](https://github.com/patrick-hudson/pu
 
 | Record | Issue / PR | Summary |
 | --- | --- | --- |
+| [2026-12-19-scroll-fractional-scale-2708](2026-12-19-scroll-fractional-scale-2708/README.md) | #2708, #2747 | Scrolling capture at 125%: nightly against PR #2747 (v8) |
 | [2026-12-19-nixos-2746](2026-12-19-nixos-2746/README.md) | #2746 | put.gd on NixOS 26.11, 19 December 2026 |
 | [2026-12-18-2708-pr2745-live-gate-100pct](2026-12-18-2708-pr2745-live-gate-100pct/README.md) | #2708, #2745 | #2708 / PR #2745: live gate at 100% on Fedora 44 GNOME, nightly vs head |
 | [2026-12-17-scroll-highlight-2675](2026-12-17-scroll-highlight-2675/README.md) | #2675 | Highlighted chat messages beside a fixed pane |
